@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-
 import 'app/app_shell.dart';
+import 'l10n/app_localizations.dart';
 import 'recorder/daftar_rekaman_controller.dart';
 import 'recorder/info_aplikasi.dart';
 import 'recorder/pengaturan_controller.dart';
@@ -65,21 +64,24 @@ class _ForYouAppState extends State<ForYouApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ForYou Recorder',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      // Teks bawaan Material (tooltip, dialog, pembaca layar) dalam bahasa Indonesia. Bahasa tampilan V1 hanya Indonesia.
-      locale: const Locale('id'),
-      supportedLocales: const [Locale('id')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: AppShell(
-        perekam: _perekam,
-        daftar: _daftar,
-        repo: widget.repo,
-        pengaturan: _pengaturan,
-        info: widget.info,
-        pemutarBuilder: widget.pemutarBuilder,
+    // Bahasa mengikuti pilihan di Pengaturan. Teks bawaan Material (tooltip, dialog) ikut berganti.
+    return ListenableBuilder(
+      listenable: _pengaturan,
+      builder: (context, _) => MaterialApp(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        locale: Locale(_pengaturan.bahasa.kode),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: AppShell(
+          perekam: _perekam,
+          daftar: _daftar,
+          repo: widget.repo,
+          pengaturan: _pengaturan,
+          info: widget.info,
+          pemutarBuilder: widget.pemutarBuilder,
+        ),
       ),
     );
   }
