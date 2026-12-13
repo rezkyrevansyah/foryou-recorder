@@ -1,14 +1,23 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/rekaman.dart';
 import '../recorder/pratinjau_controller.dart';
 import '../recorder/rekaman_repository.dart';
 import '../l10n/konteks.dart';
 import '../l10n/teks_model.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 import '../util/format_rekaman.dart';
 import '../widgets/banner_pesan.dart';
+import '../widgets/dialog_konfirmasi.dart';
+import '../widgets/header_layar.dart';
 import '../widgets/kartu_keadaan.dart';
+import '../widgets/kolom_layar.dart';
+import '../widgets/memuat.dart';
+import '../widgets/pil_status.dart';
+import '../widgets/tombol.dart';
 import '../widgets/pemutar_video.dart';
 
 typedef PemutarBuilder =
@@ -65,41 +74,13 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
   }
 
   Future<void> _hapus() async {
-    final yakin = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        // Ikon dan judul rata kiri seperti di Figma, bukan di tengah seperti ikon bawaan AlertDialog.
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: AppSpacing.s16,
-          children: [
-            ExcludeSemantics(
-              child: Icon(
-                Icons.delete_outline,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-            Text(context.t.hapusRekamanJudul),
-          ],
-        ),
-        content: Text(context.t.hapusRekamanIsi),
-        actions: [
-          TextButton(
-            style: TextButton.styleFrom(minimumSize: AppSizes.tombolDialog),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.t.batal),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: AppSizes.tombolDialog,
-              backgroundColor: Theme.of(context).colorScheme.error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
-            ),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.t.hapus),
-          ),
-        ],
-      ),
+    final yakin = await tampilDialogKonfirmasi(
+      context,
+      ikon: AppIkon.hapus,
+      judul: context.t.hapusRekamanJudul,
+      isi: context.t.hapusRekamanIsi,
+      labelBatal: context.t.batal,
+      labelSetuju: context.t.hapus,
     );
     if (yakin != true || !mounted) return;
     final hasil = await _c.hapus();
@@ -117,17 +98,23 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
         return PopScope(
           // Rekaman sedang dipindahkan atau dihapus: jangan keluar di tengah proses.
           canPop: !_c.sibuk,
-          child: Scaffold(
-            appBar: AppBar(
-              title: Text(judul),
-              leading: BackButton(
-                // Saat menyimpan atau menghapus, tombol kembali tidak berbuat apa pun.
-                onPressed: () {
-                  if (!_c.sibuk) _tutup(HasilPratinjau.kembali);
-                },
+          child: ColoredBox(
+            color: AppColors.kanvas,
+            child: SafeArea(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  HeaderLayar(
+                    judul: judul,
+                    // Saat menyimpan atau menghapus, tombol kembali tidak berbuat apa pun.
+                    onKembali: () {
+                      if (!_c.sibuk) _tutup(HasilPratinjau.kembali);
+                    },
+                  ),
+                  Expanded(child: _isi(context)),
+                ],
               ),
             ),
-            body: SafeArea(child: _isi(context)),
           ),
         );
       },
@@ -137,17 +124,14 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
   Widget _isi(BuildContext context) {
     switch (_c.status) {
       case StatusPratinjau.memuat:
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: Memuat());
       case StatusPratinjau.tidakDitemukan:
         return _TidakDitemukan(onKembali: () => _tutup(HasilPratinjau.kembali));
       case StatusPratinjau.gagalMuat:
         return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s20,
-            vertical: AppSpacing.s12,
-          ),
+          padding: KolomLayar.padding,
           child: KartuKeadaan(
-            ikon: Icons.warning_amber_rounded,
+            ikon: AppIkon.peringatan,
             judul: context.t.tidakDapatMemuat,
             pesan: context.t.dataRekamanGagalDimuat,
             labelAksi: context.t.cobaLagi,
@@ -157,10 +141,7 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
       case StatusPratinjau.siap:
         final r = _c.rekaman!;
         return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s20,
-            vertical: AppSpacing.s12,
-          ),
+          padding: KolomLayar.padding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.s16,
@@ -176,28 +157,30 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
       if (widget.otomatis)
         BannerPesan(teks: context.t.rekamanDihentikanRuang, galat: false),
       widget.pemutarBuilder(context, r, _c.pemutarTidakBisa),
-      const Align(
+      Align(
         alignment: Alignment.centerLeft,
-        child: _PenandaBelumDisimpan(),
+        child: PilStatus(
+          nada: NadaStatus.peringatan,
+          teks: context.t.belumDisimpan,
+        ),
       ),
       _InformasiBerkas(rekaman: r),
       if (_c.galat != null)
         BannerPesan(teks: _c.galat!.teks(context.t), galat: true),
-      FilledButton(
+      Tombol(
         onPressed: sibuk ? null : _simpan,
-        child: Text(
-          _c.aksi == AksiPratinjau.menyimpan
-              ? context.t.menyimpan
-              : context.t.simpanKeGaleri,
-        ),
+        label: _c.aksi == AksiPratinjau.menyimpan
+            ? context.t.menyimpan
+            : context.t.simpanKeGaleri,
       ),
       Row(
         spacing: AppSpacing.s12,
         children: [
           Expanded(
-            child: OutlinedButton(
+            child: Tombol(
+              gaya: GayaTombol.garis,
               onPressed: sibuk ? null : _c.bagikan,
-              child: Text(context.t.bagikan),
+              label: context.t.bagikan,
             ),
           ),
           Expanded(child: _TombolHapus(onPressed: sibuk ? null : _hapus)),
@@ -209,7 +192,7 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
   // Rekaman rusak tidak boleh diputar, dibagikan, atau disimpan (TB-08): hanya Hapus.
   List<Widget> _tampilanRusak(Rekaman r) => [
     KartuKeadaan(
-      ikon: Icons.warning_amber_rounded,
+      ikon: AppIkon.peringatan,
       judul: context.t.rekamanRusakJudul,
       pesan: context.t.rekamanTidakDapatDiputar,
     ),
@@ -226,55 +209,11 @@ class _TombolHapus extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return FilledButton(
-      style: FilledButton.styleFrom(
-        backgroundColor: scheme.error,
-        foregroundColor: scheme.onError,
-      ),
-      onPressed: onPressed,
-      child: Text(context.t.hapus),
-    );
-  }
-}
-
-class _PenandaBelumDisimpan extends StatelessWidget {
-  const _PenandaBelumDisimpan();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s12,
-        vertical: AppSpacing.s4,
-      ),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainer,
-        borderRadius: AppRadius.circular(AppRadius.penuh),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.s8,
-        children: [
-          ExcludeSemantics(
-            child: Icon(
-              Icons.info_outline,
-              size: 16,
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            context.t.belumDisimpan,
-            style: Theme.of(
-              context,
-            ).textTheme.labelLarge?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Tombol(
+    gaya: GayaTombol.bahayaLembut,
+    onPressed: onPressed,
+    label: context.t.hapus,
+  );
 }
 
 class _InformasiBerkas extends StatelessWidget {
@@ -284,34 +223,30 @@ class _InformasiBerkas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     Widget kolom(String label, String nilai) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          Text(nilai, style: text.labelLarge),
+          Text(label, style: AppText.kecil),
+          Text(nilai, style: AppText.label),
         ],
       ),
     );
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s16),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        borderRadius: AppRadius.circular(AppRadius.r20),
+        color: AppColors.permukaan,
+        borderRadius: AppRadius.circular(AppRadius.r16),
+        border: Border.all(color: AppColors.garis),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.s12,
         children: [
-          Text(rekaman.nama, style: text.titleMedium),
+          Text(rekaman.nama, style: AppText.sub),
           Text(
             FormatRekaman.tanggalJam(rekaman.waktu, bahasa: context.kodeBahasa),
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+            style: AppText.isi,
           ),
           Row(
             spacing: AppSpacing.s8,
@@ -359,12 +294,9 @@ class _TidakDitemukan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s20,
-        vertical: AppSpacing.s12,
-      ),
+      padding: KolomLayar.padding,
       child: KartuKeadaan(
-        ikon: Icons.search,
+        ikon: AppIkon.cari,
         judul: context.t.rekamanTidakDitemukanJudul,
         pesan: context.t.rekamanTidakDitemukanPesan,
         labelAksi: context.t.kembaliKeHasil,

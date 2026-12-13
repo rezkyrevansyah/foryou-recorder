@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show MaterialApp;
+import 'package:flutter/widgets.dart';
 import 'app/app_shell.dart';
 import 'l10n/app_localizations.dart';
 import 'recorder/daftar_rekaman_controller.dart';
@@ -9,6 +10,7 @@ import 'recorder/perekam_controller.dart';
 import 'recorder/perekam_platform.dart';
 import 'recorder/rekaman_repository.dart';
 import 'screens/pratinjau_screen.dart';
+import 'theme/app_text.dart';
 import 'theme/app_theme.dart';
 
 void main() => runApp(
@@ -71,6 +73,9 @@ class _ForYouAppState extends State<ForYouApp> {
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
+        // Gaya teks dasar untuk semua rute, supaya teks tanpa Material tidak jatuh ke gaya darurat.
+        builder: (context, child) =>
+            DefaultTextStyle(style: AppText.isi, child: child!),
         locale: Locale(_pengaturan.bahasa.kode),
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,

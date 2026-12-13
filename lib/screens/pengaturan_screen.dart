@@ -1,14 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/bahasa_aplikasi.dart';
 import '../models/preset_kualitas.dart';
 import '../recorder/pengaturan_controller.dart';
 import '../l10n/konteks.dart';
 import '../l10n/teks_model.dart';
+import '../theme/app_ikon.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/banner_pesan.dart';
 import '../widgets/kartu_sakelar.dart';
+import '../widgets/grup_baris.dart';
 import '../widgets/kartu_tautan.dart';
+import '../widgets/kolom_layar.dart';
 import '../widgets/pengantar_layar.dart';
 import '../widgets/pilihan_radio.dart';
 
@@ -25,92 +29,86 @@ class PengaturanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     return ListenableBuilder(
       listenable: controller,
-      builder: (context, _) => SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.s20,
-          vertical: AppSpacing.s12,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.s16,
-          children: [
-            PengantarLayar(
-              eyebrow: context.t.eyebrowPreferensi,
-              judul: context.t.pengaturanJudul,
-              keterangan: context.t.pengaturanKeterangan,
+      builder: (context, _) => KolomLayar(
+        children: [
+          PengantarLayar(
+            eyebrow: context.t.eyebrowPreferensi,
+            judul: context.t.pengaturanJudul,
+            keterangan: context.t.pengaturanKeterangan,
+          ),
+          if (controller.gagalSimpan)
+            BannerPesan(
+              teks: context.t.pesanPengaturanGagalSimpan,
+              galat: true,
             ),
-            if (controller.gagalSimpan)
-              BannerPesan(
-                teks: context.t.pesanPengaturanGagalSimpan,
-                galat: true,
+          const SizedBox(height: AppSpacing.s4),
+          _Bagian(judul: context.t.kualitasRekaman),
+          GrupBaris(
+            children: [
+              for (final preset in PresetKualitas.values)
+                PilihanRadio(
+                  key: ValueKey('preset-${preset.name}'),
+                  judul: preset.judul(context.t),
+                  keterangan:
+                      '${preset.rincian} · ${preset.perkiraanUkuran(context.t)}',
+                  ikon: AppIkon.kualitas,
+                  terpilih: controller.preset == preset,
+                  onTap: () => controller.ubahPreset(preset),
+                ),
+            ],
+          ),
+          Text(context.t.ukuranBergantung, style: AppText.kecil),
+          const SizedBox(height: AppSpacing.s4),
+          GrupBaris(
+            children: [
+              KartuSakelar(
+                judul: context.t.hitungMundurKartuJudul,
+                keterangan: context.t.hitungMundurKartuKet,
+                nilai: controller.hitungMundur,
+                onUbah: controller.ubahHitungMundur,
               ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.s8,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    context.t.kualitasRekaman,
-                    style: text.titleMedium,
-                  ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s4),
+          _Bagian(judul: context.t.bahasaJudul),
+          GrupBaris(
+            children: [
+              for (final bahasa in BahasaAplikasi.values)
+                PilihanRadio(
+                  key: ValueKey('bahasa-${bahasa.name}'),
+                  judul: bahasa.nama(context.t),
+                  keterangan: bahasa.keterangan(context.t),
+                  ikon: AppIkon.bahasa,
+                  terpilih: controller.bahasa == bahasa,
+                  onTap: () => controller.ubahBahasa(bahasa),
                 ),
-                for (final preset in PresetKualitas.values)
-                  PilihanRadio(
-                    key: ValueKey('preset-${preset.name}'),
-                    judul: preset.judul(context.t),
-                    keterangan:
-                        '${preset.rincian} · ${preset.perkiraanUkuran(context.t)}',
-                    ikon: Icons.speed,
-                    terpilih: controller.preset == preset,
-                    onTap: () => controller.ubahPreset(preset),
-                  ),
-                Text(
-                  context.t.ukuranBergantung,
-                  style: text.bodySmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-            KartuSakelar(
-              judul: context.t.hitungMundurKartuJudul,
-              keterangan: context.t.hitungMundurKartuKet,
-              nilai: controller.hitungMundur,
-              onUbah: controller.ubahHitungMundur,
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.s8,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(context.t.bahasaJudul, style: text.titleMedium),
-                ),
-                for (final bahasa in BahasaAplikasi.values)
-                  PilihanRadio(
-                    key: ValueKey('bahasa-${bahasa.name}'),
-                    judul: bahasa.nama(context.t),
-                    keterangan: bahasa.keterangan(context.t),
-                    ikon: Icons.language,
-                    terpilih: controller.bahasa == bahasa,
-                    onTap: () => controller.ubahBahasa(bahasa),
-                  ),
-              ],
-            ),
-            KartuTautan(
-              ikon: Icons.info_outline,
-              judul: context.t.tentangTautanJudul,
-              keterangan: context.t.tentangTautanKet,
-              onTap: onBukaTentang,
-            ),
-          ],
-        ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s4),
+          GrupBaris(
+            children: [
+              KartuTautan(
+                ikon: AppIkon.info,
+                judul: context.t.tentangTautanJudul,
+                keterangan: context.t.tentangTautanKet,
+                onTap: onBukaTentang,
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
+}
+
+class _Bagian extends StatelessWidget {
+  const _Bagian({required this.judul});
+
+  final String judul;
+
+  @override
+  Widget build(BuildContext context) =>
+      Semantics(header: true, child: Text(judul, style: AppText.sub));
 }

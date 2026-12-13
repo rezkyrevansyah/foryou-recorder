@@ -1,14 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show RefreshIndicator;
+import 'package:flutter/widgets.dart';
 
 import '../l10n/konteks.dart';
 import '../models/rekaman.dart';
 import '../recorder/daftar_rekaman_controller.dart';
 import '../recorder/rekaman_repository.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/banner_pesan.dart';
 import '../widgets/item_rekaman.dart';
 import '../widgets/kartu_keadaan.dart';
+import '../widgets/kolom_layar.dart';
+import '../widgets/memuat.dart';
 import '../widgets/pengantar_layar.dart';
+import '../widgets/tombol.dart';
 
 /// Rute `/hasil` (F04): rekaman `Belum Disimpan` dan `Rusak`, terbaru di atas.
 class HasilRekamanScreen extends StatelessWidget {
@@ -35,13 +41,12 @@ class HasilRekamanScreen extends StatelessWidget {
             daftar.status == StatusDaftar.siap && items.isNotEmpty;
         return RefreshIndicator(
           onRefresh: daftar.muat,
+          color: AppColors.tinta,
+          backgroundColor: AppColors.permukaan,
           child: ListView(
             // Selalu bisa ditarik, termasuk saat isi lebih pendek dari layar.
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s20,
-              vertical: AppSpacing.s12,
-            ),
+            padding: KolomLayar.padding,
             children: [
               PengantarLayar(
                 eyebrow: context.t.eyebrowPenyimpananLokal,
@@ -69,13 +74,13 @@ class HasilRekamanScreen extends StatelessWidget {
         return const [
           Padding(
             padding: EdgeInsets.symmetric(vertical: AppSpacing.s40),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: Memuat()),
           ),
         ];
       case StatusDaftar.gagal:
         return [
           KartuKeadaan(
-            ikon: Icons.warning_amber_rounded,
+            ikon: AppIkon.peringatan,
             judul: context.t.tidakDapatMemuat,
             pesan: context.t.dataRekamanGagalDimuat,
             labelAksi: context.t.cobaLagi,
@@ -83,10 +88,10 @@ class HasilRekamanScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.s16),
           Center(
-            child: TextButton(
-              style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+            child: Tombol(
+              label: context.t.keBeranda,
+              gaya: GayaTombol.teks,
               onPressed: onKeBeranda,
-              child: Text(context.t.keBeranda),
             ),
           ),
         ];
@@ -94,7 +99,7 @@ class HasilRekamanScreen extends StatelessWidget {
         if (!tampilItem) {
           return [
             KartuKeadaan(
-              ikon: Icons.video_library_outlined,
+              ikon: AppIkon.video,
               judul: context.t.belumAdaRekamanJudul,
               pesan: context.t.belumAdaRekamanPesan,
               labelAksi: context.t.keBeranda,

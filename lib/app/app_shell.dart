@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' show MaterialPageRoute, Scaffold;
+import 'package:flutter/widgets.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/konteks.dart';
@@ -17,7 +18,10 @@ import '../screens/pengaturan_screen.dart';
 import '../recorder/pratinjau_controller.dart';
 import '../screens/pratinjau_screen.dart';
 import '../screens/tentang_screen.dart';
-import '../theme/app_tokens.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
+import '../widgets/nav_bawah.dart';
+import '../widgets/toast_app.dart';
 
 /// Kerangka ruang kerja Pengguna: AppBar, isi tab, dan navigasi bawah (DESIGN.md Bagian 5).
 class AppShell extends StatefulWidget {
@@ -44,26 +48,24 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _Tab {
-  const _Tab(this.judul, this.ikon, this.ikonAktif);
-  final String judul;
-  final IconData ikon;
-  final IconData ikonAktif;
-}
-
-List<_Tab> _tabs(AppLocalizations t) => [
-  _Tab(t.tabBeranda, Icons.home_outlined, Icons.home),
-  _Tab(t.tabHasilRekaman, Icons.video_library_outlined, Icons.video_library),
-  _Tab(t.tabPengaturan, Icons.settings_outlined, Icons.settings),
+List<ItemNav> _tabs(AppLocalizations t, int belumDisimpan) => [
+  ItemNav(judul: t.tabBeranda, ikon: AppIkon.rumah),
+  ItemNav(
+    judul: t.tabHasilRekaman,
+    ikon: AppIkon.video,
+    lencana: belumDisimpan,
+  ),
+  ItemNav(judul: t.tabPengaturan, ikon: AppIkon.pengaturan),
 ];
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   int _index = 0;
   String? _idDibuka;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.perekam.addListener(_rekamanSelesai);
     widget.daftar.muat();
     _rekamanSelesai();
@@ -78,8 +80,17 @@ class _AppShellState extends State<AppShell> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.perekam.removeListener(_rekamanSelesai);
     super.dispose();
+  }
+
+  // Ruang kosong bisa berubah saat aplikasi di latar belakang.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(widget.perekam.segarkanRuang());
+    }
   }
 
   /// Rekaman baru selesai (tombol Berhenti di aplikasi atau notifikasi): daftar dimuat ulang
@@ -115,78 +126,45 @@ class _AppShellState extends State<AppShell> {
     // Pasca-aksi Simpan atau Hapus: kembali ke Hasil Rekaman dengan pemberitahuan singkat (PRD F05).
     if (pesan == null) return;
     setState(() => _index = 1);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Row(
-            spacing: AppSpacing.s12,
-            children: [
-              ExcludeSemantics(
-                child: Icon(
-                  Icons.check,
-                  size: AppSpacing.s20,
-                  color: Theme.of(context).colorScheme.onInverseSurface,
-                ),
-              ),
-              Expanded(child: Text(pesan)),
-            ],
-          ),
-        ),
-      );
-  }
-
-  Widget _ikon(IconData data, int i) {
-    final ikon = Icon(data);
-    final jumlah = widget.daftar.jumlahBelumDisimpan;
-    if (i != 1 || jumlah <= 0) return ikon;
-    return Badge(label: Text('$jumlah'), child: ikon);
+    ToastApp.tampil(context, pesan);
   }
 
   @override
   Widget build(BuildContext context) {
-    final tabs = _tabs(context.t);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_index == 0 ? context.t.appTitle : tabs[_index].judul),
-        titleTextStyle: Theme.of(context).textTheme.titleLarge,
-      ),
-      body: IndexedStack(
-        index: _index,
-        children: [
-          BerandaScreen(
-            controller: widget.perekam,
-            onBukaPengaturan: () => setState(() => _index = 2),
-          ),
-          HasilRekamanScreen(
-            daftar: widget.daftar,
-            repo: widget.repo,
-            onBukaRekaman: (Rekaman r) => _bukaPratinjau(r.id),
-            onKeBeranda: () => setState(() => _index = 0),
-          ),
-          PengaturanScreen(
-            controller: widget.pengaturan,
-            onBukaTentang: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => TentangScreen(info: widget.info),
+      backgroundColor: AppColors.kanvas,
+      body: SafeArea(
+        bottom: false,
+        child: IndexedStack(
+          index: _index,
+          children: [
+            BerandaScreen(
+              controller: widget.perekam,
+              onBukaPengaturan: () => setState(() => _index = 2),
+            ),
+            HasilRekamanScreen(
+              daftar: widget.daftar,
+              repo: widget.repo,
+              onBukaRekaman: (Rekaman r) => _bukaPratinjau(r.id),
+              onKeBeranda: () => setState(() => _index = 0),
+            ),
+            PengaturanScreen(
+              controller: widget.pengaturan,
+              onBukaTentang: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => TentangScreen(info: widget.info),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       bottomNavigationBar: ListenableBuilder(
         listenable: widget.daftar,
-        builder: (context, _) => NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: (i) => setState(() => _index = i),
-          destinations: [
-            for (var i = 0; i < tabs.length; i++)
-              NavigationDestination(
-                icon: _ikon(tabs[i].ikon, i),
-                selectedIcon: _ikon(tabs[i].ikonAktif, i),
-                label: tabs[i].judul,
-              ),
-          ],
+        builder: (context, _) => NavBawah(
+          item: _tabs(context.t, widget.daftar.jumlahBelumDisimpan),
+          terpilih: _index,
+          onPilih: (i) => setState(() => _index = i),
         ),
       ),
     );

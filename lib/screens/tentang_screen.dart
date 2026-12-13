@@ -1,8 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../l10n/konteks.dart';
 import '../recorder/info_aplikasi.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
+import '../widgets/header_layar.dart';
+import '../widgets/kolom_layar.dart';
 
 /// Rute `/pengaturan/tentang` (F07): versi, pernyataan privasi, dan catatan pemakaian.
 class TentangScreen extends StatelessWidget {
@@ -12,8 +17,6 @@ class TentangScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     final t = context.t;
     final catatan = [
       t.tentangCatatan1,
@@ -21,73 +24,83 @@ class TentangScreen extends StatelessWidget {
       t.tentangCatatan3,
       t.tentangCatatan4,
     ];
-    return Scaffold(
-      appBar: AppBar(title: Text(t.tentangTautanJudul)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s20,
-            vertical: AppSpacing.s12,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.s16,
-            children: [
-              _Identitas(info: info),
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.s16),
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerLow,
-                  borderRadius: AppRadius.circular(AppRadius.r20),
-                ),
+    return ColoredBox(
+      color: AppColors.kanvas,
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            HeaderLayar(
+              judul: t.tentangTautanJudul,
+              onKembali: () => Navigator.of(context).maybePop(),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: KolomLayar.padding,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.s8,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.s16,
                   children: [
-                    Row(
-                      spacing: AppSpacing.s8,
+                    _Identitas(info: info),
+                    _Kotak(
                       children: [
-                        ExcludeSemantics(
-                          child: Icon(
-                            Icons.verified_user_outlined,
-                            size: 20,
-                            color: scheme.primary,
-                          ),
+                        Row(
+                          spacing: AppSpacing.s8,
+                          children: [
+                            const ExcludeSemantics(
+                              child: Icon(
+                                AppIkon.perisai,
+                                size: 18,
+                                color: AppColors.hijauTeks,
+                              ),
+                            ),
+                            Text(t.tentangPrivasiJudul, style: AppText.sub),
+                          ],
                         ),
-                        Text(t.tentangPrivasiJudul, style: text.titleMedium),
+                        Text(t.tentangPrivasiIsi, style: AppText.isi),
                       ],
                     ),
-                    Text(
-                      t.tentangPrivasiIsi,
-                      style: text.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
+                    Semantics(
+                      header: true,
+                      child: Text(t.tentangCatatanJudul, style: AppText.sub),
+                    ),
+                    _Kotak(
+                      jarak: AppSpacing.s12,
+                      children: [
+                        for (var i = 0; i < catatan.length; i++)
+                          _Catatan(nomor: i + 1, teks: catatan[i]),
+                      ],
                     ),
                   ],
                 ),
               ),
-              Semantics(
-                header: true,
-                child: Text(t.tentangCatatanJudul, style: text.titleMedium),
-              ),
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.s16),
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerLow,
-                  borderRadius: AppRadius.circular(AppRadius.r20),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.s12,
-                  children: [
-                    for (var i = 0; i < catatan.length; i++)
-                      _Catatan(nomor: i + 1, teks: catatan[i]),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _Kotak extends StatelessWidget {
+  const _Kotak({required this.children, this.jarak = AppSpacing.s8});
+
+  final List<Widget> children;
+  final double jarak;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.s16),
+      decoration: BoxDecoration(
+        color: AppColors.permukaan,
+        borderRadius: AppRadius.circular(AppRadius.r16),
+        border: Border.all(color: AppColors.garis),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: jarak,
+        children: children,
       ),
     );
   }
@@ -100,58 +113,52 @@ class _Identitas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s20,
-        vertical: AppSpacing.s16,
-      ),
-      decoration: BoxDecoration(
-        color: scheme.primaryContainer,
-        borderRadius: AppRadius.circular(AppRadius.r28),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.s8,
-        children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: scheme.surface,
-              shape: BoxShape.circle,
-            ),
-            child: ExcludeSemantics(
-              child: Icon(Icons.adjust, size: 24, color: scheme.primary),
+    return Row(
+      spacing: AppSpacing.s16,
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(
+            color: AppColors.tinta,
+            borderRadius: AppRadius.circular(AppRadius.r16),
+          ),
+          child: Center(
+            child: Container(
+              width: 20,
+              height: 20,
+              decoration: const BoxDecoration(
+                color: AppColors.merah,
+                shape: BoxShape.circle,
+              ),
             ),
           ),
-          Text(
-            context.t.appTitle,
-            style: text.headlineLarge?.copyWith(
-              color: scheme.onPrimaryContainer,
-            ),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(context.t.appTitle, style: AppText.judul),
+              FutureBuilder<String?>(
+                future: info.versi(),
+                builder: (context, snapshot) {
+                  final versi = snapshot.data;
+                  // Tinggi baris dijaga agar tata letak tidak melonjak saat versi selesai dibaca.
+                  return ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 20),
+                    child: versi == null
+                        ? null
+                        : Text(
+                            context.t.versiAplikasi(versi),
+                            style: AppText.isi,
+                          ),
+                  );
+                },
+              ),
+            ],
           ),
-          FutureBuilder<String?>(
-            future: info.versi(),
-            builder: (context, snapshot) {
-              final versi = snapshot.data;
-              // Tinggi baris dijaga agar kartu tidak melonjak saat versi selesai dibaca.
-              return ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 20),
-                child: versi == null
-                    ? null
-                    : Text(
-                        context.t.versiAplikasi(versi),
-                        style: text.labelLarge?.copyWith(
-                          color: scheme.onPrimaryContainer,
-                        ),
-                      ),
-              );
-            },
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -164,25 +171,21 @@ class _Catatan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpacing.s8,
+      spacing: AppSpacing.s12,
       children: [
         // Nomor hanya hiasan visual, jadi tidak dibacakan.
         ExcludeSemantics(
-          child: Text(
-            nomor.toString().padLeft(2, '0'),
-            style: text.labelSmall?.copyWith(color: scheme.primary),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              nomor.toString().padLeft(2, '0'),
+              style: AppText.labelKecil.copyWith(color: AppColors.hijauTeks),
+            ),
           ),
         ),
-        Expanded(
-          child: Text(
-            teks,
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-        ),
+        Expanded(child: Text(teks, style: AppText.isi)),
       ],
     );
   }
