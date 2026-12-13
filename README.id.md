@@ -110,6 +110,10 @@ Tanpa kunci tanda tangan, build rilis memakai kunci debug supaya kontributor tet
 
 Mesin perekam ditulis langsung dengan Kotlin tanpa plugin: `MediaProjection` menangkap layar, `MediaCodec` menyandikan video H.264 dan suara AAC, dan `MediaMuxer` menulis berkas MP4. Lapisan tipis saluran platform menghubungkannya ke antarmuka Flutter. Alasan lengkapnya ada di [docs/keputusan-teknis.md](docs/keputusan-teknis.md).
 
+## Dukung proyek ini
+
+ForYou Recorder gratis, tanpa iklan, dan tanpa pelacakan. Bila aplikasi ini bermanfaat, Anda dapat mendukung pengembangannya lewat [Saweria](https://saweria.co/niceguypan). Dukungan bersifat sukarela, dan aplikasi berfungsi sama tanpa itu.
+
 ## Lisensi
 
 [MIT](LICENSE) © 2026 M. Rezky Revansyah Suprihono

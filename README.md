@@ -110,6 +110,10 @@ Without a signing key, the release build falls back to the debug key so contribu
 
 The recording engine is native Kotlin, not a plugin: `MediaProjection` captures the screen, `MediaCodec` encodes H.264 video and AAC audio, and `MediaMuxer` writes the MP4. A thin layer of platform channels connects it to the Flutter interface. See [docs/keputusan-teknis.md](docs/keputusan-teknis.md) for the reasoning.
 
+## Sponsor this project
+
+ForYou Recorder is free, with no ads and no tracking. If it is useful to you, you can support its development on [Saweria](https://saweria.co/niceguypan). Sponsoring is optional, and the app works the same without it.
+
 ## License
 
 [MIT](LICENSE) © 2026 M. Rezky Revansyah Suprihono
