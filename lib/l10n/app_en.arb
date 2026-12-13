@@ -123,5 +123,20 @@
   "bahasaIndonesiaNama": "Bahasa Indonesia",
   "bahasaIndonesiaKet": "The app is shown in Indonesian.",
   "bahasaInggrisNama": "English",
-  "bahasaInggrisKet": "The app is shown in English."
+  "bahasaInggrisKet": "The app is shown in English.",
+  "tentangPrivasiJudul": "Device privacy",
+  "tentangPrivasiIsi": "This app uses no account, does not connect to the internet, and does not send any data.",
+  "tentangCatatanJudul": "Usage notes",
+  "tentangCatatan1": "Internal audio can only be recorded on Android 10 or later, and some apps may block it.",
+  "tentangCatatan2": "Internal audio may not be recorded when certain Bluetooth headsets are used.",
+  "tentangCatatan3": "Content protected by other apps (for example banking screens or paid streaming services) may be recorded as a black screen.",
+  "tentangCatatan4": "Recordings that are not saved to the gallery are also lost when the app is uninstalled.",
+  "versiAplikasi": "Version {versi}",
+  "@versiAplikasi": {
+    "placeholders": {
+      "versi": {
+        "type": "String"
+      }
+    }
+  }
 }

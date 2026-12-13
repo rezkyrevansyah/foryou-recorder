@@ -673,6 +673,54 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Tampilan aplikasi dalam bahasa Inggris.'**
   String get bahasaInggrisKet;
+
+  /// No description provided for @tentangPrivasiJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Privasi perangkat'**
+  String get tentangPrivasiJudul;
+
+  /// No description provided for @tentangPrivasiIsi.
+  ///
+  /// In id, this message translates to:
+  /// **'Aplikasi ini tidak memakai akun, tidak terhubung ke internet, dan tidak mengirim data apa pun.'**
+  String get tentangPrivasiIsi;
+
+  /// No description provided for @tentangCatatanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan pemakaian'**
+  String get tentangCatatanJudul;
+
+  /// No description provided for @tentangCatatan1.
+  ///
+  /// In id, this message translates to:
+  /// **'Suara internal hanya dapat direkam di Android 10 ke atas dan dapat diblokir oleh sebagian aplikasi.'**
+  String get tentangCatatan1;
+
+  /// No description provided for @tentangCatatan2.
+  ///
+  /// In id, this message translates to:
+  /// **'Suara internal dapat tidak terekam bila memakai headset Bluetooth tertentu.'**
+  String get tentangCatatan2;
+
+  /// No description provided for @tentangCatatan3.
+  ///
+  /// In id, this message translates to:
+  /// **'Konten yang dilindungi aplikasi lain (misalnya layar perbankan atau layanan tontonan berbayar) dapat terekam sebagai layar hitam.'**
+  String get tentangCatatan3;
+
+  /// No description provided for @tentangCatatan4.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman yang belum disimpan ke galeri ikut hilang bila aplikasi dihapus.'**
+  String get tentangCatatan4;
+
+  /// No description provided for @versiAplikasi.
+  ///
+  /// In id, this message translates to:
+  /// **'Versi {versi}'**
+  String versiAplikasi(String versi);
 }
 
 class _AppLocalizationsDelegate

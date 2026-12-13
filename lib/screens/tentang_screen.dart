@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/konteks.dart';
 import '../recorder/info_aplikasi.dart';
 import '../theme/app_tokens.dart';
 
@@ -9,22 +10,19 @@ class TentangScreen extends StatelessWidget {
 
   final InfoAplikasi info;
 
-  static const pernyataanPrivasi =
-      'Aplikasi ini tidak memakai akun, tidak terhubung ke internet, dan tidak mengirim data apa pun.';
-
-  static const catatan = [
-    'Suara internal hanya dapat direkam di Android 10 ke atas dan dapat diblokir oleh sebagian aplikasi.',
-    'Suara internal dapat tidak terekam bila memakai headset Bluetooth tertentu.',
-    'Konten yang dilindungi aplikasi lain (misalnya layar perbankan atau layanan tontonan berbayar) dapat terekam sebagai layar hitam.',
-    'Rekaman yang belum disimpan ke galeri ikut hilang bila aplikasi dihapus.',
-  ];
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    final t = context.t;
+    final catatan = [
+      t.tentangCatatan1,
+      t.tentangCatatan2,
+      t.tentangCatatan3,
+      t.tentangCatatan4,
+    ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Tentang dan Catatan')),
+      appBar: AppBar(title: Text(t.tentangTautanJudul)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
@@ -56,11 +54,11 @@ class TentangScreen extends StatelessWidget {
                             color: scheme.primary,
                           ),
                         ),
-                        Text('Privasi perangkat', style: text.titleMedium),
+                        Text(t.tentangPrivasiJudul, style: text.titleMedium),
                       ],
                     ),
                     Text(
-                      pernyataanPrivasi,
+                      t.tentangPrivasiIsi,
                       style: text.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -70,7 +68,7 @@ class TentangScreen extends StatelessWidget {
               ),
               Semantics(
                 header: true,
-                child: Text('Catatan pemakaian', style: text.titleMedium),
+                child: Text(t.tentangCatatanJudul, style: text.titleMedium),
               ),
               Container(
                 padding: const EdgeInsets.all(AppSpacing.s16),
@@ -129,7 +127,7 @@ class _Identitas extends StatelessWidget {
             ),
           ),
           Text(
-            'ForYou Recorder',
+            context.t.appTitle,
             style: text.headlineLarge?.copyWith(
               color: scheme.onPrimaryContainer,
             ),
@@ -144,7 +142,7 @@ class _Identitas extends StatelessWidget {
                 child: versi == null
                     ? null
                     : Text(
-                        'Versi $versi',
+                        context.t.versiAplikasi(versi),
                         style: text.labelLarge?.copyWith(
                           color: scheme.onPrimaryContainer,
                         ),

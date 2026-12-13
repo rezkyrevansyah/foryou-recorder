@@ -330,4 +330,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bahasaInggrisKet => 'The app is shown in English.';
+
+  @override
+  String get tentangPrivasiJudul => 'Device privacy';
+
+  @override
+  String get tentangPrivasiIsi =>
+      'This app uses no account, does not connect to the internet, and does not send any data.';
+
+  @override
+  String get tentangCatatanJudul => 'Usage notes';
+
+  @override
+  String get tentangCatatan1 =>
+      'Internal audio can only be recorded on Android 10 or later, and some apps may block it.';
+
+  @override
+  String get tentangCatatan2 =>
+      'Internal audio may not be recorded when certain Bluetooth headsets are used.';
+
+  @override
+  String get tentangCatatan3 =>
+      'Content protected by other apps (for example banking screens or paid streaming services) may be recorded as a black screen.';
+
+  @override
+  String get tentangCatatan4 =>
+      'Recordings that are not saved to the gallery are also lost when the app is uninstalled.';
+
+  @override
+  String versiAplikasi(String versi) {
+    return 'Version $versi';
+  }
 }

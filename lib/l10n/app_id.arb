@@ -123,5 +123,20 @@
   "bahasaIndonesiaNama": "Bahasa Indonesia",
   "bahasaIndonesiaKet": "Tampilan aplikasi dalam bahasa Indonesia.",
   "bahasaInggrisNama": "English",
-  "bahasaInggrisKet": "Tampilan aplikasi dalam bahasa Inggris."
+  "bahasaInggrisKet": "Tampilan aplikasi dalam bahasa Inggris.",
+  "tentangPrivasiJudul": "Privasi perangkat",
+  "tentangPrivasiIsi": "Aplikasi ini tidak memakai akun, tidak terhubung ke internet, dan tidak mengirim data apa pun.",
+  "tentangCatatanJudul": "Catatan pemakaian",
+  "tentangCatatan1": "Suara internal hanya dapat direkam di Android 10 ke atas dan dapat diblokir oleh sebagian aplikasi.",
+  "tentangCatatan2": "Suara internal dapat tidak terekam bila memakai headset Bluetooth tertentu.",
+  "tentangCatatan3": "Konten yang dilindungi aplikasi lain (misalnya layar perbankan atau layanan tontonan berbayar) dapat terekam sebagai layar hitam.",
+  "tentangCatatan4": "Rekaman yang belum disimpan ke galeri ikut hilang bila aplikasi dihapus.",
+  "versiAplikasi": "Versi {versi}",
+  "@versiAplikasi": {
+    "placeholders": {
+      "versi": {
+        "type": "String"
+      }
+    }
+  }
 }

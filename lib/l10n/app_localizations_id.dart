@@ -325,4 +325,35 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get bahasaInggrisKet => 'Tampilan aplikasi dalam bahasa Inggris.';
+
+  @override
+  String get tentangPrivasiJudul => 'Privasi perangkat';
+
+  @override
+  String get tentangPrivasiIsi =>
+      'Aplikasi ini tidak memakai akun, tidak terhubung ke internet, dan tidak mengirim data apa pun.';
+
+  @override
+  String get tentangCatatanJudul => 'Catatan pemakaian';
+
+  @override
+  String get tentangCatatan1 =>
+      'Suara internal hanya dapat direkam di Android 10 ke atas dan dapat diblokir oleh sebagian aplikasi.';
+
+  @override
+  String get tentangCatatan2 =>
+      'Suara internal dapat tidak terekam bila memakai headset Bluetooth tertentu.';
+
+  @override
+  String get tentangCatatan3 =>
+      'Konten yang dilindungi aplikasi lain (misalnya layar perbankan atau layanan tontonan berbayar) dapat terekam sebagai layar hitam.';
+
+  @override
+  String get tentangCatatan4 =>
+      'Rekaman yang belum disimpan ke galeri ikut hilang bila aplikasi dihapus.';
+
+  @override
+  String versiAplikasi(String versi) {
+    return 'Versi $versi';
+  }
 }
