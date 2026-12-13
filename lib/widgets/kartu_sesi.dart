@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/preset_kualitas.dart';
 import '../models/sumber_suara.dart';
+import '../l10n/konteks.dart';
+import '../l10n/teks_model.dart';
 import '../theme/app_tokens.dart';
 
 /// Ringkasan sumber suara dan kualitas yang dipakai sesi rekaman (Figma: "Pengaturan sesi").
@@ -29,9 +31,9 @@ class KartuSesi extends StatelessWidget {
             'Sumber suara',
             style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
-          Text(sumber.judul, style: text.labelLarge),
+          Text(sumber.judul(context.t), style: text.labelLarge),
           Text(
-            preset.ringkas,
+            preset.ringkas(context.t),
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],

@@ -10,8 +10,14 @@ import 'package:foryou_recorder/recorder/pengaturan_controller.dart';
 import 'helpers.dart';
 import 'package:foryou_recorder/screens/hitung_mundur_view.dart';
 
+const _kunciSumber = {
+  'Suara internal': 'suaraInternal',
+  'Mikrofon': 'mikrofon',
+  'Tanpa suara': 'tanpaSuara',
+};
+
 Finder _centang(String judul) => find.descendant(
-  of: find.byKey(ValueKey('pilihan-$judul')),
+  of: find.byKey(ValueKey('pilihan-${_kunciSumber[judul]}')),
   matching: find.byIcon(Icons.check),
 );
 

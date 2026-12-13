@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/preset_kualitas.dart';
 import '../recorder/pengaturan_controller.dart';
+import '../l10n/konteks.dart';
+import '../l10n/teks_model.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/banner_pesan.dart';
 import '../widgets/kartu_sakelar.dart';
@@ -57,8 +59,9 @@ class PengaturanScreen extends StatelessWidget {
                 for (final preset in PresetKualitas.values)
                   PilihanRadio(
                     key: ValueKey('preset-${preset.name}'),
-                    judul: preset.judul,
-                    keterangan: '${preset.rincian} · ${preset.perkiraanUkuran}',
+                    judul: preset.judul(context.t),
+                    keterangan:
+                        '${preset.rincian} · ${preset.perkiraanUkuran(context.t)}',
                     ikon: Icons.speed,
                     terpilih: controller.preset == preset,
                     onTap: () => controller.ubahPreset(preset),

@@ -103,6 +103,66 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'ForYou Recorder'**
   String get appTitle;
+
+  /// No description provided for @sumberSuaraInternal.
+  ///
+  /// In id, this message translates to:
+  /// **'Suara internal'**
+  String get sumberSuaraInternal;
+
+  /// No description provided for @sumberSuaraInternalKet.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebagian aplikasi memblokir perekaman suara internal.'**
+  String get sumberSuaraInternalKet;
+
+  /// No description provided for @sumberMikrofon.
+  ///
+  /// In id, this message translates to:
+  /// **'Mikrofon'**
+  String get sumberMikrofon;
+
+  /// No description provided for @sumberMikrofonKet.
+  ///
+  /// In id, this message translates to:
+  /// **'Suara dari sekitar perangkat.'**
+  String get sumberMikrofonKet;
+
+  /// No description provided for @sumberTanpaSuara.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa suara'**
+  String get sumberTanpaSuara;
+
+  /// No description provided for @sumberTanpaSuaraKet.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekam layar tanpa audio.'**
+  String get sumberTanpaSuaraKet;
+
+  /// No description provided for @presetHemat.
+  ///
+  /// In id, this message translates to:
+  /// **'Hemat'**
+  String get presetHemat;
+
+  /// No description provided for @presetStandar.
+  ///
+  /// In id, this message translates to:
+  /// **'Standar'**
+  String get presetStandar;
+
+  /// No description provided for @presetTinggi.
+  ///
+  /// In id, this message translates to:
+  /// **'Tinggi'**
+  String get presetTinggi;
+
+  /// No description provided for @presetPerkiraanUkuran.
+  ///
+  /// In id, this message translates to:
+  /// **'sekitar {mb} MB/menit'**
+  String presetPerkiraanUkuran(int mb);
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../models/rekaman.dart';
 import '../recorder/pratinjau_controller.dart';
 import '../recorder/rekaman_repository.dart';
+import '../l10n/konteks.dart';
+import '../l10n/teks_model.dart';
 import '../theme/app_tokens.dart';
 import '../util/format_rekaman.dart';
 import '../widgets/banner_pesan.dart';
@@ -322,8 +324,14 @@ class _InformasiBerkas extends StatelessWidget {
           Row(
             spacing: AppSpacing.s8,
             children: [
-              kolom('Sumber suara', rekaman.sumber?.judul ?? 'Tidak diketahui'),
-              kolom('Kualitas', rekaman.preset?.ringkas ?? 'Tidak diketahui'),
+              kolom(
+                'Sumber suara',
+                rekaman.sumber?.judul(context.t) ?? 'Tidak diketahui',
+              ),
+              kolom(
+                'Kualitas',
+                rekaman.preset?.ringkas(context.t) ?? 'Tidak diketahui',
+              ),
             ],
           ),
         ],

@@ -1,4 +1,21 @@
 {
   "@@locale": "en",
-  "appTitle": "ForYou Recorder"
+  "appTitle": "ForYou Recorder",
+  "sumberSuaraInternal": "Internal audio",
+  "sumberSuaraInternalKet": "Some apps block internal audio recording.",
+  "sumberMikrofon": "Microphone",
+  "sumberMikrofonKet": "Sound from around the device.",
+  "sumberTanpaSuara": "No audio",
+  "sumberTanpaSuaraKet": "Record the screen without audio.",
+  "presetHemat": "Saver",
+  "presetStandar": "Standard",
+  "presetTinggi": "High",
+  "presetPerkiraanUkuran": "about {mb} MB/min",
+  "@presetPerkiraanUkuran": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/sumber_suara.dart';
 import '../recorder/perekam_controller.dart';
+import '../l10n/konteks.dart';
+import '../l10n/teks_model.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/banner_pesan.dart';
 import '../widgets/catatan_privasi.dart';
@@ -86,13 +88,13 @@ class _BerandaSiap extends StatelessWidget {
               Text('Sumber suara', style: text.titleMedium),
               for (final s in SumberSuara.values)
                 PilihanRadio(
-                  key: ValueKey('pilihan-${s.judul}'),
-                  judul: s.judul,
+                  key: ValueKey('pilihan-${s.name}'),
+                  judul: s.judul(context.t),
                   keterangan:
                       s == SumberSuara.suaraInternal &&
                           !controller.suaraInternalTersedia
                       ? 'Suara internal memerlukan Android 10 ke atas.'
-                      : s.keterangan,
+                      : s.keterangan(context.t),
                   ikon: _ikonSumber[s],
                   terpilih: s == controller.sumber,
                   onTap:
@@ -130,7 +132,7 @@ class _BerandaSiap extends StatelessWidget {
               ],
             ),
           _BarisKualitas(
-            nilai: controller.preset.ringkas,
+            nilai: controller.preset.ringkas(context.t),
             onTap: onBukaPengaturan,
           ),
           FilledButton(
