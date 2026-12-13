@@ -45,7 +45,7 @@ class PilStatus extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.only(
           left: AppSpacing.s8,
-          right: AppSpacing.s16,
+          right: AppSpacing.s12,
           top: AppSpacing.s4,
           bottom: AppSpacing.s4,
         ),
@@ -62,7 +62,10 @@ class PilStatus extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.s4),
             Flexible(
-              child: Text(teks, style: AppText.label.copyWith(color: isi)),
+              child: Text(
+                teks,
+                style: AppText.label.copyWith(color: isi, fontSize: 14),
+              ),
             ),
           ],
         ),

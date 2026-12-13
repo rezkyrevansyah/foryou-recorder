@@ -168,7 +168,7 @@ class _Kepala extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text(context.t.appTitle, style: AppText.judulHalaman),
+          child: Text(context.t.appTitle, style: AppText.judul),
         ),
         PilStatus(
           nada: ruangCukup ? NadaStatus.siap : NadaStatus.peringatan,
