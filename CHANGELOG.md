@@ -2,6 +2,18 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-13
+
+A new look. Every screen is redrawn with a minimal style and no Material components, and the home screen shows readiness as a small status pill.
+
+### Changed
+
+- New design: light and minimal, one green accent, thin lines, flat buttons, rows, switches, bottom bar, dialog, and toast drawn in the app. Inter and Lucide icons are bundled as assets.
+- Home: the large "Ready to record" banner is replaced by a one line pill with a blinking green dot. The record button is now a large round button.
+- The pill turns yellow and the record button is disabled when free space is below 200 MB, instead of failing only after a tap.
+- The APK is smaller (arm64 about 16.6 MB) because the Material icon font is no longer bundled.
+- Blinking and loading animations stop when the system animation setting is off.
+
 ## [1.1.0] - 2026-12-13
 
 English joins Indonesian as a display language, and deleting a recording no longer crashes the app.
@@ -48,5 +60,6 @@ First public release. Every V1 feature (F01 to F07 in [docs/prd.md](docs/prd.md)
 - Video keeps the orientation at the start of the recording.
 - A process killed during recording leaves an unplayable file, shown as damaged.
 
+[1.2.0]: https://github.com/rezkyrevansyah/foryou-recorder/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/rezkyrevansyah/foryou-recorder/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rezkyrevansyah/foryou-recorder/releases/tag/v1.0.0
