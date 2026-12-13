@@ -356,4 +356,13 @@ class AppLocalizationsId extends AppLocalizations {
   String versiAplikasi(String versi) {
     return 'Versi $versi';
   }
+
+  @override
+  String get notifSaluran => 'Perekaman layar';
+
+  @override
+  String get notifMerekam => 'Sedang merekam';
+
+  @override
+  String get notifDijeda => 'Rekaman dijeda';
 }

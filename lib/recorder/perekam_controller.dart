@@ -75,6 +75,9 @@ class PerekamController extends ChangeNotifier {
   Duration durasi = Duration.zero;
   int angkaHitung = 3;
   PesanPerekam? pesan;
+
+  /// Teks notifikasi sesuai bahasa yang dipilih. Diisi layar sebelum perekaman dimulai.
+  TeksNotifikasi? teksNotifikasi;
   RekamanSelesai? rekamanTerakhir;
 
   /// False bila Android di bawah 10, saat Suara internal tidak tersedia.
@@ -169,7 +172,7 @@ class PerekamController extends ChangeNotifier {
       }
     }
 
-    final berhasil = await _platform.mulai(preset);
+    final berhasil = await _platform.mulai(preset, teksNotifikasi);
     if (!berhasil) {
       fase = FasePerekam.siap;
       pesan = PesanPerekam.gagalMulai;

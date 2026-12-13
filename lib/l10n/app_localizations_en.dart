@@ -361,4 +361,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String versiAplikasi(String versi) {
     return 'Version $versi';
   }
+
+  @override
+  String get notifSaluran => 'Screen recording';
+
+  @override
+  String get notifMerekam => 'Recording';
+
+  @override
+  String get notifDijeda => 'Recording paused';
 }

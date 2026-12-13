@@ -1,5 +1,6 @@
 import '../models/bahasa_aplikasi.dart';
 import '../models/preset_kualitas.dart';
+import '../recorder/perekam_platform.dart';
 import '../recorder/pratinjau_controller.dart';
 import '../recorder/perekam_controller.dart';
 import '../models/sumber_suara.dart';
@@ -66,3 +67,14 @@ extension BahasaAplikasiTeks on BahasaAplikasi {
     BahasaAplikasi.inggris => t.bahasaInggrisKet,
   };
 }
+
+/// Teks notifikasi perekaman dalam bahasa yang sedang dipilih.
+TeksNotifikasi teksNotifikasi(AppLocalizations t) => TeksNotifikasi(
+  saluran: t.notifSaluran,
+  merekam: t.notifMerekam,
+  dijeda: t.notifDijeda,
+  jeda: t.jeda,
+  lanjut: t.lanjut,
+  berhenti: t.berhenti,
+  ruangPenuh: t.rekamanDihentikanRuang,
+);

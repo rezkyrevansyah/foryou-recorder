@@ -138,5 +138,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "notifSaluran": "Screen recording",
+  "notifMerekam": "Recording",
+  "notifDijeda": "Recording paused"
 }

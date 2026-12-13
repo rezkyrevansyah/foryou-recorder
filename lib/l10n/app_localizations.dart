@@ -721,6 +721,24 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Versi {versi}'**
   String versiAplikasi(String versi);
+
+  /// No description provided for @notifSaluran.
+  ///
+  /// In id, this message translates to:
+  /// **'Perekaman layar'**
+  String get notifSaluran;
+
+  /// No description provided for @notifMerekam.
+  ///
+  /// In id, this message translates to:
+  /// **'Sedang merekam'**
+  String get notifMerekam;
+
+  /// No description provided for @notifDijeda.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman dijeda'**
+  String get notifDijeda;
 }
 
 class _AppLocalizationsDelegate

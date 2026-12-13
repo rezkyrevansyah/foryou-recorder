@@ -12,6 +12,38 @@ class HasilSiap {
   final bool notifikasiAktif;
 }
 
+/// Teks notifikasi perekaman. Dikirim ke layanan native saat perekaman dimulai
+/// supaya notifikasi sesuai bahasa pilihan, tanpa terjemahan di sisi native.
+class TeksNotifikasi {
+  const TeksNotifikasi({
+    required this.saluran,
+    required this.merekam,
+    required this.dijeda,
+    required this.jeda,
+    required this.lanjut,
+    required this.berhenti,
+    required this.ruangPenuh,
+  });
+
+  final String saluran;
+  final String merekam;
+  final String dijeda;
+  final String jeda;
+  final String lanjut;
+  final String berhenti;
+  final String ruangPenuh;
+
+  Map<String, String> toMap() => {
+    'saluran': saluran,
+    'merekam': merekam,
+    'dijeda': dijeda,
+    'jeda': jeda,
+    'lanjut': lanjut,
+    'berhenti': berhenti,
+    'ruangPenuh': ruangPenuh,
+  };
+}
+
 /// Batas ke kode native. Dipisah agar logika perekaman bisa diuji tanpa perangkat.
 abstract interface class PerekamPlatform {
   /// Acara dari layanan perekam: status, tik, selesai, terlalu_singkat, galat.
@@ -19,7 +51,7 @@ abstract interface class PerekamPlatform {
 
   Future<int> versiAndroid();
   Future<HasilSiap> siapkan(SumberSuara sumber);
-  Future<bool> mulai(PresetKualitas preset);
+  Future<bool> mulai(PresetKualitas preset, TeksNotifikasi? teks);
   Future<void> jeda();
   Future<void> lanjut();
   Future<void> berhenti();
@@ -58,8 +90,11 @@ class PerekamPlatformChannel implements PerekamPlatform {
   }
 
   @override
-  Future<bool> mulai(PresetKualitas preset) async =>
-      (await _metode.invokeMethod<bool>('mulai', {'preset': preset.name})) ==
+  Future<bool> mulai(PresetKualitas preset, TeksNotifikasi? teks) async =>
+      (await _metode.invokeMethod<bool>('mulai', {
+        'preset': preset.name,
+        'teks': teks?.toMap(),
+      })) ==
       true;
 
   @override

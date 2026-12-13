@@ -12,6 +12,9 @@ class FakePlatform implements PerekamPlatform {
   HasilSiap hasilSiap;
   bool mulaiBerhasil = true;
 
+  /// Teks notifikasi yang dikirim pada `mulai` terakhir.
+  TeksNotifikasi? teksNotifikasiTerakhir;
+
   /// Membuat saluran native melempar galat, seperti PlatformException di perangkat.
   bool lemparSiapkan = false;
   bool lemparAksi = false;
@@ -41,7 +44,8 @@ class FakePlatform implements PerekamPlatform {
   }
 
   @override
-  Future<bool> mulai(PresetKualitas preset) async {
+  Future<bool> mulai(PresetKualitas preset, TeksNotifikasi? teks) async {
+    teksNotifikasiTerakhir = teks;
     panggilan.add('mulai:${preset.name}');
     return mulaiBerhasil;
   }

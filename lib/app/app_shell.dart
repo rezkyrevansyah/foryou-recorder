@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/konteks.dart';
+import '../l10n/teks_model.dart';
 import '../models/rekaman.dart';
 import '../recorder/daftar_rekaman_controller.dart';
 import '../recorder/info_aplikasi.dart';
@@ -66,6 +67,13 @@ class _AppShellState extends State<AppShell> {
     widget.perekam.addListener(_rekamanSelesai);
     widget.daftar.muat();
     _rekamanSelesai();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Notifikasi perekaman dibuat di sisi native, jadi teksnya ikut bahasa yang dipilih.
+    widget.perekam.teksNotifikasi = teksNotifikasi(context.t);
   }
 
   @override
