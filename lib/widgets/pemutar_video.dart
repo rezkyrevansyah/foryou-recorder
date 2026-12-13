@@ -102,7 +102,7 @@ class _PemutarVideoState extends State<PemutarVideo>
           GestureDetector(
             onTap: _ketukPutar,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 164, maxHeight: 260),
+              constraints: const BoxConstraints(minHeight: 140, maxHeight: 210),
               child: Center(
                 child: _gagal
                     ? Padding(
