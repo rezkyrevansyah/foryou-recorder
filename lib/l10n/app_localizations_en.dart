@@ -133,4 +133,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mulaiRekam => 'Start Recording';
+
+  @override
+  String get eyebrowPerekamanLayar => 'SCREEN RECORDING';
+
+  @override
+  String get hitungMundurJudul => 'Countdown';
+
+  @override
+  String get mulaiDalam => 'STARTING IN';
+
+  @override
+  String mulaiDalamAngka(int angka) {
+    return 'Starting in $angka';
+  }
+
+  @override
+  String get perekamanSegeraMulai => 'Recording will start shortly.';
+
+  @override
+  String get sedangMerekamJudul => 'Recording';
+
+  @override
+  String get dijeda => 'Paused';
+
+  @override
+  String get merekam => 'Recording';
+
+  @override
+  String get sumberTidakDapatDiubah =>
+      'The audio source cannot be changed while recording.';
+
+  @override
+  String durasiRekamanLabel(String durasi) {
+    return 'Recording duration $durasi';
+  }
+
+  @override
+  String get durasiBerhenti => 'The timer stops while the recording is paused.';
+
+  @override
+  String get durasiRekaman => 'Recording duration';
+
+  @override
+  String get lanjut => 'Resume';
+
+  @override
+  String get jeda => 'Pause';
+
+  @override
+  String get berhenti => 'Stop';
 }

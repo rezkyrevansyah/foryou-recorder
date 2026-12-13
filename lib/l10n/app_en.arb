@@ -43,5 +43,34 @@
   "berandaPetunjuk": "Choose an audio source, then start recording.",
   "internalButuhAndroid10": "Internal audio requires Android 10 or later.",
   "gunakanSuaraInternal": "Use internal audio",
-  "mulaiRekam": "Start Recording"
+  "mulaiRekam": "Start Recording",
+  "eyebrowPerekamanLayar": "SCREEN RECORDING",
+  "hitungMundurJudul": "Countdown",
+  "mulaiDalam": "STARTING IN",
+  "mulaiDalamAngka": "Starting in {angka}",
+  "@mulaiDalamAngka": {
+    "placeholders": {
+      "angka": {
+        "type": "int"
+      }
+    }
+  },
+  "perekamanSegeraMulai": "Recording will start shortly.",
+  "sedangMerekamJudul": "Recording",
+  "dijeda": "Paused",
+  "merekam": "Recording",
+  "sumberTidakDapatDiubah": "The audio source cannot be changed while recording.",
+  "durasiRekamanLabel": "Recording duration {durasi}",
+  "@durasiRekamanLabel": {
+    "placeholders": {
+      "durasi": {
+        "type": "String"
+      }
+    }
+  },
+  "durasiBerhenti": "The timer stops while the recording is paused.",
+  "durasiRekaman": "Recording duration",
+  "lanjut": "Resume",
+  "jeda": "Pause",
+  "berhenti": "Stop"
 }

@@ -319,6 +319,96 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Mulai Rekam'**
   String get mulaiRekam;
+
+  /// No description provided for @eyebrowPerekamanLayar.
+  ///
+  /// In id, this message translates to:
+  /// **'PEREKAMAN LAYAR'**
+  String get eyebrowPerekamanLayar;
+
+  /// No description provided for @hitungMundurJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitung mundur'**
+  String get hitungMundurJudul;
+
+  /// No description provided for @mulaiDalam.
+  ///
+  /// In id, this message translates to:
+  /// **'MULAI DALAM'**
+  String get mulaiDalam;
+
+  /// No description provided for @mulaiDalamAngka.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai dalam {angka}'**
+  String mulaiDalamAngka(int angka);
+
+  /// No description provided for @perekamanSegeraMulai.
+  ///
+  /// In id, this message translates to:
+  /// **'Perekaman akan segera dimulai.'**
+  String get perekamanSegeraMulai;
+
+  /// No description provided for @sedangMerekamJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Sedang Merekam'**
+  String get sedangMerekamJudul;
+
+  /// No description provided for @dijeda.
+  ///
+  /// In id, this message translates to:
+  /// **'Dijeda'**
+  String get dijeda;
+
+  /// No description provided for @merekam.
+  ///
+  /// In id, this message translates to:
+  /// **'Merekam'**
+  String get merekam;
+
+  /// No description provided for @sumberTidakDapatDiubah.
+  ///
+  /// In id, this message translates to:
+  /// **'Sumber suara tidak dapat diubah selama perekaman.'**
+  String get sumberTidakDapatDiubah;
+
+  /// No description provided for @durasiRekamanLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi rekaman {durasi}'**
+  String durasiRekamanLabel(String durasi);
+
+  /// No description provided for @durasiBerhenti.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi berhenti selama rekaman dijeda.'**
+  String get durasiBerhenti;
+
+  /// No description provided for @durasiRekaman.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi rekaman'**
+  String get durasiRekaman;
+
+  /// No description provided for @lanjut.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get lanjut;
+
+  /// No description provided for @jeda.
+  ///
+  /// In id, this message translates to:
+  /// **'Jeda'**
+  String get jeda;
+
+  /// No description provided for @berhenti.
+  ///
+  /// In id, this message translates to:
+  /// **'Berhenti'**
+  String get berhenti;
 }
 
 class _AppLocalizationsDelegate

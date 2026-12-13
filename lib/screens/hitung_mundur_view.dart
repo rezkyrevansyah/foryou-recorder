@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/konteks.dart';
 import '../models/preset_kualitas.dart';
 import '../models/sumber_suara.dart';
 import '../theme/app_theme.dart';
@@ -35,9 +36,9 @@ class HitungMundurView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.s16,
         children: [
-          const PengantarLayar(
-            eyebrow: 'PEREKAMAN LAYAR',
-            judul: 'Hitung mundur',
+          PengantarLayar(
+            eyebrow: context.t.eyebrowPerekamanLayar,
+            judul: context.t.hitungMundurJudul,
           ),
           Container(
             padding: const EdgeInsets.symmetric(
@@ -52,12 +53,12 @@ class HitungMundurView extends StatelessWidget {
               spacing: AppSpacing.s12,
               children: [
                 Text(
-                  'MULAI DALAM',
+                  context.t.mulaiDalam,
                   style: text.labelSmall?.copyWith(color: warna),
                 ),
                 Semantics(
                   liveRegion: true,
-                  label: 'Mulai dalam $angka',
+                  label: context.t.mulaiDalamAngka(angka),
                   child: ExcludeSemantics(
                     child: Container(
                       width: 128,
@@ -77,7 +78,7 @@ class HitungMundurView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Perekaman akan segera dimulai.',
+                  context.t.perekamanSegeraMulai,
                   textAlign: TextAlign.center,
                   style: text.bodyMedium?.copyWith(color: warna),
                 ),

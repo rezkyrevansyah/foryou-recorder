@@ -133,4 +133,54 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mulaiRekam => 'Mulai Rekam';
+
+  @override
+  String get eyebrowPerekamanLayar => 'PEREKAMAN LAYAR';
+
+  @override
+  String get hitungMundurJudul => 'Hitung mundur';
+
+  @override
+  String get mulaiDalam => 'MULAI DALAM';
+
+  @override
+  String mulaiDalamAngka(int angka) {
+    return 'Mulai dalam $angka';
+  }
+
+  @override
+  String get perekamanSegeraMulai => 'Perekaman akan segera dimulai.';
+
+  @override
+  String get sedangMerekamJudul => 'Sedang Merekam';
+
+  @override
+  String get dijeda => 'Dijeda';
+
+  @override
+  String get merekam => 'Merekam';
+
+  @override
+  String get sumberTidakDapatDiubah =>
+      'Sumber suara tidak dapat diubah selama perekaman.';
+
+  @override
+  String durasiRekamanLabel(String durasi) {
+    return 'Durasi rekaman $durasi';
+  }
+
+  @override
+  String get durasiBerhenti => 'Durasi berhenti selama rekaman dijeda.';
+
+  @override
+  String get durasiRekaman => 'Durasi rekaman';
+
+  @override
+  String get lanjut => 'Lanjut';
+
+  @override
+  String get jeda => 'Jeda';
+
+  @override
+  String get berhenti => 'Berhenti';
 }

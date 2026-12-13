@@ -40,9 +40,9 @@ class SedangMerekamView extends StatelessWidget {
         spacing: AppSpacing.s16,
         children: [
           PengantarLayar(
-            eyebrow: 'PEREKAMAN LAYAR',
-            judul: dijeda ? 'Dijeda' : 'Sedang Merekam',
-            keterangan: 'Sumber suara tidak dapat diubah selama perekaman.',
+            eyebrow: context.t.eyebrowPerekamanLayar,
+            judul: dijeda ? context.t.dijeda : context.t.sedangMerekamJudul,
+            keterangan: context.t.sumberTidakDapatDiubah,
           ),
           if (pesan != null)
             BannerPesan(teks: pesan.teks(context.t), galat: pesan.galat),
@@ -70,13 +70,15 @@ class SedangMerekamView extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      dijeda ? 'Dijeda' : 'Merekam',
+                      dijeda ? context.t.dijeda : context.t.merekam,
                       style: text.labelLarge?.copyWith(color: isi),
                     ),
                   ],
                 ),
                 Semantics(
-                  label: 'Durasi rekaman ${formatDurasi(controller.durasi)}',
+                  label: context.t.durasiRekamanLabel(
+                    formatDurasi(controller.durasi),
+                  ),
                   child: ExcludeSemantics(
                     // Pada teks besar sistem, angka mengecil agar tidak patah di tengah.
                     child: FittedBox(
@@ -90,9 +92,7 @@ class SedangMerekamView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  dijeda
-                      ? 'Durasi berhenti selama rekaman dijeda.'
-                      : 'Durasi rekaman',
+                  dijeda ? context.t.durasiBerhenti : context.t.durasiRekaman,
                   textAlign: TextAlign.center,
                   style: text.bodyMedium?.copyWith(color: isi),
                 ),
@@ -108,7 +108,7 @@ class SedangMerekamView extends StatelessWidget {
                   onPressed: controller.sedangMemproses
                       ? null
                       : (dijeda ? controller.lanjut : controller.jeda),
-                  child: Text(dijeda ? 'Lanjut' : 'Jeda'),
+                  child: Text(dijeda ? context.t.lanjut : context.t.jeda),
                 ),
               ),
               Expanded(
@@ -120,7 +120,7 @@ class SedangMerekamView extends StatelessWidget {
                   onPressed: controller.sedangMemproses
                       ? null
                       : controller.berhenti,
-                  child: const Text('Berhenti'),
+                  child: Text(context.t.berhenti),
                 ),
               ),
             ],
