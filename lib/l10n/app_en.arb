@@ -30,5 +30,10 @@
   "pesanGagalHapus": "The recording could not be deleted. Please try again.",
   "pesanGagalBagikan": "The recording could not be shared. Please try again.",
   "pesanPengaturanGagalSimpan": "Settings could not be saved. Please try again.",
-  "tidakDiketahui": "Unknown"
+  "tidakDiketahui": "Unknown",
+  "tabBeranda": "Home",
+  "tabHasilRekaman": "Recordings",
+  "tabPengaturan": "Settings",
+  "snackDisimpan": "Recording saved to the gallery.",
+  "snackDihapus": "Recording deleted."
 }

@@ -241,6 +241,36 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Tidak diketahui'**
   String get tidakDiketahui;
+
+  /// No description provided for @tabBeranda.
+  ///
+  /// In id, this message translates to:
+  /// **'Beranda'**
+  String get tabBeranda;
+
+  /// No description provided for @tabHasilRekaman.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasil Rekaman'**
+  String get tabHasilRekaman;
+
+  /// No description provided for @tabPengaturan.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengaturan'**
+  String get tabPengaturan;
+
+  /// No description provided for @snackDisimpan.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman disimpan ke galeri.'**
+  String get snackDisimpan;
+
+  /// No description provided for @snackDihapus.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman dihapus.'**
+  String get snackDihapus;
 }
 
 class _AppLocalizationsDelegate

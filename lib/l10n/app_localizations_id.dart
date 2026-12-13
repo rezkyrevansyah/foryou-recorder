@@ -93,4 +93,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tidakDiketahui => 'Tidak diketahui';
+
+  @override
+  String get tabBeranda => 'Beranda';
+
+  @override
+  String get tabHasilRekaman => 'Hasil Rekaman';
+
+  @override
+  String get tabPengaturan => 'Pengaturan';
+
+  @override
+  String get snackDisimpan => 'Rekaman disimpan ke galeri.';
+
+  @override
+  String get snackDihapus => 'Rekaman dihapus.';
 }

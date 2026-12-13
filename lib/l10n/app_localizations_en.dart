@@ -93,4 +93,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tidakDiketahui => 'Unknown';
+
+  @override
+  String get tabBeranda => 'Home';
+
+  @override
+  String get tabHasilRekaman => 'Recordings';
+
+  @override
+  String get tabPengaturan => 'Settings';
+
+  @override
+  String get snackDisimpan => 'Recording saved to the gallery.';
+
+  @override
+  String get snackDihapus => 'Recording deleted.';
 }

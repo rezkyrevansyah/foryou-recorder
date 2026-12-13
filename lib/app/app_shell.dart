@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+import '../l10n/konteks.dart';
 import '../models/rekaman.dart';
 import '../recorder/daftar_rekaman_controller.dart';
 import '../recorder/info_aplikasi.dart';
@@ -48,13 +50,13 @@ class _Tab {
   final IconData ikonAktif;
 }
 
-class _AppShellState extends State<AppShell> {
-  static const _tabs = [
-    _Tab('Beranda', Icons.home_outlined, Icons.home),
-    _Tab('Hasil Rekaman', Icons.video_library_outlined, Icons.video_library),
-    _Tab('Pengaturan', Icons.settings_outlined, Icons.settings),
-  ];
+List<_Tab> _tabs(AppLocalizations t) => [
+  _Tab(t.tabBeranda, Icons.home_outlined, Icons.home),
+  _Tab(t.tabHasilRekaman, Icons.video_library_outlined, Icons.video_library),
+  _Tab(t.tabPengaturan, Icons.settings_outlined, Icons.settings),
+];
 
+class _AppShellState extends State<AppShell> {
   int _index = 0;
   String? _idDibuka;
 
@@ -98,8 +100,8 @@ class _AppShellState extends State<AppShell> {
     if (!mounted) return;
     unawaited(widget.daftar.muat());
     final pesan = switch (hasil) {
-      HasilPratinjau.disimpan => 'Rekaman disimpan ke galeri.',
-      HasilPratinjau.dihapus => 'Rekaman dihapus.',
+      HasilPratinjau.disimpan => context.t.snackDisimpan,
+      HasilPratinjau.dihapus => context.t.snackDihapus,
       _ => null,
     };
     // Pasca-aksi Simpan atau Hapus: kembali ke Hasil Rekaman dengan pemberitahuan singkat (PRD F05).
@@ -135,9 +137,10 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    final tabs = _tabs(context.t);
     return Scaffold(
       appBar: AppBar(
-        title: Text(_index == 0 ? 'ForYou Recorder' : _tabs[_index].judul),
+        title: Text(_index == 0 ? context.t.appTitle : tabs[_index].judul),
         titleTextStyle: Theme.of(context).textTheme.titleLarge,
       ),
       body: IndexedStack(
@@ -169,11 +172,11 @@ class _AppShellState extends State<AppShell> {
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
           destinations: [
-            for (var i = 0; i < _tabs.length; i++)
+            for (var i = 0; i < tabs.length; i++)
               NavigationDestination(
-                icon: _ikon(_tabs[i].ikon, i),
-                selectedIcon: _ikon(_tabs[i].ikonAktif, i),
-                label: _tabs[i].judul,
+                icon: _ikon(tabs[i].ikon, i),
+                selectedIcon: _ikon(tabs[i].ikonAktif, i),
+                label: tabs[i].judul,
               ),
           ],
         ),

@@ -30,5 +30,10 @@
   "pesanGagalHapus": "Rekaman belum dapat dihapus. Silakan coba lagi.",
   "pesanGagalBagikan": "Rekaman belum dapat dibagikan. Silakan coba lagi.",
   "pesanPengaturanGagalSimpan": "Pengaturan belum dapat disimpan. Silakan coba lagi.",
-  "tidakDiketahui": "Tidak diketahui"
+  "tidakDiketahui": "Tidak diketahui",
+  "tabBeranda": "Beranda",
+  "tabHasilRekaman": "Hasil Rekaman",
+  "tabPengaturan": "Pengaturan",
+  "snackDisimpan": "Rekaman disimpan ke galeri.",
+  "snackDihapus": "Rekaman dihapus."
 }
