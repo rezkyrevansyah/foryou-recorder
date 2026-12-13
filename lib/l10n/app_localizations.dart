@@ -296,12 +296,6 @@ abstract class AppLocalizations {
   /// **'Siap merekam'**
   String get berandaSiap;
 
-  /// No description provided for @berandaPetunjuk.
-  ///
-  /// In id, this message translates to:
-  /// **'Pilih sumber suara, lalu mulai merekam.'**
-  String get berandaPetunjuk;
-
   /// No description provided for @internalButuhAndroid10.
   ///
   /// In id, this message translates to:
@@ -739,6 +733,18 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Rekaman dijeda'**
   String get notifDijeda;
+
+  /// No description provided for @kembali.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali'**
+  String get kembali;
+
+  /// No description provided for @statusRuangKurang.
+  ///
+  /// In id, this message translates to:
+  /// **'Ruang penyimpanan kurang'**
+  String get statusRuangKurang;
 }
 
 class _AppLocalizationsDelegate

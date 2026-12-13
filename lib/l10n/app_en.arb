@@ -40,7 +40,6 @@
   "kualitasRekaman": "Recording quality",
   "catatanPrivasi": "Recordings stay on this device.",
   "berandaSiap": "Ready to record",
-  "berandaPetunjuk": "Choose an audio source, then start recording.",
   "internalButuhAndroid10": "Internal audio requires Android 10 or later.",
   "gunakanSuaraInternal": "Use internal audio",
   "mulaiRekam": "Start Recording",
@@ -141,5 +140,7 @@
   },
   "notifSaluran": "Screen recording",
   "notifMerekam": "Recording",
-  "notifDijeda": "Recording paused"
+  "notifDijeda": "Recording paused",
+  "kembali": "Back",
+  "statusRuangKurang": "Storage space low"
 }

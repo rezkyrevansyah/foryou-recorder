@@ -122,9 +122,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get berandaSiap => 'Siap merekam';
 
   @override
-  String get berandaPetunjuk => 'Pilih sumber suara, lalu mulai merekam.';
-
-  @override
   String get internalButuhAndroid10 =>
       'Suara internal memerlukan Android 10 ke atas.';
 
@@ -365,4 +362,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notifDijeda => 'Rekaman dijeda';
+
+  @override
+  String get kembali => 'Kembali';
+
+  @override
+  String get statusRuangKurang => 'Ruang penyimpanan kurang';
 }

@@ -122,9 +122,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get berandaSiap => 'Ready to record';
 
   @override
-  String get berandaPetunjuk => 'Choose an audio source, then start recording.';
-
-  @override
   String get internalButuhAndroid10 =>
       'Internal audio requires Android 10 or later.';
 
@@ -370,4 +367,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifDijeda => 'Recording paused';
+
+  @override
+  String get kembali => 'Back';
+
+  @override
+  String get statusRuangKurang => 'Storage space low';
 }
