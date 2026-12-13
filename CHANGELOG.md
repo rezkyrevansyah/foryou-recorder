@@ -2,6 +2,23 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-13
+
+English joins Indonesian as a display language, and deleting a recording no longer crashes the app.
+
+### Added
+
+- English interface. Settings has a new Language choice: Bahasa Indonesia (default) or English. The choice is saved and applies at once to every screen, to dates and file sizes, and to the notification of the next recording.
+
+### Fixed
+
+- The app crashed when a recording was deleted. The file was removed, but the app closed right after confirming.
+
+### Changed
+
+- Texts now live in ARB files under `lib/l10n` instead of being written in the screens.
+- README screenshots are provided in English and Indonesian, and the README has a Sponsor section.
+
 ## [1.0.0] - 2026-12-13
 
 First public release. Every V1 feature (F01 to F07 in [docs/prd.md](docs/prd.md)) is implemented and verified on a physical Android device.
@@ -31,4 +48,5 @@ First public release. Every V1 feature (F01 to F07 in [docs/prd.md](docs/prd.md)
 - Video keeps the orientation at the start of the recording.
 - A process killed during recording leaves an unplayable file, shown as damaged.
 
+[1.1.0]: https://github.com/rezkyrevansyah/foryou-recorder/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/rezkyrevansyah/foryou-recorder/releases/tag/v1.0.0
