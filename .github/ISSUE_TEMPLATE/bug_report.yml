@@ -1,0 +1,65 @@
+name: Bug report
+description: Something does not work as described in the PRD
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not attach recordings that contain private content.
+  - type: input
+    id: version
+    attributes:
+      label: App version and APK
+      description: For example 1.0.0, arm64-v8a. See the About screen for the version.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone model and Android version
+      placeholder: Samsung Galaxy A07, Android 15
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Audio source
+      options:
+        - Suara internal
+        - Mikrofon
+        - Tanpa suara
+        - Not related to recording
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Quality preset
+      options:
+        - Hemat
+        - Standar
+        - Tinggi
+        - Not related to recording
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Choose ...
+        3. Tap Mulai Rekam
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Recording length, screenshots, or whether it happens every time.
