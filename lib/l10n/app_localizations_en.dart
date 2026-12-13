@@ -108,4 +108,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get snackDihapus => 'Recording deleted.';
+
+  @override
+  String get sumberSuaraLabel => 'Audio source';
+
+  @override
+  String get kualitasRekaman => 'Recording quality';
+
+  @override
+  String get catatanPrivasi => 'Recordings stay on this device.';
+
+  @override
+  String get berandaSiap => 'Ready to record';
+
+  @override
+  String get berandaPetunjuk => 'Choose an audio source, then start recording.';
+
+  @override
+  String get internalButuhAndroid10 =>
+      'Internal audio requires Android 10 or later.';
+
+  @override
+  String get gunakanSuaraInternal => 'Use internal audio';
+
+  @override
+  String get mulaiRekam => 'Start Recording';
 }

@@ -108,4 +108,29 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get snackDihapus => 'Rekaman dihapus.';
+
+  @override
+  String get sumberSuaraLabel => 'Sumber suara';
+
+  @override
+  String get kualitasRekaman => 'Kualitas rekaman';
+
+  @override
+  String get catatanPrivasi => 'Rekaman tetap di perangkat ini.';
+
+  @override
+  String get berandaSiap => 'Siap merekam';
+
+  @override
+  String get berandaPetunjuk => 'Pilih sumber suara, lalu mulai merekam.';
+
+  @override
+  String get internalButuhAndroid10 =>
+      'Suara internal memerlukan Android 10 ke atas.';
+
+  @override
+  String get gunakanSuaraInternal => 'Gunakan suara internal';
+
+  @override
+  String get mulaiRekam => 'Mulai Rekam';
 }

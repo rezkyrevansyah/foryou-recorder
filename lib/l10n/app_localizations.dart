@@ -271,6 +271,54 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Rekaman dihapus.'**
   String get snackDihapus;
+
+  /// No description provided for @sumberSuaraLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sumber suara'**
+  String get sumberSuaraLabel;
+
+  /// No description provided for @kualitasRekaman.
+  ///
+  /// In id, this message translates to:
+  /// **'Kualitas rekaman'**
+  String get kualitasRekaman;
+
+  /// No description provided for @catatanPrivasi.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman tetap di perangkat ini.'**
+  String get catatanPrivasi;
+
+  /// No description provided for @berandaSiap.
+  ///
+  /// In id, this message translates to:
+  /// **'Siap merekam'**
+  String get berandaSiap;
+
+  /// No description provided for @berandaPetunjuk.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih sumber suara, lalu mulai merekam.'**
+  String get berandaPetunjuk;
+
+  /// No description provided for @internalButuhAndroid10.
+  ///
+  /// In id, this message translates to:
+  /// **'Suara internal memerlukan Android 10 ke atas.'**
+  String get internalButuhAndroid10;
+
+  /// No description provided for @gunakanSuaraInternal.
+  ///
+  /// In id, this message translates to:
+  /// **'Gunakan suara internal'**
+  String get gunakanSuaraInternal;
+
+  /// No description provided for @mulaiRekam.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai Rekam'**
+  String get mulaiRekam;
 }
 
 class _AppLocalizationsDelegate

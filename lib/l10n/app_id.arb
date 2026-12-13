@@ -35,5 +35,13 @@
   "tabHasilRekaman": "Hasil Rekaman",
   "tabPengaturan": "Pengaturan",
   "snackDisimpan": "Rekaman disimpan ke galeri.",
-  "snackDihapus": "Rekaman dihapus."
+  "snackDihapus": "Rekaman dihapus.",
+  "sumberSuaraLabel": "Sumber suara",
+  "kualitasRekaman": "Kualitas rekaman",
+  "catatanPrivasi": "Rekaman tetap di perangkat ini.",
+  "berandaSiap": "Siap merekam",
+  "berandaPetunjuk": "Pilih sumber suara, lalu mulai merekam.",
+  "internalButuhAndroid10": "Suara internal memerlukan Android 10 ke atas.",
+  "gunakanSuaraInternal": "Gunakan suara internal",
+  "mulaiRekam": "Mulai Rekam"
 }

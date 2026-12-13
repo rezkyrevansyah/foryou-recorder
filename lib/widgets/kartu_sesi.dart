@@ -28,7 +28,7 @@ class KartuSesi extends StatelessWidget {
         spacing: AppSpacing.s8,
         children: [
           Text(
-            'Sumber suara',
+            context.t.sumberSuaraLabel,
             style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
           Text(sumber.judul(context.t), style: text.labelLarge),

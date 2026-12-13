@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/konteks.dart';
 import '../theme/app_tokens.dart';
 
 /// Baris "Rekaman tetap di perangkat ini." di bawah layar perekaman.
@@ -22,7 +23,7 @@ class CatatanPrivasi extends StatelessWidget {
         ),
         Flexible(
           child: Text(
-            'Rekaman tetap di perangkat ini.',
+            context.t.catatanPrivasi,
             textAlign: TextAlign.center,
             style: Theme.of(
               context,

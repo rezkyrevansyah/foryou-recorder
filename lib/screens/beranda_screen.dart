@@ -85,7 +85,7 @@ class _BerandaSiap extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.s4,
             children: [
-              Text('Sumber suara', style: text.titleMedium),
+              Text(context.t.sumberSuaraLabel, style: text.titleMedium),
               for (final s in SumberSuara.values)
                 PilihanRadio(
                   key: ValueKey('pilihan-${s.name}'),
@@ -93,7 +93,7 @@ class _BerandaSiap extends StatelessWidget {
                   keterangan:
                       s == SumberSuara.suaraInternal &&
                           !controller.suaraInternalTersedia
-                      ? 'Suara internal memerlukan Android 10 ke atas.'
+                      ? context.t.internalButuhAndroid10
                       : s.keterangan(context.t),
                   ikon: _ikonSumber[s],
                   terpilih: s == controller.sumber,
@@ -119,7 +119,7 @@ class _BerandaSiap extends StatelessWidget {
                     ),
                     onPressed: () =>
                         controller.pilihSumber(SumberSuara.suaraInternal),
-                    child: const Text('Gunakan suara internal'),
+                    child: Text(context.t.gunakanSuaraInternal),
                   ),
                 FilledButton.tonal(
                   style: FilledButton.styleFrom(
@@ -127,7 +127,7 @@ class _BerandaSiap extends StatelessWidget {
                   ),
                   onPressed: () =>
                       controller.pilihSumber(SumberSuara.tanpaSuara),
-                  child: const Text('Tanpa suara'),
+                  child: Text(context.t.sumberTanpaSuara),
                 ),
               ],
             ),
@@ -139,7 +139,7 @@ class _BerandaSiap extends StatelessWidget {
             onPressed: controller.fase == FasePerekam.siap
                 ? controller.mulai
                 : null,
-            child: const Text('Mulai Rekam'),
+            child: Text(context.t.mulaiRekam),
           ),
           const CatatanPrivasi(),
         ],
@@ -180,12 +180,12 @@ class _PanelSiap extends StatelessWidget {
             ),
           ),
           Text(
-            'Siap merekam',
+            context.t.berandaSiap,
             textAlign: TextAlign.center,
             style: text.headlineLarge?.copyWith(color: warna),
           ),
           Text(
-            'Pilih sumber suara, lalu mulai merekam.',
+            context.t.berandaPetunjuk,
             textAlign: TextAlign.center,
             style: text.bodyMedium?.copyWith(color: warna),
           ),
@@ -229,7 +229,7 @@ class _BarisKualitas extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Kualitas rekaman',
+                        context.t.kualitasRekaman,
                         style: text.bodySmall?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),
