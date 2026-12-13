@@ -43,7 +43,7 @@ These come from the [PRD](docs/prd.md). Pull requests that break them will be as
 
 - **APK size.** The release APK stays under 25 MB. Prefer a few lines of code or a platform feature over a new dependency, and explain any new dependency in [docs/keputusan-teknis.md](docs/keputusan-teknis.md).
 - **Recording state flow.** Follow the states and transitions in section 5 of the PRD (TB-11). Do not invent new ones.
-- **Interface text.** Use the exact messages in the PRD: formal Indonesian, short, no exclamation marks. Every empty or error state must offer a way back (TB-12).
+- **Interface text.** Use the exact messages in the PRD: formal Indonesian, short, no exclamation marks. Every empty or error state must offer a way back (TB-12). Texts live in `lib/l10n/app_id.arb` and `lib/l10n/app_en.arb`, never in widgets. Add every new text to both files, then run `flutter gen-l10n`.
 - **Code size and shape.** Source files stay under 500 lines. Give each module one responsibility and point dependencies at abstractions where a boundary needs it.
 - **No raw design values in screens.** Colors, spacing, radii, and type styles come from the theme files.
 - **Writing.** Avoid two consecutive hyphens in prose, comments, commit messages, and interface text. Code syntax and CLI options are exempt.
@@ -58,6 +58,6 @@ Write a message that explains what changed and why. A short summary line, then d
 - Baca [docs/prd.md](docs/prd.md) dulu. Fitur di bagian "Di Luar Cakupan V1" tidak diterima.
 - Sebelum mengirim PR, jalankan `flutter analyze` dan `flutter test`. Untuk perubahan pada perekaman, suara, izin, atau penyimpanan, uji di perangkat Android fisik dan sebutkan perangkatnya.
 - Jangan menambah izin internet, iklan, atau analitik. Jaga APK rilis di bawah 25 MB.
-- Pesan antarmuka mengikuti PRD: bahasa Indonesia formal, singkat, tanpa tanda seru.
+- Pesan antarmuka mengikuti PRD: bahasa Indonesia formal, singkat, tanpa tanda seru. Teks ada di `lib/l10n/app_id.arb` dan `app_en.arb`. Tambahkan ke keduanya, lalu jalankan `flutter gen-l10n`.
 - Satu file kode maksimal 500 baris. Hindari dua tanda hubung berurutan dalam teks.
 - Laporan celah keamanan jangan lewat issue publik. Lihat [SECURITY.md](SECURITY.md).
