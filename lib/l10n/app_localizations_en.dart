@@ -289,4 +289,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get posisiVideo => 'Video position';
+
+  @override
+  String get eyebrowPreferensi => 'RECORDING PREFERENCES';
+
+  @override
+  String get pengaturanJudul => 'Settings';
+
+  @override
+  String get pengaturanKeterangan =>
+      'Changes are saved automatically and apply to your next recording.';
+
+  @override
+  String get ukuranBergantung =>
+      'The actual size depends on the content of the recording.';
+
+  @override
+  String get hitungMundurKartuJudul => '3-second countdown';
+
+  @override
+  String get hitungMundurKartuKet => 'Before recording starts.';
+
+  @override
+  String get tentangTautanJudul => 'About and Notes';
+
+  @override
+  String get tentangTautanKet => 'Version, privacy, and recording limits';
+
+  @override
+  String get bahasaJudul => 'Language';
+
+  @override
+  String get bahasaIndonesiaNama => 'Bahasa Indonesia';
+
+  @override
+  String get bahasaIndonesiaKet => 'The app is shown in Indonesian.';
+
+  @override
+  String get bahasaInggrisNama => 'English';
+
+  @override
+  String get bahasaInggrisKet => 'The app is shown in English.';
 }

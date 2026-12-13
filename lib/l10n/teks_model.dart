@@ -1,3 +1,4 @@
+import '../models/bahasa_aplikasi.dart';
 import '../models/preset_kualitas.dart';
 import '../recorder/pratinjau_controller.dart';
 import '../recorder/perekam_controller.dart';
@@ -50,5 +51,18 @@ extension GalatPratinjauTeks on GalatPratinjau {
     GalatPratinjau.gagalSimpan => t.pesanGagalSimpanGaleri,
     GalatPratinjau.gagalHapus => t.pesanGagalHapus,
     GalatPratinjau.gagalBagikan => t.pesanGagalBagikan,
+  };
+}
+
+extension BahasaAplikasiTeks on BahasaAplikasi {
+  /// Nama bahasa selalu dalam bahasanya sendiri agar mudah dikenali.
+  String nama(AppLocalizations t) => switch (this) {
+    BahasaAplikasi.indonesia => t.bahasaIndonesiaNama,
+    BahasaAplikasi.inggris => t.bahasaInggrisNama,
+  };
+
+  String keterangan(AppLocalizations t) => switch (this) {
+    BahasaAplikasi.indonesia => t.bahasaIndonesiaKet,
+    BahasaAplikasi.inggris => t.bahasaInggrisKet,
   };
 }

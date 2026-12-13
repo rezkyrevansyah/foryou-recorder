@@ -165,6 +165,7 @@ void main() {
       tester,
     ) async {
       await _bukaPengaturan(tester);
+      await tester.ensureVisible(find.text('Tentang dan Catatan'));
       await tester.tap(find.text('Tentang dan Catatan'));
       await tester.pumpAndSettle();
 

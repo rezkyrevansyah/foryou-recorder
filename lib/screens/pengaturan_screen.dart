@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/bahasa_aplikasi.dart';
 import '../models/preset_kualitas.dart';
 import '../recorder/pengaturan_controller.dart';
 import '../l10n/konteks.dart';
@@ -37,11 +38,10 @@ class PengaturanScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.s16,
           children: [
-            const PengantarLayar(
-              eyebrow: 'PREFERENSI REKAMAN',
-              judul: 'Pengaturan',
-              keterangan:
-                  'Perubahan tersimpan otomatis dan berlaku untuk rekaman berikutnya.',
+            PengantarLayar(
+              eyebrow: context.t.eyebrowPreferensi,
+              judul: context.t.pengaturanJudul,
+              keterangan: context.t.pengaturanKeterangan,
             ),
             if (controller.gagalSimpan)
               BannerPesan(
@@ -54,7 +54,10 @@ class PengaturanScreen extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Text('Kualitas rekaman', style: text.titleMedium),
+                  child: Text(
+                    context.t.kualitasRekaman,
+                    style: text.titleMedium,
+                  ),
                 ),
                 for (final preset in PresetKualitas.values)
                   PilihanRadio(
@@ -67,7 +70,7 @@ class PengaturanScreen extends StatelessWidget {
                     onTap: () => controller.ubahPreset(preset),
                   ),
                 Text(
-                  'Ukuran sebenarnya bergantung pada isi rekaman.',
+                  context.t.ukuranBergantung,
                   style: text.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -75,15 +78,34 @@ class PengaturanScreen extends StatelessWidget {
               ],
             ),
             KartuSakelar(
-              judul: 'Hitung mundur 3 detik',
-              keterangan: 'Sebelum perekaman dimulai.',
+              judul: context.t.hitungMundurKartuJudul,
+              keterangan: context.t.hitungMundurKartuKet,
               nilai: controller.hitungMundur,
               onUbah: controller.ubahHitungMundur,
             ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.s8,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(context.t.bahasaJudul, style: text.titleMedium),
+                ),
+                for (final bahasa in BahasaAplikasi.values)
+                  PilihanRadio(
+                    key: ValueKey('bahasa-${bahasa.name}'),
+                    judul: bahasa.nama(context.t),
+                    keterangan: bahasa.keterangan(context.t),
+                    ikon: Icons.language,
+                    terpilih: controller.bahasa == bahasa,
+                    onTap: () => controller.ubahBahasa(bahasa),
+                  ),
+              ],
+            ),
             KartuTautan(
               ikon: Icons.info_outline,
-              judul: 'Tentang dan Catatan',
-              keterangan: 'Versi, privasi, dan batasan perekaman',
+              judul: context.t.tentangTautanJudul,
+              keterangan: context.t.tentangTautanKet,
               onTap: onBukaTentang,
             ),
           ],

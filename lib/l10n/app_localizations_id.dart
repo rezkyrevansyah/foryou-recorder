@@ -284,4 +284,45 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get posisiVideo => 'Posisi video';
+
+  @override
+  String get eyebrowPreferensi => 'PREFERENSI REKAMAN';
+
+  @override
+  String get pengaturanJudul => 'Pengaturan';
+
+  @override
+  String get pengaturanKeterangan =>
+      'Perubahan tersimpan otomatis dan berlaku untuk rekaman berikutnya.';
+
+  @override
+  String get ukuranBergantung =>
+      'Ukuran sebenarnya bergantung pada isi rekaman.';
+
+  @override
+  String get hitungMundurKartuJudul => 'Hitung mundur 3 detik';
+
+  @override
+  String get hitungMundurKartuKet => 'Sebelum perekaman dimulai.';
+
+  @override
+  String get tentangTautanJudul => 'Tentang dan Catatan';
+
+  @override
+  String get tentangTautanKet => 'Versi, privasi, dan batasan perekaman';
+
+  @override
+  String get bahasaJudul => 'Bahasa';
+
+  @override
+  String get bahasaIndonesiaNama => 'Bahasa Indonesia';
+
+  @override
+  String get bahasaIndonesiaKet => 'Tampilan aplikasi dalam bahasa Indonesia.';
+
+  @override
+  String get bahasaInggrisNama => 'English';
+
+  @override
+  String get bahasaInggrisKet => 'Tampilan aplikasi dalam bahasa Inggris.';
 }

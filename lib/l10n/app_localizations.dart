@@ -595,6 +595,84 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Posisi video'**
   String get posisiVideo;
+
+  /// No description provided for @eyebrowPreferensi.
+  ///
+  /// In id, this message translates to:
+  /// **'PREFERENSI REKAMAN'**
+  String get eyebrowPreferensi;
+
+  /// No description provided for @pengaturanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengaturan'**
+  String get pengaturanJudul;
+
+  /// No description provided for @pengaturanKeterangan.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan tersimpan otomatis dan berlaku untuk rekaman berikutnya.'**
+  String get pengaturanKeterangan;
+
+  /// No description provided for @ukuranBergantung.
+  ///
+  /// In id, this message translates to:
+  /// **'Ukuran sebenarnya bergantung pada isi rekaman.'**
+  String get ukuranBergantung;
+
+  /// No description provided for @hitungMundurKartuJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitung mundur 3 detik'**
+  String get hitungMundurKartuJudul;
+
+  /// No description provided for @hitungMundurKartuKet.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebelum perekaman dimulai.'**
+  String get hitungMundurKartuKet;
+
+  /// No description provided for @tentangTautanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Tentang dan Catatan'**
+  String get tentangTautanJudul;
+
+  /// No description provided for @tentangTautanKet.
+  ///
+  /// In id, this message translates to:
+  /// **'Versi, privasi, dan batasan perekaman'**
+  String get tentangTautanKet;
+
+  /// No description provided for @bahasaJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Bahasa'**
+  String get bahasaJudul;
+
+  /// No description provided for @bahasaIndonesiaNama.
+  ///
+  /// In id, this message translates to:
+  /// **'Bahasa Indonesia'**
+  String get bahasaIndonesiaNama;
+
+  /// No description provided for @bahasaIndonesiaKet.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilan aplikasi dalam bahasa Indonesia.'**
+  String get bahasaIndonesiaKet;
+
+  /// No description provided for @bahasaInggrisNama.
+  ///
+  /// In id, this message translates to:
+  /// **'English'**
+  String get bahasaInggrisNama;
+
+  /// No description provided for @bahasaInggrisKet.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilan aplikasi dalam bahasa Inggris.'**
+  String get bahasaInggrisKet;
 }
 
 class _AppLocalizationsDelegate

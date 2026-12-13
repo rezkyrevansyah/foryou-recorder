@@ -110,5 +110,18 @@
   "rekamanTidakDitemukanPesan": "The recording was not found. It may have been saved or deleted.",
   "kembaliKeHasil": "Back to Recordings",
   "putar": "Play",
-  "posisiVideo": "Video position"
+  "posisiVideo": "Video position",
+  "eyebrowPreferensi": "RECORDING PREFERENCES",
+  "pengaturanJudul": "Settings",
+  "pengaturanKeterangan": "Changes are saved automatically and apply to your next recording.",
+  "ukuranBergantung": "The actual size depends on the content of the recording.",
+  "hitungMundurKartuJudul": "3-second countdown",
+  "hitungMundurKartuKet": "Before recording starts.",
+  "tentangTautanJudul": "About and Notes",
+  "tentangTautanKet": "Version, privacy, and recording limits",
+  "bahasaJudul": "Language",
+  "bahasaIndonesiaNama": "Bahasa Indonesia",
+  "bahasaIndonesiaKet": "The app is shown in Indonesian.",
+  "bahasaInggrisNama": "English",
+  "bahasaInggrisKet": "The app is shown in English."
 }

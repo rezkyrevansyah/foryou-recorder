@@ -110,5 +110,18 @@
   "rekamanTidakDitemukanPesan": "Rekaman tidak ditemukan. Mungkin sudah disimpan atau dihapus.",
   "kembaliKeHasil": "Kembali ke Hasil Rekaman",
   "putar": "Putar",
-  "posisiVideo": "Posisi video"
+  "posisiVideo": "Posisi video",
+  "eyebrowPreferensi": "PREFERENSI REKAMAN",
+  "pengaturanJudul": "Pengaturan",
+  "pengaturanKeterangan": "Perubahan tersimpan otomatis dan berlaku untuk rekaman berikutnya.",
+  "ukuranBergantung": "Ukuran sebenarnya bergantung pada isi rekaman.",
+  "hitungMundurKartuJudul": "Hitung mundur 3 detik",
+  "hitungMundurKartuKet": "Sebelum perekaman dimulai.",
+  "tentangTautanJudul": "Tentang dan Catatan",
+  "tentangTautanKet": "Versi, privasi, dan batasan perekaman",
+  "bahasaJudul": "Bahasa",
+  "bahasaIndonesiaNama": "Bahasa Indonesia",
+  "bahasaIndonesiaKet": "Tampilan aplikasi dalam bahasa Indonesia.",
+  "bahasaInggrisNama": "English",
+  "bahasaInggrisKet": "Tampilan aplikasi dalam bahasa Inggris."
 }
