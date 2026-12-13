@@ -41,6 +41,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('English'));
+    await tester
+        .pump(); // tata letak sliver baru bergeser pada bingkai berikutnya
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
@@ -57,6 +59,8 @@ void main() {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Bahasa Indonesia'));
+    await tester
+        .pump(); // tata letak sliver baru bergeser pada bingkai berikutnya
     await tester.tap(find.text('Bahasa Indonesia'));
     await tester.pumpAndSettle();
     expect(app.store.tersimpan.bahasa, BahasaAplikasi.indonesia);

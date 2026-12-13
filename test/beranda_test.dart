@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foryou_recorder/recorder/perekam_controller.dart';
 import 'package:foryou_recorder/recorder/perekam_platform.dart';
@@ -9,6 +9,7 @@ import 'fake_store.dart';
 import 'package:foryou_recorder/recorder/pengaturan_controller.dart';
 import 'helpers.dart';
 import 'package:foryou_recorder/screens/hitung_mundur_view.dart';
+import 'package:foryou_recorder/widgets/tombol_rekam.dart';
 
 const _kunciSumber = {
   'Suara internal': 'suaraInternal',
@@ -18,7 +19,7 @@ const _kunciSumber = {
 
 Finder _centang(String judul) => find.descendant(
   of: find.byKey(ValueKey('pilihan-${_kunciSumber[judul]}')),
-  matching: find.byIcon(Icons.check),
+  matching: find.byKey(const ValueKey('terpilih')),
 );
 
 Future<FakePlatform> _buka(
@@ -39,10 +40,6 @@ void main() {
       await _buka(tester);
 
       expect(find.text('Siap merekam'), findsOneWidget);
-      expect(
-        find.text('Pilih sumber suara, lalu mulai merekam.'),
-        findsOneWidget,
-      );
       expect(find.text('Standar · 1080p, 30 fps'), findsOneWidget);
       expect(find.text('Rekaman tetap di perangkat ini.'), findsOneWidget);
       expect(_centang('Suara internal'), findsOneWidget);
@@ -228,6 +225,58 @@ void main() {
       expect(find.text('00:00:05'), findsOneWidget);
     },
   );
+
+  group('status siap', () {
+    testWidgets('ruang cukup: penanda Siap merekam dan tombol aktif', (
+      tester,
+    ) async {
+      await _buka(tester);
+
+      expect(find.text('Siap merekam'), findsOneWidget);
+      expect(find.text('Ruang penyimpanan kurang'), findsNothing);
+      expect(
+        tester.widget<TombolRekam>(find.byType(TombolRekam)).onTap,
+        isNotNull,
+      );
+    });
+
+    testWidgets(
+      'ruang di bawah 200 MB: penanda peringatan dan tombol nonaktif',
+      (tester) async {
+        final p = FakePlatform()..ruangBebas = 150 * 1024 * 1024;
+        await _buka(tester, platform: p);
+
+        expect(find.text('Ruang penyimpanan kurang'), findsOneWidget);
+        expect(find.text('Siap merekam'), findsNothing);
+        expect(
+          tester.widget<TombolRekam>(find.byType(TombolRekam)).onTap,
+          isNull,
+        );
+
+        await tester.tap(find.text('Mulai Rekam'));
+        await giliran(tester);
+        expect(p.panggilan.where((c) => c.startsWith('siapkan')), isEmpty);
+      },
+    );
+
+    test(
+      'segarkanRuang memakai batas 200 MB dan menganggap gagal baca cukup',
+      () async {
+        final p = FakePlatform();
+        final c = PerekamController(p, PengaturanController(FakeStore()));
+        p.ruangBebas = PerekamController.ruangMinimalBytes - 1;
+        await c.segarkanRuang();
+        expect(c.ruangCukup, isFalse);
+        p.ruangBebas = PerekamController.ruangMinimalBytes;
+        await c.segarkanRuang();
+        expect(c.ruangCukup, isTrue);
+        p.ruangBebas = null;
+        await c.segarkanRuang();
+        expect(c.ruangCukup, isTrue);
+        c.dispose();
+      },
+    );
+  });
 
   test('hasil yang tertunda dibaca saat aplikasi dibuka', () async {
     final p = FakePlatform()

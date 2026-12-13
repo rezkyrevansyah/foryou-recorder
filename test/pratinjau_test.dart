@@ -1,8 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foryou_recorder/recorder/rekaman_repository.dart';
+import 'package:foryou_recorder/widgets/dialog_konfirmasi.dart';
+import 'package:foryou_recorder/widgets/tombol.dart';
 
 import 'fake_repository.dart';
 import 'helpers.dart';
@@ -48,7 +50,7 @@ void main() {
       await _bukaPratinjau(tester, repo);
 
       await tester.tap(find.text('Simpan ke Galeri'));
-      await tester.pumpAndSettle();
+      await selesaiTransisi(tester);
 
       expect(repo.panggilan, contains('simpan:$_id'));
       expect(find.text('Rekaman disimpan ke galeri.'), findsOneWidget);
@@ -74,27 +76,21 @@ void main() {
     expect(find.text('Menyimpan…'), findsOneWidget);
     expect(
       tester
-          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Menyimpan…'))
+          .widget<Tombol>(find.widgetWithText(Tombol, 'Menyimpan…'))
           .onPressed,
       isNull,
     );
     expect(
-      tester
-          .widget<OutlinedButton>(
-            find.widgetWithText(OutlinedButton, 'Bagikan'),
-          )
-          .onPressed,
+      tester.widget<Tombol>(find.widgetWithText(Tombol, 'Bagikan')).onPressed,
       isNull,
     );
     expect(
-      tester
-          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Hapus'))
-          .onPressed,
+      tester.widget<Tombol>(find.widgetWithText(Tombol, 'Hapus')).onPressed,
       isNull,
     );
 
     repo.tahanSimpan!.complete();
-    await tester.pumpAndSettle();
+    await selesaiTransisi(tester);
     expect(find.text('Rekaman disimpan ke galeri.'), findsOneWidget);
   });
 
@@ -119,9 +115,7 @@ void main() {
       // Tombol aktif lagi, jadi pengguna bisa mencoba ulang.
       expect(
         tester
-            .widget<FilledButton>(
-              find.widgetWithText(FilledButton, 'Simpan ke Galeri'),
-            )
+            .widget<Tombol>(find.widgetWithText(Tombol, 'Simpan ke Galeri'))
             .onPressed,
         isNotNull,
       );
@@ -134,7 +128,7 @@ void main() {
     final repo = FakeRepository([contohRekaman(_id)]);
     await _bukaPratinjau(tester, repo);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Hapus'));
+    await tester.tap(find.widgetWithText(Tombol, 'Hapus'));
     await tester.pumpAndSettle();
     expect(find.text('Hapus rekaman ini?'), findsOneWidget);
     expect(
@@ -154,15 +148,15 @@ void main() {
       final repo = FakeRepository([contohRekaman(_id)]);
       await _bukaPratinjau(tester, repo);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Hapus'));
+      await tester.tap(find.widgetWithText(Tombol, 'Hapus'));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
-          of: find.byType(AlertDialog),
+          of: find.byType(DialogKonfirmasi),
           matching: find.text('Hapus'),
         ),
       );
-      await tester.pumpAndSettle();
+      await selesaiTransisi(tester);
 
       expect(repo.panggilan, contains('hapus:$_id'));
       expect(find.text('Rekaman dihapus.'), findsOneWidget);

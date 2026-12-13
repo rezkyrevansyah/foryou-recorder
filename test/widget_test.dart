@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foryou_recorder/theme/app_colors.dart';
 import 'package:foryou_recorder/theme/app_theme.dart';
@@ -10,7 +10,7 @@ void main() {
   testWidgets('kerangka punya tiga tab dan judul berganti', (tester) async {
     await bukaAplikasi(tester);
 
-    // Judul AppBar Beranda dan tiga label navigasi.
+    // Judul Beranda dan tiga label navigasi.
     expect(find.text('ForYou Recorder'), findsOneWidget);
     for (final label in ['Beranda', 'Hasil Rekaman', 'Pengaturan']) {
       expect(find.text(label), findsOneWidget);
@@ -20,14 +20,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text('Hasil Rekaman'),
-      findsNWidgets(3),
-    ); // AppBar, judul layar, label nav
+      findsNWidgets(2),
+    ); // judul layar dan label nav
     expect(find.text('ForYou Recorder'), findsNothing);
   });
 
   testWidgets('tanpa rekaman tidak ada lencana', (tester) async {
     await bukaAplikasi(tester);
-    expect(find.byType(Badge), findsNothing);
+    expect(find.byKey(const ValueKey('lencana')), findsNothing);
   });
 
   testWidgets(
@@ -42,19 +42,18 @@ void main() {
         ]),
       );
       expect(
-        find.descendant(of: find.byType(Badge), matching: find.text('2')),
+        find.descendant(
+          of: find.byKey(const ValueKey('lencana')),
+          matching: find.text('2'),
+        ),
         findsOneWidget,
       );
     },
   );
 
-  test('tema memakai token Figma', () {
-    final scheme = AppTheme.light.colorScheme;
-    expect(scheme.primary, AppColors.accentPrimary);
-    expect(scheme.surface, AppColors.surfaceCanvas);
-    expect(scheme.errorContainer, AppColors.feedbackErrorContainer);
-    // Ikon tab aktif membaca peran ini; tanpa nilai eksplisit hasilnya putih.
-    expect(scheme.onSecondaryContainer, AppColors.accentOnContainer);
-    expect(AppTheme.light.extension<AppStatusColors>(), isNotNull);
+  test('tema memakai font dan warna dasar dari token', () {
+    final tema = AppTheme.light;
+    expect(tema.scaffoldBackgroundColor, AppColors.kanvas);
+    expect(tema.textTheme.bodyMedium?.fontFamily, 'Inter');
   });
 }

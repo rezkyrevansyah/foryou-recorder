@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foryou_recorder/main.dart';
 
@@ -20,6 +20,13 @@ Future<void> giliran(WidgetTester tester) async {
   }
 }
 
+/// Menunggu transisi halaman selesai tanpa melewati umur pemberitahuan singkat (3 detik).
+Future<void> selesaiTransisi(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pump(const Duration(seconds: 1));
+}
+
 class AplikasiUji {
   AplikasiUji(this.platform, this.repo, this.store);
   final FakePlatform platform;
@@ -35,6 +42,10 @@ Future<AplikasiUji> bukaAplikasi(
   FakeStore? store,
 }) async {
   ukuranPonsel(tester);
+  // Animasi dimatikan seperti pengaturan aksesibilitas, supaya titik berkedip tidak menahan pumpAndSettle.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   final p = platform ?? FakePlatform();
   final r = repo ?? FakeRepository();
   final st = store ?? FakeStore();

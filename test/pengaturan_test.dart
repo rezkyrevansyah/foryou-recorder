@@ -1,12 +1,14 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foryou_recorder/models/bahasa_aplikasi.dart';
 import 'package:foryou_recorder/models/pengaturan.dart';
 import 'package:foryou_recorder/models/preset_kualitas.dart';
 import 'package:foryou_recorder/models/sumber_suara.dart';
 import 'package:foryou_recorder/recorder/pengaturan_controller.dart';
+import 'package:foryou_recorder/widgets/kartu_sakelar.dart';
+import 'package:foryou_recorder/widgets/nav_bawah.dart';
 
 import 'fake_store.dart';
 import 'helpers.dart';
@@ -51,7 +53,7 @@ void main() {
         expect(find.text('Hitung mundur 3 detik'), findsOneWidget);
         expect(find.text('Tentang dan Catatan'), findsOneWidget);
         expect(
-          tester.widget<Switch>(find.byType(Switch)).value,
+          tester.widget<Sakelar>(find.byType(Sakelar)).nilai,
           isTrue,
         ); // bawaan hidup
       },
@@ -68,7 +70,7 @@ void main() {
       expect(app.store.tersimpan.preset, PresetKualitas.tinggi);
       Finder centang(String nama) => find.descendant(
         of: find.byKey(ValueKey('preset-$nama')),
-        matching: find.byIcon(Icons.check),
+        matching: find.byKey(const ValueKey('terpilih')),
       );
       expect(centang('tinggi'), findsOneWidget);
       expect(centang('standar'), findsNothing);
@@ -86,7 +88,7 @@ void main() {
         await tester.tap(find.text('Hitung mundur 3 detik'));
         await tester.pumpAndSettle();
         expect(app.store.tersimpan.hitungMundur, isFalse);
-        expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+        expect(tester.widget<Sakelar>(find.byType(Sakelar)).nilai, isFalse);
 
         await tester.tap(find.text('Beranda'));
         await tester.pumpAndSettle();
@@ -166,6 +168,7 @@ void main() {
     ) async {
       await _bukaPengaturan(tester);
       await tester.ensureVisible(find.text('Tentang dan Catatan'));
+      await tester.pump(); // tata letak sliver bergeser pada bingkai berikutnya
       await tester.tap(find.text('Tentang dan Catatan'));
       await tester.pumpAndSettle();
 
@@ -184,10 +187,10 @@ void main() {
       }
       expect(find.textContaining('layar hitam'), findsOneWidget);
       // Layar turunan: tanpa bilah navigasi bawah, ada tombol kembali berbahasa Indonesia.
-      expect(find.byType(NavigationBar), findsNothing);
-      expect(find.byTooltip('Kembali'), findsOneWidget);
+      expect(find.byType(NavBawah), findsNothing);
+      expect(find.byKey(const ValueKey('kembali')), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Kembali'));
+      await tester.tap(find.byKey(const ValueKey('kembali')));
       await tester.pumpAndSettle();
       expect(find.text('PREFERENSI REKAMAN'), findsOneWidget);
     });
