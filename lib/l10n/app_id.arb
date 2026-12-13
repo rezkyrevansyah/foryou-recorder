@@ -72,5 +72,23 @@
   "durasiRekaman": "Durasi rekaman",
   "lanjut": "Lanjut",
   "jeda": "Jeda",
-  "berhenti": "Berhenti"
+  "berhenti": "Berhenti",
+  "eyebrowPenyimpananLokal": "PENYIMPANAN LOKAL",
+  "hasilRekamanJudul": "Hasil Rekaman",
+  "jumlahRekamanDiAplikasi": "{n} rekaman di aplikasi",
+  "@jumlahRekamanDiAplikasi": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tidakDapatMemuat": "Tidak dapat memuat",
+  "dataRekamanGagalDimuat": "Data rekaman belum dapat dimuat. Silakan coba lagi.",
+  "cobaLagi": "Coba Lagi",
+  "keBeranda": "Ke Beranda",
+  "belumAdaRekamanJudul": "Belum ada rekaman",
+  "belumAdaRekamanPesan": "Belum ada rekaman. Mulai merekam dari Beranda.",
+  "catatanHasil": "Rekaman di sini belum ada di galeri dan akan hilang bila aplikasi dihapus atau datanya dibersihkan.",
+  "rusak": "Rusak"
 }

@@ -409,6 +409,72 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Berhenti'**
   String get berhenti;
+
+  /// No description provided for @eyebrowPenyimpananLokal.
+  ///
+  /// In id, this message translates to:
+  /// **'PENYIMPANAN LOKAL'**
+  String get eyebrowPenyimpananLokal;
+
+  /// No description provided for @hasilRekamanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasil Rekaman'**
+  String get hasilRekamanJudul;
+
+  /// No description provided for @jumlahRekamanDiAplikasi.
+  ///
+  /// In id, this message translates to:
+  /// **'{n} rekaman di aplikasi'**
+  String jumlahRekamanDiAplikasi(int n);
+
+  /// No description provided for @tidakDapatMemuat.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dapat memuat'**
+  String get tidakDapatMemuat;
+
+  /// No description provided for @dataRekamanGagalDimuat.
+  ///
+  /// In id, this message translates to:
+  /// **'Data rekaman belum dapat dimuat. Silakan coba lagi.'**
+  String get dataRekamanGagalDimuat;
+
+  /// No description provided for @cobaLagi.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba Lagi'**
+  String get cobaLagi;
+
+  /// No description provided for @keBeranda.
+  ///
+  /// In id, this message translates to:
+  /// **'Ke Beranda'**
+  String get keBeranda;
+
+  /// No description provided for @belumAdaRekamanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada rekaman'**
+  String get belumAdaRekamanJudul;
+
+  /// No description provided for @belumAdaRekamanPesan.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada rekaman. Mulai merekam dari Beranda.'**
+  String get belumAdaRekamanPesan;
+
+  /// No description provided for @catatanHasil.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman di sini belum ada di galeri dan akan hilang bila aplikasi dihapus atau datanya dibersihkan.'**
+  String get catatanHasil;
+
+  /// No description provided for @rusak.
+  ///
+  /// In id, this message translates to:
+  /// **'Rusak'**
+  String get rusak;
 }
 
 class _AppLocalizationsDelegate

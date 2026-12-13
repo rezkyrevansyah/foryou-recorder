@@ -31,7 +31,7 @@ class ItemRekaman extends StatelessWidget {
       button: true,
       label:
           '${rekaman.nama}, ${FormatRekaman.tanggalJam(rekaman.waktu, bahasa: context.kodeBahasa)}, $ringkas'
-          '${rekaman.rusak ? ', Rusak' : ''}',
+          '${rekaman.rusak ? ', ${context.t.rusak}' : ''}',
       excludeSemantics: true,
       onTap: onTap,
       child: Material(
@@ -69,7 +69,7 @@ class ItemRekaman extends StatelessWidget {
                           Text(ringkas, style: redup),
                           if (rekaman.rusak)
                             Text(
-                              'Rusak',
+                              context.t.rusak,
                               style: text.labelSmall?.copyWith(
                                 color: scheme.error,
                               ),

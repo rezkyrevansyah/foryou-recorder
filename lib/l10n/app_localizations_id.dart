@@ -183,4 +183,42 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get berhenti => 'Berhenti';
+
+  @override
+  String get eyebrowPenyimpananLokal => 'PENYIMPANAN LOKAL';
+
+  @override
+  String get hasilRekamanJudul => 'Hasil Rekaman';
+
+  @override
+  String jumlahRekamanDiAplikasi(int n) {
+    return '$n rekaman di aplikasi';
+  }
+
+  @override
+  String get tidakDapatMemuat => 'Tidak dapat memuat';
+
+  @override
+  String get dataRekamanGagalDimuat =>
+      'Data rekaman belum dapat dimuat. Silakan coba lagi.';
+
+  @override
+  String get cobaLagi => 'Coba Lagi';
+
+  @override
+  String get keBeranda => 'Ke Beranda';
+
+  @override
+  String get belumAdaRekamanJudul => 'Belum ada rekaman';
+
+  @override
+  String get belumAdaRekamanPesan =>
+      'Belum ada rekaman. Mulai merekam dari Beranda.';
+
+  @override
+  String get catatanHasil =>
+      'Rekaman di sini belum ada di galeri dan akan hilang bila aplikasi dihapus atau datanya dibersihkan.';
+
+  @override
+  String get rusak => 'Rusak';
 }

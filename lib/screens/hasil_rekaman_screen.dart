@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/konteks.dart';
 import '../models/rekaman.dart';
 import '../recorder/daftar_rekaman_controller.dart';
 import '../recorder/rekaman_repository.dart';
@@ -24,9 +25,6 @@ class HasilRekamanScreen extends StatelessWidget {
   final ValueChanged<Rekaman> onBukaRekaman;
   final VoidCallback onKeBeranda;
 
-  static const catatan =
-      'Rekaman di sini belum ada di galeri dan akan hilang bila aplikasi dihapus atau datanya dibersihkan.';
-
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -46,10 +44,10 @@ class HasilRekamanScreen extends StatelessWidget {
             ),
             children: [
               PengantarLayar(
-                eyebrow: 'PENYIMPANAN LOKAL',
-                judul: 'Hasil Rekaman',
+                eyebrow: context.t.eyebrowPenyimpananLokal,
+                judul: context.t.hasilRekamanJudul,
                 keterangan: tampilItem
-                    ? '${items.length} rekaman di aplikasi'
+                    ? context.t.jumlahRekamanDiAplikasi(items.length)
                     : null,
               ),
               const SizedBox(height: AppSpacing.s16),
@@ -78,9 +76,9 @@ class HasilRekamanScreen extends StatelessWidget {
         return [
           KartuKeadaan(
             ikon: Icons.warning_amber_rounded,
-            judul: 'Tidak dapat memuat',
-            pesan: 'Data rekaman belum dapat dimuat. Silakan coba lagi.',
-            labelAksi: 'Coba Lagi',
+            judul: context.t.tidakDapatMemuat,
+            pesan: context.t.dataRekamanGagalDimuat,
+            labelAksi: context.t.cobaLagi,
             onAksi: daftar.muat,
           ),
           const SizedBox(height: AppSpacing.s16),
@@ -88,7 +86,7 @@ class HasilRekamanScreen extends StatelessWidget {
             child: TextButton(
               style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
               onPressed: onKeBeranda,
-              child: const Text('Ke Beranda'),
+              child: Text(context.t.keBeranda),
             ),
           ),
         ];
@@ -97,15 +95,15 @@ class HasilRekamanScreen extends StatelessWidget {
           return [
             KartuKeadaan(
               ikon: Icons.video_library_outlined,
-              judul: 'Belum ada rekaman',
-              pesan: 'Belum ada rekaman. Mulai merekam dari Beranda.',
-              labelAksi: 'Ke Beranda',
+              judul: context.t.belumAdaRekamanJudul,
+              pesan: context.t.belumAdaRekamanPesan,
+              labelAksi: context.t.keBeranda,
               onAksi: onKeBeranda,
             ),
           ];
         }
         return [
-          const BannerPesan(teks: catatan, galat: false),
+          BannerPesan(teks: context.t.catatanHasil, galat: false),
           const SizedBox(height: AppSpacing.s16),
           for (final r in items) ...[
             ItemRekaman(

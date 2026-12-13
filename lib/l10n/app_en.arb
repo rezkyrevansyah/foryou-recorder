@@ -72,5 +72,23 @@
   "durasiRekaman": "Recording duration",
   "lanjut": "Resume",
   "jeda": "Pause",
-  "berhenti": "Stop"
+  "berhenti": "Stop",
+  "eyebrowPenyimpananLokal": "LOCAL STORAGE",
+  "hasilRekamanJudul": "Recordings",
+  "jumlahRekamanDiAplikasi": "{n, plural, =1{1 recording in the app} other{{n} recordings in the app}}",
+  "@jumlahRekamanDiAplikasi": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tidakDapatMemuat": "Unable to load",
+  "dataRekamanGagalDimuat": "Recording data could not be loaded. Please try again.",
+  "cobaLagi": "Try Again",
+  "keBeranda": "Go to Home",
+  "belumAdaRekamanJudul": "No recordings yet",
+  "belumAdaRekamanPesan": "No recordings yet. Start recording from Home.",
+  "catatanHasil": "Recordings here are not in the gallery yet and will be lost if the app is uninstalled or its data is cleared.",
+  "rusak": "Corrupted"
 }

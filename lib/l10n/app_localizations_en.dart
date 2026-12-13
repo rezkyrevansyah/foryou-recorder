@@ -183,4 +183,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get berhenti => 'Stop';
+
+  @override
+  String get eyebrowPenyimpananLokal => 'LOCAL STORAGE';
+
+  @override
+  String get hasilRekamanJudul => 'Recordings';
+
+  @override
+  String jumlahRekamanDiAplikasi(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n recordings in the app',
+      one: '1 recording in the app',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tidakDapatMemuat => 'Unable to load';
+
+  @override
+  String get dataRekamanGagalDimuat =>
+      'Recording data could not be loaded. Please try again.';
+
+  @override
+  String get cobaLagi => 'Try Again';
+
+  @override
+  String get keBeranda => 'Go to Home';
+
+  @override
+  String get belumAdaRekamanJudul => 'No recordings yet';
+
+  @override
+  String get belumAdaRekamanPesan =>
+      'No recordings yet. Start recording from Home.';
+
+  @override
+  String get catatanHasil =>
+      'Recordings here are not in the gallery yet and will be lost if the app is uninstalled or its data is cleared.';
+
+  @override
+  String get rusak => 'Corrupted';
 }
