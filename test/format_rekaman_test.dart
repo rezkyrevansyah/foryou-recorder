@@ -14,6 +14,18 @@ void main() {
     );
   });
 
+  test('tanggal-jam dan ukuran dalam bahasa Inggris', () {
+    expect(
+      FormatRekaman.tanggalJam(DateTime(2026, 5, 1, 9, 5), bahasa: 'en'),
+      '1 May 2026, 09:05 WIB',
+    );
+    expect(
+      FormatRekaman.ukuran((1.5 * 1024 * 1024).round(), bahasa: 'en'),
+      '1.5 MB',
+    );
+    expect(FormatRekaman.durasi(null, tidakDiketahui: 'Unknown'), 'Unknown');
+  });
+
   test('durasi mm:ss, jj:mm:ss, dan tidak diketahui', () {
     expect(FormatRekaman.durasi(const Duration(seconds: 85)), '01:25');
     expect(

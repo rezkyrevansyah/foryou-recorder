@@ -90,4 +90,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pesanPengaturanGagalSimpan =>
       'Settings could not be saved. Please try again.';
+
+  @override
+  String get tidakDiketahui => 'Unknown';
 }

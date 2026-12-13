@@ -235,6 +235,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Pengaturan belum dapat disimpan. Silakan coba lagi.'**
   String get pesanPengaturanGagalSimpan;
+
+  /// No description provided for @tidakDiketahui.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak diketahui'**
+  String get tidakDiketahui;
 }
 
 class _AppLocalizationsDelegate

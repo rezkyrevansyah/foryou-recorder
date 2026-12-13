@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/konteks.dart';
 import '../models/rekaman.dart';
 import '../recorder/rekaman_repository.dart';
 import '../theme/app_tokens.dart';
@@ -25,11 +26,11 @@ class ItemRekaman extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final redup = text.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     final ringkas =
-        '${FormatRekaman.durasi(rekaman.durasi)} · ${FormatRekaman.ukuran(rekaman.ukuranBytes)}';
+        '${FormatRekaman.durasi(rekaman.durasi, tidakDiketahui: context.t.tidakDiketahui)} · ${FormatRekaman.ukuran(rekaman.ukuranBytes, bahasa: context.kodeBahasa)}';
     return Semantics(
       button: true,
       label:
-          '${rekaman.nama}, ${FormatRekaman.tanggalJam(rekaman.waktu)}, $ringkas'
+          '${rekaman.nama}, ${FormatRekaman.tanggalJam(rekaman.waktu, bahasa: context.kodeBahasa)}, $ringkas'
           '${rekaman.rusak ? ', Rusak' : ''}',
       excludeSemantics: true,
       onTap: onTap,
@@ -56,7 +57,10 @@ class ItemRekaman extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        FormatRekaman.tanggalJam(rekaman.waktu),
+                        FormatRekaman.tanggalJam(
+                          rekaman.waktu,
+                          bahasa: context.kodeBahasa,
+                        ),
                         style: redup,
                       ),
                       Wrap(

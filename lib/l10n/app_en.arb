@@ -29,5 +29,6 @@
   "pesanGagalSimpanGaleri": "The recording could not be saved to the gallery. It remains safe in the app.",
   "pesanGagalHapus": "The recording could not be deleted. Please try again.",
   "pesanGagalBagikan": "The recording could not be shared. Please try again.",
-  "pesanPengaturanGagalSimpan": "Settings could not be saved. Please try again."
+  "pesanPengaturanGagalSimpan": "Settings could not be saved. Please try again.",
+  "tidakDiketahui": "Unknown"
 }

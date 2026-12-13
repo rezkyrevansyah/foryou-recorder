@@ -313,14 +313,26 @@ class _InformasiBerkas extends StatelessWidget {
         children: [
           Text(rekaman.nama, style: text.titleMedium),
           Text(
-            FormatRekaman.tanggalJam(rekaman.waktu),
+            FormatRekaman.tanggalJam(rekaman.waktu, bahasa: context.kodeBahasa),
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
           Row(
             spacing: AppSpacing.s8,
             children: [
-              kolom('Durasi', FormatRekaman.durasi(rekaman.durasi)),
-              kolom('Ukuran', FormatRekaman.ukuran(rekaman.ukuranBytes)),
+              kolom(
+                'Durasi',
+                FormatRekaman.durasi(
+                  rekaman.durasi,
+                  tidakDiketahui: context.t.tidakDiketahui,
+                ),
+              ),
+              kolom(
+                'Ukuran',
+                FormatRekaman.ukuran(
+                  rekaman.ukuranBytes,
+                  bahasa: context.kodeBahasa,
+                ),
+              ),
             ],
           ),
           Row(
@@ -328,11 +340,11 @@ class _InformasiBerkas extends StatelessWidget {
             children: [
               kolom(
                 'Sumber suara',
-                rekaman.sumber?.judul(context.t) ?? 'Tidak diketahui',
+                rekaman.sumber?.judul(context.t) ?? context.t.tidakDiketahui,
               ),
               kolom(
                 'Kualitas',
-                rekaman.preset?.ringkas(context.t) ?? 'Tidak diketahui',
+                rekaman.preset?.ringkas(context.t) ?? context.t.tidakDiketahui,
               ),
             ],
           ),

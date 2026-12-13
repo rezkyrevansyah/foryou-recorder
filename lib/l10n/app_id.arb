@@ -29,5 +29,6 @@
   "pesanGagalSimpanGaleri": "Rekaman belum dapat disimpan ke galeri. Rekaman tetap aman di aplikasi.",
   "pesanGagalHapus": "Rekaman belum dapat dihapus. Silakan coba lagi.",
   "pesanGagalBagikan": "Rekaman belum dapat dibagikan. Silakan coba lagi.",
-  "pesanPengaturanGagalSimpan": "Pengaturan belum dapat disimpan. Silakan coba lagi."
+  "pesanPengaturanGagalSimpan": "Pengaturan belum dapat disimpan. Silakan coba lagi.",
+  "tidakDiketahui": "Tidak diketahui"
 }

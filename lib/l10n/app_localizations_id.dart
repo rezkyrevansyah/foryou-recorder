@@ -90,4 +90,7 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get pesanPengaturanGagalSimpan =>
       'Pengaturan belum dapat disimpan. Silakan coba lagi.';
+
+  @override
+  String get tidakDiketahui => 'Tidak diketahui';
 }
