@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-13
+
+First public release. Every V1 feature (F01 to F07 in [docs/prd.md](docs/prd.md)) is implemented and verified on a physical Android device.
+
+### Added
+
+- Screen recording with a native engine (MediaProjection, MediaCodec, MediaMuxer), running as a foreground service of type `mediaProjection`.
+- Audio source choice: internal sound (Android 10 or newer), microphone, or no audio.
+- Quality presets Hemat (720p, 30 fps), Standar (1080p, 30 fps), and Tinggi (1080p, 60 fps).
+- Pause, resume, and stop from the notification.
+- Preview with save to gallery (`Movies/ForYou Recorder`), share, and delete with confirmation.
+- Recording list with a badge for unsaved recordings, and a damaged state that blocks play, share, and save.
+- Settings (quality, countdown, last audio source) and an About screen with privacy statement and usage notes.
+- Automatic stop, with the file kept intact, when free space drops below 200 MB.
+- Adaptive launcher icon with a themed monochrome variant.
+
+### Security and privacy
+
+- No `INTERNET` permission, no ads, no analytics.
+- Cloud backup and device transfer disabled.
+- The notification stop action accepts only a per process token.
+- Releases are signed with a dedicated key. Certificate fingerprint is listed in the README.
+
+### Known limitations
+
+- Interface language is Indonesian only.
+- Video keeps the orientation at the start of the recording.
+- A process killed during recording leaves an unplayable file, shown as damaged.
+
+[1.0.0]: https://github.com/rezkyrevansyah/foryou-recorder/releases/tag/v1.0.0
