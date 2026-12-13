@@ -21,7 +21,8 @@ di Kotlin, dengan layanan latar depan bertipe `mediaProjection`. Alasannya:
 | --- | --- | --- |
 | `video_player` | Putar rekaman di Pratinjau | Paket resmi Flutter, memakai ExoPlayer, hanya memutar berkas lokal. Menambah izin `ACCESS_NETWORK_STATE`, dibuang di manifes karena tidak dipakai. `WAKE_LOCK` yang ikut ditambahkan dipakai sendiri oleh layanan perekam (lihat Ketahanan). |
 | `shared_preferences` | Mengingat kualitas, hitung mundur, dan sumber suara | Paket resmi, tanpa izin, data tetap di ponsel. Jauh lebih ringan daripada basis data. |
-| `flutter_localizations` | Teks bawaan Material (tombol kembali, dialog) dalam bahasa Indonesia | Bagian dari SDK Flutter. Bahasa tampilan V1 hanya Indonesia. |
+| `flutter_localizations` | Teks bawaan Material (tombol kembali, dialog) dalam bahasa Indonesia dan English | Bagian dari SDK Flutter. |
+| `intl` | Pemformat pesan untuk terjemahan yang dihasilkan `flutter gen-l10n` | Sudah menjadi dependensi `flutter_localizations`, jadi tidak menambah ukuran APK, izin, atau kode yang mengumpulkan data. |
 
 Tidak ada paket analitik, iklan, jaringan, atau pelaporan galat. Izin `INTERNET` tidak ada.
 
@@ -48,9 +49,15 @@ Tidak ada paket analitik, iklan, jaringan, atau pelaporan galat. Izin `INTERNET`
   izin `WRITE_EXTERNAL_STORAGE` terbatas `maxSdkVersion=28`.
 - Berbagi memakai `FileProvider` dan menu bagikan sistem. Aplikasi tidak mengunggah apa pun.
 
+## Bahasa tampilan
+
+Terjemahan memakai `flutter gen-l10n` dengan dua berkas ARB di `lib/l10n` (`app_id.arb` sebagai templat dan `app_en.arb`). Kode hasil generate ikut di repositori supaya build tidak bergantung pada langkah tambahan. Pilihan bahasa disimpan di pengaturan yang sudah ada (bawaan Indonesia) dan tidak mengikuti bahasa sistem, sehingga pengguna lama tidak melihat perubahan.
+
+Notifikasi perekaman dibuat di Kotlin. Supaya sisi native tetap tipis dan tanpa terjemahan sendiri, Dart mengirim teks notifikasi saat perekaman dimulai (`TeksNotifikasi`). Bila tidak ada teks yang dikirim, Kotlin memakai teks Indonesia bawaan.
+
 ## Pengaturan
 
-Tiga nilai disimpan: preset kualitas, hitung mundur, dan sumber suara terakhir. Penulisan diantrekan satu
+Empat nilai disimpan: preset kualitas, hitung mundur, sumber suara terakhir, dan bahasa tampilan. Penulisan diantrekan satu
 per satu karena tiap penulisan menyimpan seluruh pengaturan. Pilihan baru dipakai hanya bila berhasil
 ditulis. Preset sesi yang sedang berjalan diambil saat Mulai Rekam, sehingga perubahan di tengah rekaman
 baru berlaku untuk rekaman berikutnya.

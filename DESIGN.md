@@ -124,7 +124,7 @@ Sesuai status rekaman di `docs/prd.md` Bagian 5. Warna hanya penguat dan selalu 
 
 - **Angka**: pewaktu, durasi, ukuran berkas, dan tanggal memakai angka rata (`FontFeature.tabularFigures()`). Format sesuai PRD: `00:01:25`, `01:25`, `84 MB`, `13 Des 2026, 14.30 WIB`.
 - **Hirarki**: sentence case. Eyebrow (huruf kapital kecil berwarna aksen, mis. **PENYIMPANAN LOKAL**, **PEREKAMAN LAYAR**) hanya untuk label bagian di atas judul layar. Judul layar memakai Headline, judul kartu memakai Title atau Subtitle, isi memakai Body, metadata memakai Caption.
-- **Bahasa**: bahasa Indonesia saja. Pengaturan lokal aplikasi `id`.
+- **Bahasa**: Indonesia (`id`, bawaan) dan English (`en`), dipilih di Pengaturan memakai pola kartu radio yang sama dengan Kualitas rekaman. Teks tersimpan di berkas ARB `lib/l10n`, bukan di widget.
 - **Spasi**: skala 4, 8, 12, 16, 20, 24, 32, 40, 48 (token `spacing/*`). **Sudut**: 12, 16, 20, 24, 28, dan penuh (token `radius/*`). Nilai sudut dan jarak persis tiap komponen diambil dari Figma saat mengimplementasikan.
 - **Target sentuh & lebar**: target sentuh minimal 48 dp. Desain acuan 393 dp, dan tata letak wajib tetap rapi serta tanpa overflow pada lebar 360 dp. Teks tidak terpotong pada skala font sistem 130%.
 
@@ -165,7 +165,7 @@ Aturan yang tidak boleh dilanggar saat merancang atau mengimplementasikan layar 
    - Notifikasi berhasil pasca-aksi ("Rekaman disimpan ke galeri.", "Rekaman dihapus.") memakai `SnackBar`.
    - Peringatan atau galat yang menetap di layar memakai komponen **Pesan** (Informasi, Galat, Berhasil).
    - Konfirmasi tindakan berisiko (hapus) memakai `AlertDialog`.
-3. **Kepatuhan Teks & Istilah PRD**: nama status, label tombol, dan pesan galat, kosong, atau berhasil wajib mengikuti teks persis `docs/prd.md`, dalam bahasa Indonesia formal, singkat, sopan, dan tanpa tanda seru. Bila teks di Figma berbeda, ikuti PRD dan laporkan selisihnya.
+3. **Kepatuhan Teks & Istilah PRD**: nama status, label tombol, dan pesan galat, kosong, atau berhasil wajib mengikuti teks persis `docs/prd.md`, dalam bahasa Indonesia formal, singkat, sopan, dan tanpa tanda seru. Terjemahan English mengikuti gaya yang sama. Bila teks di Figma berbeda, ikuti PRD dan laporkan selisihnya.
 4. **Aksesibilitas Dasar**: warna status selalu berpasangan dengan teks atau ikon; setiap ikon tanpa teks punya `semanticLabel` atau `Semantics`; kartu radio dan sakelar dapat dibaca pembaca layar beserta statusnya (terpilih, aktif); fokus dan urutan baca mengikuti urutan visual; pewaktu tidak diumumkan tiap detik ke pembaca layar.
 5. **Satu Aksi Primer per Konteks**: satu tombol solid menonjol per layar. Aksi pendukung memakai gaya garis, tonal, atau teks. Tombol destruktif solid hanya untuk **Berhenti** (saat merekam), **Hapus**, dan konfirmasi hapus.
 6. **Kecocokan dengan Figma**: setiap layar dibandingkan dengan screenshot frame Figma-nya di perangkat atau emulator sebelum dinyatakan selesai. Selisih render font dan bayangan kecil dapat diterima, selisih jarak, warna, dan ukuran harus diperbaiki.

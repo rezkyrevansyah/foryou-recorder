@@ -168,6 +168,7 @@ Perpindahan di luar tabel ini tidak pernah terjadi. Durasi saat dijeda tidak dih
 - Rute: `/pengaturan`.
 - **Kualitas rekaman**, satu pilihan dari tiga preset: **Hemat** (720p, 30 fps), **Standar** (1080p, 30 fps, bawaan), dan **Tinggi** (1080p, 60 fps). Setiap preset disertai keterangan singkat perkiraan ukuran berkas per menit.
 - **Hitung mundur 3 detik** sebelum merekam: hidup (bawaan) atau mati.
+- **Bahasa**, satu pilihan dari dua: **Bahasa Indonesia** (bawaan) dan **English**. Berlaku langsung di seluruh aplikasi, dan notifikasi perekaman berikutnya mengikuti pilihan ini.
 - Perubahan tersimpan otomatis begitu dipilih dan berlaku untuk rekaman berikutnya. Perubahan saat rekaman berjalan berlaku mulai rekaman berikutnya.
 - Tautan ke `/pengaturan/tentang`.
 - Gagal menyimpan: "Pengaturan belum dapat disimpan. Silakan coba lagi."
@@ -188,9 +189,9 @@ Perpindahan di luar tabel ini tidak pernah terjadi. Durasi saat dijeda tidak dih
 - Satu perekaman pada satu waktu. Rekaman yang belum disimpan tidak pernah dihapus otomatis oleh aplikasi; hanya Pengguna yang dapat menghapusnya.
 - Status rekaman dan berkasnya selalu berubah bersamaan; rekaman tidak pernah tercatat tersimpan sementara berkasnya belum selesai dipindahkan.
 - Nama berkas dibuat otomatis dengan format `Rekaman_20261213_143005.mp4` dan tidak dapat diganti oleh Pengguna di V1. Format berkas adalah MP4.
-- Tanggal ditampilkan dengan format `13 Des 2026`, tanggal-jam dengan format `13 Des 2026, 14.30 WIB`, dan durasi dengan format `mm:ss` atau `jj:mm:ss`. Zona waktu yang dipakai adalah WIB.
+- Tanggal ditampilkan dengan format `13 Des 2026`, tanggal-jam dengan format `13 Des 2026, 14.30 WIB`, dan durasi dengan format `mm:ss` atau `jj:mm:ss`. Zona waktu yang dipakai adalah WIB. Dalam bahasa Inggris, tanggal-jam tampil sebagai `13 Dec 2026, 14:30 WIB` dan angka desimal memakai titik.
 - Pesan galat umum: gagal memuat → "Data rekaman belum dapat dimuat. Silakan coba lagi."; gagal menyimpan → "Pengaturan belum dapat disimpan. Silakan coba lagi."
-- Seluruh teks pesan ditulis dalam bahasa Indonesia formal, singkat, dan tanpa tanda seru. Bahasa tampilan hanya Indonesia di V1.
+- Teks pesan dalam bahasa Indonesia ditulis formal, singkat, dan tanpa tanda seru. Teks di dokumen ini adalah acuannya. Terjemahan bahasa Inggris mengikuti gaya yang sama dan tersimpan di `lib/l10n/app_en.arb`. Bahasa tampilan dipilih di Pengaturan (F06).
 - Tombol tindakan nonaktif selama permintaan sedang diproses.
 
 ## 8. Hal yang Tidak Boleh Terjadi
@@ -215,7 +216,7 @@ Perpindahan di luar tabel ini tidak pernah terjadi. Durasi saat dijeda tidak dih
 | Data | Isinya |
 | --- | --- |
 | Rekaman | Penanda unik (ID), nama berkas, waktu mulai (WIB), durasi, ukuran, status (`Merekam`, `Dijeda`, `Belum Disimpan`, `Rusak`), sumber suara (Suara internal / Mikrofon / Tanpa suara), preset kualitas saat direkam, gambar mini. Rekaman berstatus `Tersimpan` atau dihapus tidak lagi dicatat |
-| Pengaturan | Preset kualitas (bawaan: Standar), sumber suara terakhir (bawaan: Suara internal; Mikrofon bila Android di bawah 10), hitung mundur (bawaan: hidup) |
+| Pengaturan | Preset kualitas (bawaan: Standar), sumber suara terakhir (bawaan: Suara internal; Mikrofon bila Android di bawah 10), hitung mundur (bawaan: hidup), bahasa tampilan (bawaan: Indonesia) |
 
 Tidak ada data akun, lokasi, identitas perangkat, maupun data pemakaian yang dicatat.
 
@@ -230,7 +231,7 @@ Tidak ada data akun, lokasi, identitas perangkat, maupun data pemakaian yang dic
 - Iklan dan analitik.
 - Penggabungan suara internal dan mikrofon sekaligus.
 - Ganti nama berkas.
-- Bahasa tampilan selain Indonesia.
+- Bahasa tampilan selain Indonesia dan English.
 - Pengaturan kualitas bebas (resolusi, fps, bitrate manual).
 - Kebijakan privasi dan keterangan Data Safety untuk toko aplikasi (disiapkan saat rilis ke toko).
 
