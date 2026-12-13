@@ -36,6 +36,7 @@ class LayananPerekam : Service() {
         const val EXTRA_SUMBER = "sumber"
         const val EXTRA_PRESET = "preset"
         const val EXTRA_TOKEN = "token"
+        const val EXTRA_TEKS = "teks"
 
         private const val SALURAN = "perekaman"
         private const val ID_NOTIFIKASI = 1001
@@ -49,6 +50,7 @@ class LayananPerekam : Service() {
     private var proyeksi: MediaProjection? = null
     private var berkas: File? = null
     private var sumber = Sumber.TANPA_SUARA
+    private var teks = TeksNotifikasi()
     private var kunciCpu: PowerManager.WakeLock? = null
 
     private val tik = object : Runnable {
@@ -83,6 +85,7 @@ class LayananPerekam : Service() {
         // dalam keadaan apa pun. Bila rekaman lain berjalan atau sedang ditutup, layanan sudah di latar depan.
         if (StatusPerekam.mesin != null || StatusPerekam.menutup) return
         sumber = intent.getStringExtra(EXTRA_SUMBER) ?: Sumber.TANPA_SUARA
+        teks = intent.getBundleExtra(EXTRA_TEKS)?.let { b -> TeksNotifikasi.dari { b.getString(it) } } ?: TeksNotifikasi()
         val preset = intent.getStringExtra(EXTRA_PRESET) ?: "standar"
         val kode = intent.getIntExtra(EXTRA_KODE, 0)
         @Suppress("DEPRECATION")
@@ -201,7 +204,7 @@ class LayananPerekam : Service() {
             ID_NOTIFIKASI + 1,
             Notification.Builder(this, SALURAN)
                 .setSmallIcon(R.drawable.ic_stat_rekam)
-                .setContentTitle("Rekaman dihentikan karena ruang penyimpanan hampir penuh.")
+                .setContentTitle(teks.ruangPenuh)
                 .setAutoCancel(true)
                 .setContentIntent(buka)
                 .build(),
@@ -285,7 +288,7 @@ class LayananPerekam : Service() {
     private fun buatNotifikasi(dijeda: Boolean, durasiMs: Long): Notification {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         nm.createNotificationChannel(
-            NotificationChannel(SALURAN, "Perekaman layar", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(SALURAN, teks.saluran, NotificationManager.IMPORTANCE_LOW),
         )
         val bukaApp = PendingIntent.getActivity(
             this, 0, packageManager.getLaunchIntentForPackage(packageName),
@@ -296,11 +299,11 @@ class LayananPerekam : Service() {
             .setAction(AKSI_BERHENTI).putExtra(EXTRA_TOKEN, StatusPerekam.tokenAksi)
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val aksiBerhenti = Notification.Action.Builder(
-            null, "Berhenti",
+            null, teks.berhenti,
             PendingIntent.getActivity(this, 2, berhentiIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT),
         ).build()
         val aksiJeda = Notification.Action.Builder(
-            null, if (dijeda) "Lanjut" else "Jeda",
+            null, if (dijeda) teks.lanjut else teks.jeda,
             PendingIntent.getService(
                 this, 1,
                 Intent(this, LayananPerekam::class.java).setAction(if (dijeda) AKSI_LANJUT else AKSI_JEDA),
@@ -310,7 +313,7 @@ class LayananPerekam : Service() {
 
         return Notification.Builder(this, SALURAN)
             .setSmallIcon(R.drawable.ic_stat_rekam)
-            .setContentTitle(if (dijeda) "Rekaman dijeda" else "Sedang merekam")
+            .setContentTitle(if (dijeda) teks.dijeda else teks.merekam)
             .setContentText(if (dijeda) formatDurasi(durasiMs) else null)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

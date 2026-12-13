@@ -72,7 +72,11 @@ class MainActivity : FlutterActivity() {
     private fun tangani(panggilan: MethodCall, hasil: MethodChannel.Result) {
         when (panggilan.method) {
             "siapkan" -> siapkan(panggilan.argument<String>("sumber") ?: Sumber.TANPA_SUARA, hasil)
-            "mulai" -> mulai(panggilan.argument<String>("preset") ?: "standar", hasil)
+            "mulai" -> mulai(
+                panggilan.argument<String>("preset") ?: "standar",
+                panggilan.argument<Map<String, String>>("teks"),
+                hasil,
+            )
             "jeda" -> { kirimAksi(LayananPerekam.AKSI_JEDA); hasil.success(null) }
             "lanjut" -> { kirimAksi(LayananPerekam.AKSI_LANJUT); hasil.success(null) }
             "berhenti" -> { kirimAksi(LayananPerekam.AKSI_BERHENTI); hasil.success(null) }
@@ -171,7 +175,7 @@ class MainActivity : FlutterActivity() {
         r.success(mapOf("ok" to ok, "kode" to kode, "notifikasiAktif" to nm.areNotificationsEnabled()))
     }
 
-    private fun mulai(preset: String, hasil: MethodChannel.Result) {
+    private fun mulai(preset: String, teks: Map<String, String>?, hasil: MethodChannel.Result) {
         val kode = kodeProyeksi
         val data = dataProyeksi
         if (kode == null || data == null) { hasil.success(false); return }
@@ -183,6 +187,7 @@ class MainActivity : FlutterActivity() {
             .putExtra(LayananPerekam.EXTRA_DATA, data)
             .putExtra(LayananPerekam.EXTRA_SUMBER, sumberSiap)
             .putExtra(LayananPerekam.EXTRA_PRESET, preset)
+            .putExtra(LayananPerekam.EXTRA_TEKS, TeksNotifikasi.dari { teks?.get(it) }.keBundle())
         try {
             startForegroundService(intent)
             hasil.success(true)
