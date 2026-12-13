@@ -1,4 +1,6 @@
 import '../models/preset_kualitas.dart';
+import '../recorder/pratinjau_controller.dart';
+import '../recorder/perekam_controller.dart';
 import '../models/sumber_suara.dart';
 import 'app_localizations.dart';
 
@@ -28,4 +30,25 @@ extension PresetKualitasTeks on PresetKualitas {
 
   String perkiraanUkuran(AppLocalizations t) =>
       t.presetPerkiraanUkuran(mbPerMenit);
+}
+
+extension PesanPerekamTeks on PesanPerekam {
+  String teks(AppLocalizations t) => switch (this) {
+    PesanPerekam.izinLayarDitolak => t.pesanIzinLayarDitolak,
+    PesanPerekam.ruangKurang => t.pesanRuangKurang,
+    PesanPerekam.terlaluSingkat => t.pesanTerlaluSingkat,
+    PesanPerekam.gagalMulai => t.pesanGagalMulai,
+    PesanPerekam.kualitasDisesuaikan => t.pesanKualitasDisesuaikan,
+    PesanPerekam.notifikasiMati => t.pesanNotifikasiMati,
+    PesanPerekam.izinMikrofonDitolak => t.pesanIzinMikrofon,
+    PesanPerekam.izinAudioDitolak => t.pesanIzinAudio,
+  };
+}
+
+extension GalatPratinjauTeks on GalatPratinjau {
+  String teks(AppLocalizations t) => switch (this) {
+    GalatPratinjau.gagalSimpan => t.pesanGagalSimpanGaleri,
+    GalatPratinjau.gagalHapus => t.pesanGagalHapus,
+    GalatPratinjau.gagalBagikan => t.pesanGagalBagikan,
+  };
 }

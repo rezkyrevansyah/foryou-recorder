@@ -163,6 +163,78 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'sekitar {mb} MB/menit'**
   String presetPerkiraanUkuran(int mb);
+
+  /// No description provided for @pesanIzinLayarDitolak.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin perekaman layar diperlukan untuk mulai merekam.'**
+  String get pesanIzinLayarDitolak;
+
+  /// No description provided for @pesanRuangKurang.
+  ///
+  /// In id, this message translates to:
+  /// **'Ruang penyimpanan tidak cukup untuk merekam.'**
+  String get pesanRuangKurang;
+
+  /// No description provided for @pesanTerlaluSingkat.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman terlalu singkat dan tidak disimpan.'**
+  String get pesanTerlaluSingkat;
+
+  /// No description provided for @pesanGagalMulai.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman belum dapat dimulai. Silakan coba lagi.'**
+  String get pesanGagalMulai;
+
+  /// No description provided for @pesanKualitasDisesuaikan.
+  ///
+  /// In id, this message translates to:
+  /// **'Kualitas disesuaikan dengan kemampuan perangkat.'**
+  String get pesanKualitasDisesuaikan;
+
+  /// No description provided for @pesanNotifikasiMati.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi tidak aktif. Untuk menghentikan rekaman, buka aplikasi ini.'**
+  String get pesanNotifikasiMati;
+
+  /// No description provided for @pesanIzinMikrofon.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin mikrofon diperlukan untuk merekam suara luar.'**
+  String get pesanIzinMikrofon;
+
+  /// No description provided for @pesanIzinAudio.
+  ///
+  /// In id, this message translates to:
+  /// **'Izin audio diperlukan untuk merekam suara internal.'**
+  String get pesanIzinAudio;
+
+  /// No description provided for @pesanGagalSimpanGaleri.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman belum dapat disimpan ke galeri. Rekaman tetap aman di aplikasi.'**
+  String get pesanGagalSimpanGaleri;
+
+  /// No description provided for @pesanGagalHapus.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman belum dapat dihapus. Silakan coba lagi.'**
+  String get pesanGagalHapus;
+
+  /// No description provided for @pesanGagalBagikan.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman belum dapat dibagikan. Silakan coba lagi.'**
+  String get pesanGagalBagikan;
+
+  /// No description provided for @pesanPengaturanGagalSimpan.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengaturan belum dapat disimpan. Silakan coba lagi.'**
+  String get pesanPengaturanGagalSimpan;
 }
 
 class _AppLocalizationsDelegate

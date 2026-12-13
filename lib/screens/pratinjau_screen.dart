@@ -184,7 +184,8 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
         child: _PenandaBelumDisimpan(),
       ),
       _InformasiBerkas(rekaman: r),
-      if (_c.galat != null) BannerPesan(teks: _c.galat!, galat: true),
+      if (_c.galat != null)
+        BannerPesan(teks: _c.galat!.teks(context.t), galat: true),
       FilledButton(
         onPressed: sibuk ? null : _simpan,
         child: Text(
@@ -216,7 +217,8 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
       pesan: 'Rekaman ini tidak dapat diputar.',
     ),
     _InformasiBerkas(rekaman: r),
-    if (_c.galat != null) BannerPesan(teks: _c.galat!, galat: true),
+    if (_c.galat != null)
+      BannerPesan(teks: _c.galat!.teks(context.t), galat: true),
     _TombolHapus(onPressed: _c.sibuk ? null : _hapus),
   ];
 }

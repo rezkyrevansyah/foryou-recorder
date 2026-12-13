@@ -69,7 +69,7 @@ class _BerandaSiap extends StatelessWidget {
         pesan == PesanPerekam.izinAudioDitolak;
     final banner = pesan == null
         ? null
-        : BannerPesan(teks: pesan.teks, galat: pesan.galat);
+        : BannerPesan(teks: pesan.teks(context.t), galat: pesan.galat);
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.s20,

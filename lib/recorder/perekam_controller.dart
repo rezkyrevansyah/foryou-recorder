@@ -9,37 +9,20 @@ import 'perekam_platform.dart';
 
 enum FasePerekam { siap, menyiapkan, hitungMundur, merekam, dijeda }
 
-/// Pesan di Beranda. Teks persis mengikuti PRD F01 dan F02.
+/// Pesan di Beranda. Teks persis mengikuti PRD F01 dan F02 dan ada di `lib/l10n`.
 enum PesanPerekam {
-  izinLayarDitolak(
-    'Izin perekaman layar diperlukan untuk mulai merekam.',
-    galat: true,
-  ),
-  ruangKurang('Ruang penyimpanan tidak cukup untuk merekam.', galat: true),
-  terlaluSingkat('Rekaman terlalu singkat dan tidak disimpan.', galat: false),
-  gagalMulai('Rekaman belum dapat dimulai. Silakan coba lagi.', galat: true),
-  kualitasDisesuaikan(
-    'Kualitas disesuaikan dengan kemampuan perangkat.',
-    galat: false,
-  ),
-  notifikasiMati(
-    'Notifikasi tidak aktif. Untuk menghentikan rekaman, buka aplikasi ini.',
-    galat: false,
-  ),
-  izinMikrofonDitolak(
-    'Izin mikrofon diperlukan untuk merekam suara luar.',
-    galat: true,
-  ),
-  // ponytail: PRD hanya menulis pesan untuk mikrofon. Pesan ini sepadan untuk suara internal,
+  izinLayarDitolak(galat: true),
+  ruangKurang(galat: true),
+  terlaluSingkat(galat: false),
+  gagalMulai(galat: true),
+  kualitasDisesuaikan(galat: false),
+  notifikasiMati(galat: false),
+  izinMikrofonDitolak(galat: true),
+  // ponytail: PRD hanya menulis pesan untuk mikrofon. Pesan izin audio sepadan untuk suara internal,
   // yang menurut API Android juga memerlukan izin audio.
-  izinAudioDitolak(
-    'Izin audio diperlukan untuk merekam suara internal.',
-    galat: true,
-  );
+  izinAudioDitolak(galat: true);
 
-  const PesanPerekam(this.teks, {required this.galat});
-
-  final String teks;
+  const PesanPerekam({required this.galat});
 
   /// True memakai warna galat, false memakai warna informasi.
   final bool galat;

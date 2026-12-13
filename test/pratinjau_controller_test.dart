@@ -29,7 +29,7 @@ void main() {
 
       expect(hasil, isNull);
       expect(c.sibuk, isFalse);
-      expect(c.galat, PratinjauController.pesanGagalSimpan);
+      expect(c.galat, GalatPratinjau.gagalSimpan);
     },
   );
 
@@ -102,7 +102,7 @@ void main() {
 
     await c.bagikan();
 
-    expect(c.galat, PratinjauController.pesanGagalBagikan);
+    expect(c.galat, GalatPratinjau.gagalBagikan);
     expect(c.status, StatusPratinjau.siap);
   });
 
@@ -113,7 +113,7 @@ void main() {
     final hasil = await c.hapus();
 
     expect(hasil, isNull);
-    expect(c.galat, PratinjauController.pesanGagalHapus);
+    expect(c.galat, GalatPratinjau.gagalHapus);
     expect(r.items, hasLength(1));
   });
 

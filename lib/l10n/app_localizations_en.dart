@@ -43,4 +43,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String presetPerkiraanUkuran(int mb) {
     return 'about $mb MB/min';
   }
+
+  @override
+  String get pesanIzinLayarDitolak =>
+      'Screen recording permission is required to start recording.';
+
+  @override
+  String get pesanRuangKurang => 'There is not enough storage space to record.';
+
+  @override
+  String get pesanTerlaluSingkat =>
+      'The recording is too short and was not saved.';
+
+  @override
+  String get pesanGagalMulai =>
+      'Recording could not be started. Please try again.';
+
+  @override
+  String get pesanKualitasDisesuaikan =>
+      'Quality was adjusted to match the device.';
+
+  @override
+  String get pesanNotifikasiMati =>
+      'Notifications are off. To stop recording, open this app.';
+
+  @override
+  String get pesanIzinMikrofon =>
+      'Microphone permission is required to record outside sound.';
+
+  @override
+  String get pesanIzinAudio =>
+      'Audio permission is required to record internal audio.';
+
+  @override
+  String get pesanGagalSimpanGaleri =>
+      'The recording could not be saved to the gallery. It remains safe in the app.';
+
+  @override
+  String get pesanGagalHapus =>
+      'The recording could not be deleted. Please try again.';
+
+  @override
+  String get pesanGagalBagikan =>
+      'The recording could not be shared. Please try again.';
+
+  @override
+  String get pesanPengaturanGagalSimpan =>
+      'Settings could not be saved. Please try again.';
 }

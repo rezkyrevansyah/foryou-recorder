@@ -17,5 +17,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pesanIzinLayarDitolak": "Screen recording permission is required to start recording.",
+  "pesanRuangKurang": "There is not enough storage space to record.",
+  "pesanTerlaluSingkat": "The recording is too short and was not saved.",
+  "pesanGagalMulai": "Recording could not be started. Please try again.",
+  "pesanKualitasDisesuaikan": "Quality was adjusted to match the device.",
+  "pesanNotifikasiMati": "Notifications are off. To stop recording, open this app.",
+  "pesanIzinMikrofon": "Microphone permission is required to record outside sound.",
+  "pesanIzinAudio": "Audio permission is required to record internal audio.",
+  "pesanGagalSimpanGaleri": "The recording could not be saved to the gallery. It remains safe in the app.",
+  "pesanGagalHapus": "The recording could not be deleted. Please try again.",
+  "pesanGagalBagikan": "The recording could not be shared. Please try again.",
+  "pesanPengaturanGagalSimpan": "Settings could not be saved. Please try again."
 }

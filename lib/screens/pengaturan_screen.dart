@@ -22,9 +22,6 @@ class PengaturanScreen extends StatelessWidget {
   final PengaturanController controller;
   final VoidCallback onBukaTentang;
 
-  static const pesanGagalSimpan =
-      'Pengaturan belum dapat disimpan. Silakan coba lagi.';
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -47,7 +44,10 @@ class PengaturanScreen extends StatelessWidget {
                   'Perubahan tersimpan otomatis dan berlaku untuk rekaman berikutnya.',
             ),
             if (controller.gagalSimpan)
-              const BannerPesan(teks: pesanGagalSimpan, galat: true),
+              BannerPesan(
+                teks: context.t.pesanPengaturanGagalSimpan,
+                galat: true,
+              ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: AppSpacing.s8,

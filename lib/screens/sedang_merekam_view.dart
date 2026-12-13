@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../recorder/perekam_controller.dart';
+import '../l10n/konteks.dart';
+import '../l10n/teks_model.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/banner_pesan.dart';
@@ -42,7 +44,8 @@ class SedangMerekamView extends StatelessWidget {
             judul: dijeda ? 'Dijeda' : 'Sedang Merekam',
             keterangan: 'Sumber suara tidak dapat diubah selama perekaman.',
           ),
-          if (pesan != null) BannerPesan(teks: pesan.teks, galat: pesan.galat),
+          if (pesan != null)
+            BannerPesan(teks: pesan.teks(context.t), galat: pesan.galat),
           Container(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.s20,

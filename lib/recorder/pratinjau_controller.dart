@@ -10,6 +10,10 @@ enum StatusPratinjau { memuat, siap, tidakDitemukan, gagalMuat }
 
 enum AksiPratinjau { tidak, menyimpan, menghapus, membagikan }
 
+/// Kegagalan tindakan. Teksnya ada di `lib/l10n`.
+// ponytail: PRD tidak menulis pesan gagal hapus dan gagal bagikan. Dua teks itu mengikuti gaya pesan PRD.
+enum GalatPratinjau { gagalSimpan, gagalHapus, gagalBagikan }
+
 /// Alur satu rekaman di Pratinjau (PRD F05): memuat, menyimpan ke galeri, membagikan, dan menghapus.
 /// Semua kegagalan, termasuk yang tak terduga, berakhir sebagai pesan dan tombol yang aktif kembali.
 class PratinjauController extends ChangeNotifier {
@@ -18,18 +22,10 @@ class PratinjauController extends ChangeNotifier {
   final RekamanRepository _repo;
   final String id;
 
-  static const pesanGagalSimpan =
-      'Rekaman belum dapat disimpan ke galeri. Rekaman tetap aman di aplikasi.';
-  // ponytail: PRD tidak menulis pesan gagal hapus dan gagal bagikan. Dua teks ini mengikuti gaya pesan PRD.
-  static const pesanGagalHapus =
-      'Rekaman belum dapat dihapus. Silakan coba lagi.';
-  static const pesanGagalBagikan =
-      'Rekaman belum dapat dibagikan. Silakan coba lagi.';
-
   StatusPratinjau status = StatusPratinjau.memuat;
   AksiPratinjau aksi = AksiPratinjau.tidak;
   Rekaman? rekaman;
-  String? galat;
+  GalatPratinjau? galat;
 
   bool _pemutarGagal = false;
   bool _dibuang = false;
@@ -69,7 +65,7 @@ class PratinjauController extends ChangeNotifier {
   Future<HasilPratinjau?> simpanKeGaleri() async {
     final ok = await _jalankan(
       AksiPratinjau.menyimpan,
-      pesanGagalSimpan,
+      GalatPratinjau.gagalSimpan,
       () => _repo.simpanKeGaleri(id),
     );
     return ok ? HasilPratinjau.disimpan : null;
@@ -78,7 +74,7 @@ class PratinjauController extends ChangeNotifier {
   Future<HasilPratinjau?> hapus() async {
     final ok = await _jalankan(
       AksiPratinjau.menghapus,
-      pesanGagalHapus,
+      GalatPratinjau.gagalHapus,
       () => _repo.hapus(id),
     );
     return ok ? HasilPratinjau.dihapus : null;
@@ -87,7 +83,7 @@ class PratinjauController extends ChangeNotifier {
   Future<void> bagikan() async {
     await _jalankan(
       AksiPratinjau.membagikan,
-      pesanGagalBagikan,
+      GalatPratinjau.gagalBagikan,
       () => _repo.bagikan(id),
     );
     // Menu bagikan sistem sudah terbuka: tombol aktif lagi walau berhasil.
@@ -101,7 +97,7 @@ class PratinjauController extends ChangeNotifier {
   /// nonaktif sampai layar ditutup. Pada kegagalan, tombol aktif kembali dan [galat] terisi.
   Future<bool> _jalankan(
     AksiPratinjau jenis,
-    String pesanGagal,
+    GalatPratinjau galatGagal,
     Future<void> Function() kerja,
   ) async {
     if (sibuk) return false;
@@ -119,12 +115,12 @@ class PratinjauController extends ChangeNotifier {
       if (hilang || berubahRusak) {
         await muat(); // tampilan menyesuaikan: tidak ditemukan atau Rusak
       } else {
-        galat = pesanGagal;
+        galat = galatGagal;
         _beri();
       }
     } on Object {
       aksi = AksiPratinjau.tidak;
-      galat = pesanGagal;
+      galat = galatGagal;
       _beri();
     }
     return false;

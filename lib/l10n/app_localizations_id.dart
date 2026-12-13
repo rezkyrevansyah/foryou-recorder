@@ -43,4 +43,51 @@ class AppLocalizationsId extends AppLocalizations {
   String presetPerkiraanUkuran(int mb) {
     return 'sekitar $mb MB/menit';
   }
+
+  @override
+  String get pesanIzinLayarDitolak =>
+      'Izin perekaman layar diperlukan untuk mulai merekam.';
+
+  @override
+  String get pesanRuangKurang => 'Ruang penyimpanan tidak cukup untuk merekam.';
+
+  @override
+  String get pesanTerlaluSingkat =>
+      'Rekaman terlalu singkat dan tidak disimpan.';
+
+  @override
+  String get pesanGagalMulai =>
+      'Rekaman belum dapat dimulai. Silakan coba lagi.';
+
+  @override
+  String get pesanKualitasDisesuaikan =>
+      'Kualitas disesuaikan dengan kemampuan perangkat.';
+
+  @override
+  String get pesanNotifikasiMati =>
+      'Notifikasi tidak aktif. Untuk menghentikan rekaman, buka aplikasi ini.';
+
+  @override
+  String get pesanIzinMikrofon =>
+      'Izin mikrofon diperlukan untuk merekam suara luar.';
+
+  @override
+  String get pesanIzinAudio =>
+      'Izin audio diperlukan untuk merekam suara internal.';
+
+  @override
+  String get pesanGagalSimpanGaleri =>
+      'Rekaman belum dapat disimpan ke galeri. Rekaman tetap aman di aplikasi.';
+
+  @override
+  String get pesanGagalHapus =>
+      'Rekaman belum dapat dihapus. Silakan coba lagi.';
+
+  @override
+  String get pesanGagalBagikan =>
+      'Rekaman belum dapat dibagikan. Silakan coba lagi.';
+
+  @override
+  String get pesanPengaturanGagalSimpan =>
+      'Pengaturan belum dapat disimpan. Silakan coba lagi.';
 }
