@@ -1,5 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/bahasa_aplikasi.dart';
 import '../models/pengaturan.dart';
 import '../models/preset_kualitas.dart';
 import '../models/sumber_suara.dart';
@@ -22,6 +23,7 @@ class PengaturanStorePrefs implements PengaturanStore {
   static const _kunciKualitas = 'kualitas';
   static const _kunciHitungMundur = 'hitung_mundur';
   static const _kunciSumber = 'sumber_suara';
+  static const _kunciBahasa = 'bahasa';
 
   @override
   Future<Pengaturan> baca() async {
@@ -29,10 +31,12 @@ class PengaturanStorePrefs implements PengaturanStore {
     final kualitas = await _prefs.getString(_kunciKualitas);
     final hitung = await _prefs.getBool(_kunciHitungMundur);
     final sumber = await _prefs.getString(_kunciSumber);
+    final bahasa = await _prefs.getString(_kunciBahasa);
     return Pengaturan(
       preset: PresetKualitas.values.asNameMap()[kualitas] ?? bawaan.preset,
       hitungMundur: hitung ?? bawaan.hitungMundur,
       sumber: SumberSuara.values.asNameMap()[sumber] ?? bawaan.sumber,
+      bahasa: BahasaAplikasi.values.asNameMap()[bahasa] ?? bawaan.bahasa,
     );
   }
 
@@ -41,5 +45,6 @@ class PengaturanStorePrefs implements PengaturanStore {
     await _prefs.setString(_kunciKualitas, pengaturan.preset.name);
     await _prefs.setBool(_kunciHitungMundur, pengaturan.hitungMundur);
     await _prefs.setString(_kunciSumber, pengaturan.sumber.name);
+    await _prefs.setString(_kunciBahasa, pengaturan.bahasa.name);
   }
 }

@@ -1,3 +1,4 @@
+import 'bahasa_aplikasi.dart';
 import 'preset_kualitas.dart';
 import 'sumber_suara.dart';
 
@@ -7,20 +8,24 @@ class Pengaturan {
     this.preset = PresetKualitas.standar,
     this.hitungMundur = true,
     this.sumber = SumberSuara.suaraInternal,
+    this.bahasa = BahasaAplikasi.indonesia,
   });
 
   final PresetKualitas preset;
   final bool hitungMundur;
   final SumberSuara sumber;
+  final BahasaAplikasi bahasa;
 
   Pengaturan salin({
     PresetKualitas? preset,
     bool? hitungMundur,
     SumberSuara? sumber,
+    BahasaAplikasi? bahasa,
   }) => Pengaturan(
     preset: preset ?? this.preset,
     hitungMundur: hitungMundur ?? this.hitungMundur,
     sumber: sumber ?? this.sumber,
+    bahasa: bahasa ?? this.bahasa,
   );
 
   @override
@@ -28,8 +33,9 @@ class Pengaturan {
       other is Pengaturan &&
       other.preset == preset &&
       other.hitungMundur == hitungMundur &&
-      other.sumber == sumber;
+      other.sumber == sumber &&
+      other.bahasa == bahasa;
 
   @override
-  int get hashCode => Object.hash(preset, hitungMundur, sumber);
+  int get hashCode => Object.hash(preset, hitungMundur, sumber, bahasa);
 }

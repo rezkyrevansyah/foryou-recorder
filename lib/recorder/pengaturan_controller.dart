@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../models/bahasa_aplikasi.dart';
 import '../models/pengaturan.dart';
 import '../models/preset_kualitas.dart';
 import '../models/sumber_suara.dart';
@@ -23,6 +24,7 @@ class PengaturanController extends ChangeNotifier {
   PresetKualitas get preset => nilai.preset;
   bool get hitungMundur => nilai.hitungMundur;
   SumberSuara get sumber => nilai.sumber;
+  BahasaAplikasi get bahasa => nilai.bahasa;
 
   /// Bila pembacaan gagal, aplikasi tetap berjalan dengan nilai bawaan.
   Future<void> muat() async {
@@ -39,6 +41,9 @@ class PengaturanController extends ChangeNotifier {
 
   Future<void> ubahHitungMundur(bool aktif) =>
       _ubah((n) => n.salin(hitungMundur: aktif), laporkanGagal: true);
+
+  Future<void> ubahBahasa(BahasaAplikasi baru) =>
+      _ubah((n) => n.salin(bahasa: baru), laporkanGagal: true);
 
   /// Sumber suara diingat diam-diam. Kegagalannya tidak mengganggu Beranda, jadi tanpa pesan.
   Future<void> ingatSumber(SumberSuara baru) =>

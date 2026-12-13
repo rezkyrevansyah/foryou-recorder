@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:foryou_recorder/models/bahasa_aplikasi.dart';
 import 'package:foryou_recorder/models/pengaturan.dart';
 import 'package:foryou_recorder/models/preset_kualitas.dart';
 import 'package:foryou_recorder/models/sumber_suara.dart';
@@ -214,6 +215,17 @@ void main() {
         expect(store.tersimpan.hitungMundur, isFalse);
       },
     );
+
+    test('bahasa bawaan Indonesia dan perubahannya tersimpan', () async {
+      final store = FakeStore();
+      final c = PengaturanController(store);
+      await c.muat();
+      expect(c.bahasa, BahasaAplikasi.indonesia);
+
+      await c.ubahBahasa(BahasaAplikasi.inggris);
+      expect(c.bahasa, BahasaAplikasi.inggris);
+      expect(store.tersimpan.bahasa, BahasaAplikasi.inggris);
+    });
 
     test('nilai yang sama tidak ditulis ulang', () async {
       final store = FakeStore();
