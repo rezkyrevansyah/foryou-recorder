@@ -113,7 +113,8 @@ Perpindahan di luar tabel ini tidak pernah terjadi. Durasi saat dijeda tidak dih
 #### F01 · Mulai Merekam
 
 - Rute: `/` (hanya Pengguna).
-- Beranda menampilkan: pilihan sumber suara (F02), keterangan preset kualitas yang aktif (ketuk untuk menuju `/pengaturan`), dan tombol besar **Mulai Rekam**.
+- Beranda menampilkan: penanda status satu baris (titik hijau berkedip dengan teks **Siap merekam**), pilihan sumber suara (F02), keterangan preset kualitas yang aktif (ketuk untuk menuju `/pengaturan`), dan tombol besar **Mulai Rekam**.
+- Bila ruang penyimpanan kosong kurang dari 200 MB, penanda berubah menjadi titik kuning dengan teks **Ruang penyimpanan kurang** dan tombol **Mulai Rekam** nonaktif. Ruang dibaca saat aplikasi dibuka dan setiap kembali ke aplikasi.
 - Pada pemakaian pertama, aplikasi meminta izin notifikasi. Bila ditolak, perekaman tetap dapat dilakukan, dengan peringatan: "Notifikasi tidak aktif. Untuk menghentikan rekaman, buka aplikasi ini."
 - Ketuk **Mulai Rekam** memunculkan dialog izin perekaman layar dari sistem. Izin ini diminta pada setiap sesi rekaman. Bila ditolak, pengguna tetap di Beranda dengan pesan: "Izin perekaman layar diperlukan untuk mulai merekam."
 - Bila ruang penyimpanan kosong kurang dari 200 MB, perekaman tidak dimulai dan tampil pesan: "Ruang penyimpanan tidak cukup untuk merekam."

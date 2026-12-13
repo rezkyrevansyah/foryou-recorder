@@ -21,7 +21,7 @@ di Kotlin, dengan layanan latar depan bertipe `mediaProjection`. Alasannya:
 | --- | --- | --- |
 | `video_player` | Putar rekaman di Pratinjau | Paket resmi Flutter, memakai ExoPlayer, hanya memutar berkas lokal. Menambah izin `ACCESS_NETWORK_STATE`, dibuang di manifes karena tidak dipakai. `WAKE_LOCK` yang ikut ditambahkan dipakai sendiri oleh layanan perekam (lihat Ketahanan). |
 | `shared_preferences` | Mengingat kualitas, hitung mundur, dan sumber suara | Paket resmi, tanpa izin, data tetap di ponsel. Jauh lebih ringan daripada basis data. |
-| `flutter_localizations` | Teks bawaan Material (tombol kembali, dialog) dalam bahasa Indonesia dan English | Bagian dari SDK Flutter. |
+| `flutter_localizations` | Teks bawaan rangka Material (tooltip dan teks sistem) dalam bahasa Indonesia dan English | Bagian dari SDK Flutter. |
 | `intl` | Pemformat pesan untuk terjemahan yang dihasilkan `flutter gen-l10n` | Sudah menjadi dependensi `flutter_localizations`, jadi tidak menambah ukuran APK, izin, atau kode yang mengumpulkan data. |
 
 Tidak ada paket analitik, iklan, jaringan, atau pelaporan galat. Izin `INTERNET` tidak ada.
@@ -30,7 +30,7 @@ Tidak ada paket analitik, iklan, jaringan, atau pelaporan galat. Izin `INTERNET`
 
 - APK universal 45 MB, terlalu besar. Rilis dibangun per arsitektur: arm64 sekitar 16 MB, armeabi-v7a
   sekitar 14 MB, x86_64 sekitar 18 MB. Semuanya di bawah 25 MB.
-- Ikon Material dipangkas otomatis saat build rilis (tree shaking).
+- Font dan ikon dibundel dan dipangkas: Inter tiga bobot (subset Latin) sekitar 50 KB per bobot, dan Lucide hanya 22 glyph yang dipakai (sekitar 8 KB). Ikon Material tidak dibundel lagi (`uses-material-design: false`), sehingga APK arm64 turun menjadi sekitar 16,6 MB.
 
 ## Kualitas rekaman
 
@@ -48,6 +48,14 @@ Tidak ada paket analitik, iklan, jaringan, atau pelaporan galat. Izin `INTERNET`
   penyimpanan. Berkas asli dihapus hanya setelah ukuran salinan terverifikasi. Di Android 8 dan 9 dipakai
   izin `WRITE_EXTERNAL_STORAGE` terbatas `maxSdkVersion=28`.
 - Berbagi memakai `FileProvider` dan menu bagikan sistem. Aplikasi tidak mengunggah apa pun.
+
+## Tampilan tanpa gaya Material
+
+Redesain 1.2 menggambar sendiri semua komponen (tombol, baris pilihan, sakelar, navigasi bawah, dialog, dan pemberitahuan singkat) dari `GestureDetector`, `Container`, dan teks. `MaterialApp` dan `Scaffold` tetap dipakai sebagai rangka karena menyediakan rute, navigasi, dan teks bawaan, dan tidak menambah ukuran. Alasan tidak memakai pustaka UI: tidak ada dependensi baru, tidak ada kode yang mengumpulkan data, dan ukuran APK malah turun.
+
+- Font Inter (OFL) dan ikon Lucide (ISC) dibundel sebagai aset, tanpa `google_fonts` dan tanpa unduhan saat berjalan (TB-02). Berkas font sudah di-subset dengan `fonttools`: Inter diinstansiasi ke bobot 400, 500, dan 600 pada ukuran optis 14, dibatasi ke aksara Latin, dan Lucide dibatasi ke glyph di `lib/theme/app_ikon.dart`. Lisensi ada di `assets/fonts`. Menambah ikon berarti menambah glyph ke subset itu.
+- Titik status berkedip dan penanda memuat berhenti bergerak saat pengguna mematikan animasi di sistem. Pemberitahuan singkat memakai `AnimationBehavior.preserve` supaya umurnya tidak ikut diperpendek.
+- Ruang kosong dibaca lewat metode `ruangKosong` yang sudah ada di sisi native. Gagal membaca dianggap cukup, karena native tetap memeriksa batas 200 MB saat mulai.
 
 ## Bahasa tampilan
 
@@ -84,4 +92,4 @@ baru berlaku untuk rekaman berikutnya.
   satu berkas, jadi mengikuti rotasi berarti memulai ulang encoder dan menyambung berkas. Ditunda.
 - MP4 menulis indeks (moov) saat berhenti. Bila proses aplikasi dimatikan paksa saat merekam, berkas tidak
   dapat diputar dan muncul sebagai `Rusak` (PRD F03), hanya dapat dihapus.
-- APK rilis saat ini ditandatangani dengan kunci debug. Kunci rilis disiapkan saat rilis ke Play Store.
+- APK rilis ditandatangani dengan kunci rilis tersendiri yang disimpan di luar repositori. Sidik jari sertifikat ada di README.

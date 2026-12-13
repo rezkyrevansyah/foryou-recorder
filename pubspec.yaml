@@ -54,10 +54,8 @@ dev_dependencies:
 flutter:
   generate: true
 
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
-  uses-material-design: true
+  # Ikon Material tidak dipakai lagi: ikon dibundel dari font Lucide di bawah.
+  uses-material-design: false
 
   # To add assets to your application, add an assets section, like this:
   # assets:
