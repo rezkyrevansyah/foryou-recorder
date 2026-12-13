@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement that fits the V1 scope
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the **Di Luar Cakupan V1** list in [docs/prd.md](https://github.com/rezkyrevansyah/foryou-recorder/blob/main/docs/prd.md) first. Ideas on that list will be declined.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Check
+      options:
+        - label: It needs no internet permission, account, ads, or analytics
+          required: true
+        - label: It is not on the out of scope list in the PRD
+          required: true
