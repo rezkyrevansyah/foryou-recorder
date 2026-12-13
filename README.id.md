@@ -52,6 +52,7 @@ Sidik jari SHA-256 sertifikat rilis adalah sebagai berikut. Bila berbeda, jangan
 - **Tiga preset kualitas.** Hemat (720p, 30 fps), Standar (1080p, 30 fps), dan Tinggi (1080p, 60 fps), lengkap dengan perkiraan ukuran per menit.
 - **Kontrol dari notifikasi.** Jeda, lanjut, dan berhenti tanpa membuka aplikasi. Perekaman berjalan sebagai layanan latar depan dengan notifikasi yang selalu tampil.
 - **Hitung mundur 3 detik** yang dapat dimatikan.
+- **Bahasa Indonesia atau English.** Pilih bahasa antarmuka di Pengaturan. Pilihan langsung berlaku, termasuk pada notifikasi perekaman.
 - **Anda yang memutuskan.** Simpan ke galeri (`Movies/ForYou Recorder`), bagikan lewat menu bagikan sistem, atau hapus dengan konfirmasi. Tidak ada yang dihapus otomatis.
 - **Aman saat ruang menipis.** Rekaman tidak dimulai bila ruang kosong kurang dari 200 MB, dan berhenti sendiri dengan berkas tetap utuh bila ruang turun di bawah 200 MB.
 - **Rekaman rusak ditandai** dan tidak dapat diputar, dibagikan, atau disimpan, sehingga berkas rusak tidak pernah masuk ke galeri.
@@ -74,7 +75,6 @@ aapt dump permissions ForYouRecorder-<versi>-arm64-v8a.apk
 
 ## Batasan yang diketahui
 
-- Antarmuka hanya tersedia dalam bahasa Indonesia.
 - Video mengikuti orientasi saat rekaman dimulai. Memutar ponsel di tengah rekaman tidak mengubah ukuran video.
 - Bila Android menutup paksa aplikasi saat merekam, berkas yang belum selesai tidak dapat diputar dan ditandai rusak.
 - Sebagian aplikasi (misalnya layanan streaming dengan DRM) memblokir perekaman layar dan suara. Ini aturan Android.

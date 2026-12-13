@@ -12,8 +12,6 @@ No ads, no account, no analytics, no cloud. Your recordings never leave your pho
 
 English | [Bahasa Indonesia](README.id.md)
 
-> **Language note:** the app interface is currently in Indonesian only. Translations are outside the V1 scope.
-
 <p align="center">
   <img src="docs/images/en/home.png" width="22%" alt="Home screen with audio source choice">
   <img src="docs/images/en/recording.png" width="22%" alt="Recording in progress with pause and stop">
@@ -54,6 +52,7 @@ The release signing certificate has this SHA-256 fingerprint. If yours differs, 
 - **Three quality presets.** Hemat (720p, 30 fps), Standar (1080p, 30 fps), and Tinggi (1080p, 60 fps), with an approximate size per minute shown for each.
 - **Control from the notification.** Pause, resume, and stop without opening the app. Recording runs as a foreground service with a persistent notification.
 - **Optional 3 second countdown** before recording starts.
+- **English or Indonesian.** Pick the interface language in Settings. It applies at once, including the recording notification.
 - **You decide what happens next.** Save to the gallery (`Movies/ForYou Recorder`), share through the system share sheet, or delete with confirmation. Nothing is deleted automatically.
 - **Safe on low storage.** Recording will not start with less than 200 MB free, and stops by itself, keeping the file intact, if space drops below 200 MB.
 - **Damaged recordings are marked** and cannot be played, shared, or saved, so a broken file never reaches your gallery.
@@ -76,7 +75,6 @@ aapt dump permissions ForYouRecorder-<version>-arm64-v8a.apk
 
 ## Known limitations
 
-- The interface is in Indonesian only.
 - The video keeps the orientation the recording started in. Rotating the phone mid recording does not resize the video.
 - If Android kills the app during recording, the unfinished file cannot be played and is shown as damaged.
 - Some apps (for example streaming services with DRM) block screen and audio capture. This is an Android restriction.
