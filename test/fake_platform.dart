@@ -12,6 +12,9 @@ class FakePlatform implements PerekamPlatform {
   HasilSiap hasilSiap;
   bool mulaiBerhasil = true;
 
+  /// Ruang kosong yang dilaporkan, dalam byte. Bawaan: 10 GB.
+  int? ruangBebas = 10 * 1024 * 1024 * 1024;
+
   /// Teks notifikasi yang dikirim pada `mulai` terakhir.
   TeksNotifikasi? teksNotifikasiTerakhir;
 
@@ -35,6 +38,9 @@ class FakePlatform implements PerekamPlatform {
 
   @override
   Future<int> versiAndroid() async => versi;
+
+  @override
+  Future<int?> ruangKosong() async => ruangBebas;
 
   @override
   Future<HasilSiap> siapkan(SumberSuara sumber) async {

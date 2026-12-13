@@ -50,6 +50,9 @@ abstract interface class PerekamPlatform {
   Stream<Map<String, Object?>> get acara;
 
   Future<int> versiAndroid();
+
+  /// Ruang kosong di penyimpanan rekaman dalam byte, atau null bila tidak dapat dibaca.
+  Future<int?> ruangKosong();
   Future<HasilSiap> siapkan(SumberSuara sumber);
   Future<bool> mulai(PresetKualitas preset, TeksNotifikasi? teks);
   Future<void> jeda();
@@ -76,6 +79,9 @@ class PerekamPlatformChannel implements PerekamPlatform {
   @override
   Future<int> versiAndroid() async =>
       (await _metode.invokeMethod<int>('versiAndroid'))!;
+
+  @override
+  Future<int?> ruangKosong() => _metode.invokeMethod<int>('ruangKosong');
 
   @override
   Future<HasilSiap> siapkan(SumberSuara sumber) async {

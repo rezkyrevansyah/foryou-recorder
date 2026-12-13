@@ -86,6 +86,12 @@ class PerekamController extends ChangeNotifier {
   /// True selama perintah Jeda, Lanjut, atau Berhenti sedang dikirim. Tombolnya nonaktif (PRD Bagian 7).
   bool sedangMemproses = false;
 
+  /// False bila ruang kosong di bawah batas minimal, saat tombol Mulai Rekam nonaktif (TB-09).
+  bool ruangCukup = true;
+
+  /// Batas ruang kosong untuk mulai merekam: 200 MB (PRD).
+  static const ruangMinimalBytes = 200 * 1024 * 1024;
+
   StreamSubscription<Map<String, Object?>>? _langganan;
   bool _notifikasiMati = false;
   bool _dibuang = false;
@@ -112,9 +118,24 @@ class PerekamController extends ChangeNotifier {
       );
       final tertunda = await _platform.hasilTertunda();
       if (tertunda != null) _tangani(tertunda);
+      await segarkanRuang();
     } on Object {
       // Saluran native tidak menjawab: Beranda tetap tampil dengan nilai bawaan.
     }
+    _beri();
+  }
+
+  /// Membaca ruang kosong. Gagal membaca dianggap cukup, karena native tetap memeriksa saat mulai.
+  Future<void> segarkanRuang() async {
+    bool cukup;
+    try {
+      final bebas = await _platform.ruangKosong();
+      cukup = bebas == null || bebas >= ruangMinimalBytes;
+    } on Object {
+      cukup = true;
+    }
+    if (cukup == ruangCukup) return;
+    ruangCukup = cukup;
     _beri();
   }
 
@@ -155,6 +176,7 @@ class PerekamController extends ChangeNotifier {
   Future<void> _jalankanSesi(PresetKualitas preset) async {
     final siap = await _platform.siapkan(sumber);
     if (!siap.ok) {
+      if (siap.kode == 'ruang_kurang') ruangCukup = false;
       fase = FasePerekam.siap;
       pesan = _pesanDariKode(siap.kode);
       _beri();
@@ -263,10 +285,12 @@ class PerekamController extends ChangeNotifier {
         durasi = Duration.zero;
         pesan =
             null; // Pesan sesi lama (mis. kualitas disesuaikan) tidak relevan lagi.
+        unawaited(segarkanRuang());
       case 'terlalu_singkat':
         fase = FasePerekam.siap;
         durasi = Duration.zero;
         pesan = PesanPerekam.terlaluSingkat;
+        unawaited(segarkanRuang());
       case 'galat':
         fase = FasePerekam.siap;
         durasi = Duration.zero;
