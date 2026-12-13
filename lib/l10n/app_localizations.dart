@@ -475,6 +475,126 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Rusak'**
   String get rusak;
+
+  /// No description provided for @hapusRekamanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus rekaman ini?'**
+  String get hapusRekamanJudul;
+
+  /// No description provided for @hapusRekamanIsi.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman yang dihapus tidak dapat dikembalikan.'**
+  String get hapusRekamanIsi;
+
+  /// No description provided for @batal.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get batal;
+
+  /// No description provided for @hapus.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get hapus;
+
+  /// No description provided for @rekamanTidakDitemukanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman Tidak Ditemukan'**
+  String get rekamanTidakDitemukanJudul;
+
+  /// No description provided for @pratinjauRekamanJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Pratinjau Rekaman'**
+  String get pratinjauRekamanJudul;
+
+  /// No description provided for @rekamanDihentikanRuang.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman dihentikan karena ruang penyimpanan hampir penuh.'**
+  String get rekamanDihentikanRuang;
+
+  /// No description provided for @menyimpan.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyimpan…'**
+  String get menyimpan;
+
+  /// No description provided for @simpanKeGaleri.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan ke Galeri'**
+  String get simpanKeGaleri;
+
+  /// No description provided for @bagikan.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagikan'**
+  String get bagikan;
+
+  /// No description provided for @rekamanRusakJudul.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman Rusak'**
+  String get rekamanRusakJudul;
+
+  /// No description provided for @rekamanTidakDapatDiputar.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman ini tidak dapat diputar.'**
+  String get rekamanTidakDapatDiputar;
+
+  /// No description provided for @belumDisimpan.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum disimpan'**
+  String get belumDisimpan;
+
+  /// No description provided for @durasiLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi'**
+  String get durasiLabel;
+
+  /// No description provided for @ukuranLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Ukuran'**
+  String get ukuranLabel;
+
+  /// No description provided for @kualitasLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kualitas'**
+  String get kualitasLabel;
+
+  /// No description provided for @rekamanTidakDitemukanPesan.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekaman tidak ditemukan. Mungkin sudah disimpan atau dihapus.'**
+  String get rekamanTidakDitemukanPesan;
+
+  /// No description provided for @kembaliKeHasil.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali ke Hasil Rekaman'**
+  String get kembaliKeHasil;
+
+  /// No description provided for @putar.
+  ///
+  /// In id, this message translates to:
+  /// **'Putar'**
+  String get putar;
+
+  /// No description provided for @posisiVideo.
+  ///
+  /// In id, this message translates to:
+  /// **'Posisi video'**
+  String get posisiVideo;
 }
 
 class _AppLocalizationsDelegate

@@ -79,15 +79,15 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
-            const Text('Hapus rekaman ini?'),
+            Text(context.t.hapusRekamanJudul),
           ],
         ),
-        content: const Text('Rekaman yang dihapus tidak dapat dikembalikan.'),
+        content: Text(context.t.hapusRekamanIsi),
         actions: [
           TextButton(
             style: TextButton.styleFrom(minimumSize: AppSizes.tombolDialog),
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Batal'),
+            child: Text(context.t.batal),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -96,7 +96,7 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Hapus'),
+            child: Text(context.t.hapus),
           ),
         ],
       ),
@@ -112,8 +112,8 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
       listenable: _c,
       builder: (context, _) {
         final judul = _c.status == StatusPratinjau.tidakDitemukan
-            ? 'Rekaman Tidak Ditemukan'
-            : 'Pratinjau Rekaman';
+            ? context.t.rekamanTidakDitemukanJudul
+            : context.t.pratinjauRekamanJudul;
         return PopScope(
           // Rekaman sedang dipindahkan atau dihapus: jangan keluar di tengah proses.
           canPop: !_c.sibuk,
@@ -148,9 +148,9 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
           ),
           child: KartuKeadaan(
             ikon: Icons.warning_amber_rounded,
-            judul: 'Tidak dapat memuat',
-            pesan: 'Data rekaman belum dapat dimuat. Silakan coba lagi.',
-            labelAksi: 'Coba Lagi',
+            judul: context.t.tidakDapatMemuat,
+            pesan: context.t.dataRekamanGagalDimuat,
+            labelAksi: context.t.cobaLagi,
             onAksi: _c.muat,
           ),
         );
@@ -174,10 +174,7 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
     final sibuk = _c.sibuk;
     return [
       if (widget.otomatis)
-        const BannerPesan(
-          teks: 'Rekaman dihentikan karena ruang penyimpanan hampir penuh.',
-          galat: false,
-        ),
+        BannerPesan(teks: context.t.rekamanDihentikanRuang, galat: false),
       widget.pemutarBuilder(context, r, _c.pemutarTidakBisa),
       const Align(
         alignment: Alignment.centerLeft,
@@ -190,8 +187,8 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
         onPressed: sibuk ? null : _simpan,
         child: Text(
           _c.aksi == AksiPratinjau.menyimpan
-              ? 'Menyimpan…'
-              : 'Simpan ke Galeri',
+              ? context.t.menyimpan
+              : context.t.simpanKeGaleri,
         ),
       ),
       Row(
@@ -200,7 +197,7 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
           Expanded(
             child: OutlinedButton(
               onPressed: sibuk ? null : _c.bagikan,
-              child: const Text('Bagikan'),
+              child: Text(context.t.bagikan),
             ),
           ),
           Expanded(child: _TombolHapus(onPressed: sibuk ? null : _hapus)),
@@ -211,10 +208,10 @@ class _PratinjauScreenState extends State<PratinjauScreen> {
 
   // Rekaman rusak tidak boleh diputar, dibagikan, atau disimpan (TB-08): hanya Hapus.
   List<Widget> _tampilanRusak(Rekaman r) => [
-    const KartuKeadaan(
+    KartuKeadaan(
       ikon: Icons.warning_amber_rounded,
-      judul: 'Rekaman Rusak',
-      pesan: 'Rekaman ini tidak dapat diputar.',
+      judul: context.t.rekamanRusakJudul,
+      pesan: context.t.rekamanTidakDapatDiputar,
     ),
     _InformasiBerkas(rekaman: r),
     if (_c.galat != null)
@@ -237,7 +234,7 @@ class _TombolHapus extends StatelessWidget {
         foregroundColor: scheme.onError,
       ),
       onPressed: onPressed,
-      child: const Text('Hapus'),
+      child: Text(context.t.hapus),
     );
   }
 }
@@ -269,7 +266,7 @@ class _PenandaBelumDisimpan extends StatelessWidget {
             ),
           ),
           Text(
-            'Belum disimpan',
+            context.t.belumDisimpan,
             style: Theme.of(
               context,
             ).textTheme.labelLarge?.copyWith(color: scheme.onSurfaceVariant),
@@ -320,14 +317,14 @@ class _InformasiBerkas extends StatelessWidget {
             spacing: AppSpacing.s8,
             children: [
               kolom(
-                'Durasi',
+                context.t.durasiLabel,
                 FormatRekaman.durasi(
                   rekaman.durasi,
                   tidakDiketahui: context.t.tidakDiketahui,
                 ),
               ),
               kolom(
-                'Ukuran',
+                context.t.ukuranLabel,
                 FormatRekaman.ukuran(
                   rekaman.ukuranBytes,
                   bahasa: context.kodeBahasa,
@@ -339,11 +336,11 @@ class _InformasiBerkas extends StatelessWidget {
             spacing: AppSpacing.s8,
             children: [
               kolom(
-                'Sumber suara',
+                context.t.sumberSuaraLabel,
                 rekaman.sumber?.judul(context.t) ?? context.t.tidakDiketahui,
               ),
               kolom(
-                'Kualitas',
+                context.t.kualitasLabel,
                 rekaman.preset?.ringkas(context.t) ?? context.t.tidakDiketahui,
               ),
             ],
@@ -368,9 +365,9 @@ class _TidakDitemukan extends StatelessWidget {
       ),
       child: KartuKeadaan(
         ikon: Icons.search,
-        judul: 'Rekaman Tidak Ditemukan',
-        pesan: 'Rekaman tidak ditemukan. Mungkin sudah disimpan atau dihapus.',
-        labelAksi: 'Kembali ke Hasil Rekaman',
+        judul: context.t.rekamanTidakDitemukanJudul,
+        pesan: context.t.rekamanTidakDitemukanPesan,
+        labelAksi: context.t.kembaliKeHasil,
         onAksi: onKembali,
       ),
     );

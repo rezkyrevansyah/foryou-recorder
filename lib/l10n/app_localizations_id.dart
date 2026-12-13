@@ -221,4 +221,67 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get rusak => 'Rusak';
+
+  @override
+  String get hapusRekamanJudul => 'Hapus rekaman ini?';
+
+  @override
+  String get hapusRekamanIsi =>
+      'Rekaman yang dihapus tidak dapat dikembalikan.';
+
+  @override
+  String get batal => 'Batal';
+
+  @override
+  String get hapus => 'Hapus';
+
+  @override
+  String get rekamanTidakDitemukanJudul => 'Rekaman Tidak Ditemukan';
+
+  @override
+  String get pratinjauRekamanJudul => 'Pratinjau Rekaman';
+
+  @override
+  String get rekamanDihentikanRuang =>
+      'Rekaman dihentikan karena ruang penyimpanan hampir penuh.';
+
+  @override
+  String get menyimpan => 'Menyimpan…';
+
+  @override
+  String get simpanKeGaleri => 'Simpan ke Galeri';
+
+  @override
+  String get bagikan => 'Bagikan';
+
+  @override
+  String get rekamanRusakJudul => 'Rekaman Rusak';
+
+  @override
+  String get rekamanTidakDapatDiputar => 'Rekaman ini tidak dapat diputar.';
+
+  @override
+  String get belumDisimpan => 'Belum disimpan';
+
+  @override
+  String get durasiLabel => 'Durasi';
+
+  @override
+  String get ukuranLabel => 'Ukuran';
+
+  @override
+  String get kualitasLabel => 'Kualitas';
+
+  @override
+  String get rekamanTidakDitemukanPesan =>
+      'Rekaman tidak ditemukan. Mungkin sudah disimpan atau dihapus.';
+
+  @override
+  String get kembaliKeHasil => 'Kembali ke Hasil Rekaman';
+
+  @override
+  String get putar => 'Putar';
+
+  @override
+  String get posisiVideo => 'Posisi video';
 }

@@ -227,4 +227,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rusak => 'Corrupted';
+
+  @override
+  String get hapusRekamanJudul => 'Delete this recording?';
+
+  @override
+  String get hapusRekamanIsi => 'A deleted recording cannot be recovered.';
+
+  @override
+  String get batal => 'Cancel';
+
+  @override
+  String get hapus => 'Delete';
+
+  @override
+  String get rekamanTidakDitemukanJudul => 'Recording Not Found';
+
+  @override
+  String get pratinjauRekamanJudul => 'Recording Preview';
+
+  @override
+  String get rekamanDihentikanRuang =>
+      'Recording was stopped because storage space is almost full.';
+
+  @override
+  String get menyimpan => 'Saving…';
+
+  @override
+  String get simpanKeGaleri => 'Save to Gallery';
+
+  @override
+  String get bagikan => 'Share';
+
+  @override
+  String get rekamanRusakJudul => 'Corrupted Recording';
+
+  @override
+  String get rekamanTidakDapatDiputar => 'This recording cannot be played.';
+
+  @override
+  String get belumDisimpan => 'Not saved yet';
+
+  @override
+  String get durasiLabel => 'Duration';
+
+  @override
+  String get ukuranLabel => 'Size';
+
+  @override
+  String get kualitasLabel => 'Quality';
+
+  @override
+  String get rekamanTidakDitemukanPesan =>
+      'The recording was not found. It may have been saved or deleted.';
+
+  @override
+  String get kembaliKeHasil => 'Back to Recordings';
+
+  @override
+  String get putar => 'Play';
+
+  @override
+  String get posisiVideo => 'Video position';
 }

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../l10n/konteks.dart';
 import '../models/rekaman.dart';
 import '../theme/app_tokens.dart';
 import '../util/format_rekaman.dart';
@@ -104,7 +105,7 @@ class _PemutarVideoState extends State<PemutarVideo>
                     ? Padding(
                         padding: const EdgeInsets.all(AppSpacing.s20),
                         child: Text(
-                          'Rekaman ini tidak dapat diputar.',
+                          context.t.rekamanTidakDapatDiputar,
                           textAlign: TextAlign.center,
                           style: text.bodyMedium?.copyWith(
                             color: scheme.onInverseSurface,
@@ -129,7 +130,7 @@ class _PemutarVideoState extends State<PemutarVideo>
               spacing: AppSpacing.s4,
               children: [
                 IconButton(
-                  tooltip: memutar ? 'Jeda' : 'Putar',
+                  tooltip: memutar ? context.t.jeda : context.t.putar,
                   onPressed: _siap ? _ketukPutar : null,
                   icon: Icon(memutar ? Icons.pause : Icons.play_arrow_outlined),
                   color: scheme.onInverseSurface,
@@ -149,7 +150,7 @@ class _PemutarVideoState extends State<PemutarVideo>
                       trackShape: const RoundedRectSliderTrackShape(),
                     ),
                     child: Semantics(
-                      label: 'Posisi video',
+                      label: context.t.posisiVideo,
                       child: Slider(
                         semanticFormatterCallback: (v) =>
                             FormatRekaman.durasi(total * v),
