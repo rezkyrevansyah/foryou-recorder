@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hanya folder rekaman yang boleh dibagikan lewat menu bagikan sistem. -->
+<paths>
+    <files-path name="rekaman" path="rekaman/" />
+</paths>
