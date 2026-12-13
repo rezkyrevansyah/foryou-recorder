@@ -62,7 +62,8 @@ class JembatanRekaman(private val activity: MainActivity, messenger: BinaryMesse
             val keluaran = runCatching(blok)
             activity.runOnUiThread {
                 keluaran.fold(
-                    onSuccess = { hasil.success(it) },
+                    // Unit (hasil fungsi tanpa nilai) tidak dapat dikirim lewat channel dan membuat aplikasi crash.
+                    onSuccess = { hasil.success(if (it is Unit) null else it) },
                     onFailure = {
                         val kode = (it as? GalatBerkas)?.kode ?: "gagal"
                         hasil.error(kode, it.message, null)
