@@ -15,10 +15,10 @@ English | [Bahasa Indonesia](README.id.md)
 > **Language note:** the app interface is currently in Indonesian only. Translations are outside the V1 scope.
 
 <p align="center">
-  <img src="docs/images/screenshot-home.png" width="22%" alt="Home screen with audio source choice">
-  <img src="docs/images/screenshot-recording.png" width="22%" alt="Recording in progress with pause and stop">
-  <img src="docs/images/screenshot-preview.png" width="22%" alt="Preview with save to gallery, share, and delete">
-  <img src="docs/images/screenshot-settings.png" width="22%" alt="Settings for quality and countdown">
+  <img src="docs/images/en/home.png" width="22%" alt="Home screen with audio source choice">
+  <img src="docs/images/en/recording.png" width="22%" alt="Recording in progress with pause and stop">
+  <img src="docs/images/en/preview.png" width="22%" alt="Preview with save to gallery, share, and delete">
+  <img src="docs/images/en/settings.png" width="22%" alt="Settings for quality, countdown, and language">
 </p>
 
 ## Download

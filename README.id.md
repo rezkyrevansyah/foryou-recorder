@@ -13,10 +13,10 @@ Tanpa iklan, tanpa akun, tanpa analitik, tanpa cloud. Rekaman tidak pernah kelua
 [English](README.md) | Bahasa Indonesia
 
 <p align="center">
-  <img src="docs/images/screenshot-home.png" width="22%" alt="Beranda dengan pilihan sumber suara">
-  <img src="docs/images/screenshot-recording.png" width="22%" alt="Sedang merekam dengan tombol jeda dan berhenti">
-  <img src="docs/images/screenshot-preview.png" width="22%" alt="Pratinjau dengan simpan ke galeri, bagikan, dan hapus">
-  <img src="docs/images/screenshot-settings.png" width="22%" alt="Pengaturan kualitas dan hitung mundur">
+  <img src="docs/images/id/home.png" width="22%" alt="Beranda dengan pilihan sumber suara">
+  <img src="docs/images/id/recording.png" width="22%" alt="Sedang merekam dengan tombol jeda dan berhenti">
+  <img src="docs/images/id/preview.png" width="22%" alt="Pratinjau dengan simpan ke galeri, bagikan, dan hapus">
+  <img src="docs/images/id/settings.png" width="22%" alt="Pengaturan kualitas, hitung mundur, dan bahasa">
 </p>
 
 ## Unduh
