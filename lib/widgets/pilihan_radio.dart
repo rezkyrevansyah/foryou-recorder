@@ -1,9 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
+import '../theme/app_colors.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
+import 'kotak_ikon.dart';
+import 'tekan.dart';
 
-/// Kartu pilihan tunggal (komponen Figma "Pilihan radio"): terpilih, biasa, atau nonaktif.
-/// Seluruh kartu dapat diketuk dan dibaca pembaca layar sebagai satu pilihan.
+/// Baris pilihan tunggal: terpilih, biasa, atau nonaktif. Dipakai di dalam `GrupBaris`.
+/// Seluruh baris dapat diketuk dan dibaca pembaca layar sebagai satu pilihan.
 class PilihanRadio extends StatelessWidget {
   const PilihanRadio({
     super.key,
@@ -19,76 +23,50 @@ class PilihanRadio extends StatelessWidget {
   final bool terpilih;
   final IconData? ikon;
 
-  /// Null membuat kartu nonaktif.
+  /// Null membuat baris nonaktif.
   final VoidCallback? onTap;
-
-  static const _redup = 0.5;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     final aktif = onTap != null;
-    final warnaJudul = terpilih
-        ? scheme.onPrimaryContainer
-        : (aktif ? scheme.onSurface : scheme.onSurfaceVariant);
-
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: terpilih,
       enabled: aktif,
       button: true,
-      child: Material(
-        color: terpilih ? scheme.primaryContainer : scheme.surfaceContainerLow,
-        borderRadius: AppRadius.circular(AppRadius.r16),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          // Saat nonaktif hanya ikon dan lingkaran yang diredupkan. Teks tetap terbaca karena memuat alasannya.
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s16,
-              vertical: AppSpacing.s12,
-            ),
-            child: Row(
-              children: [
-                if (ikon != null) ...[
-                  ExcludeSemantics(
-                    child: Opacity(
-                      opacity: aktif ? 1 : _redup,
-                      child: Icon(
-                        ikon,
-                        size: 24,
-                        color: scheme.onSurfaceVariant,
+      onTap: onTap,
+      child: Tekan(
+        onTap: onTap,
+        semanticsAktif: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.s16,
+            vertical: AppSpacing.s12,
+          ),
+          child: Row(
+            spacing: AppSpacing.s12,
+            children: [
+              if (ikon != null)
+                KotakIkon(ikon: ikon!, terpilih: terpilih, redup: !aktif),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      judul,
+                      style: AppText.label.copyWith(
+                        color: aktif ? AppColors.teks : AppColors.teksKedua,
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.s12),
-                ],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        judul,
-                        style: text.labelLarge?.copyWith(color: warnaJudul),
-                      ),
-                      Text(
-                        keterangan,
-                        style: text.bodySmall?.copyWith(
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
+                    Text(keterangan, style: AppText.kecil),
+                  ],
                 ),
-                const SizedBox(width: AppSpacing.s12),
-                Opacity(
-                  opacity: aktif ? 1 : _redup,
-                  child: _Radio(terpilih: terpilih),
-                ),
-              ],
-            ),
+              ),
+              Opacity(
+                opacity: aktif ? 1 : 0.45,
+                child: _Radio(terpilih: terpilih),
+              ),
+            ],
           ),
         ),
       ),
@@ -103,22 +81,20 @@ class _Radio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return ExcludeSemantics(
-      child: Container(
-        width: 20,
-        height: 20,
+      child: AnimatedContainer(
+        key: terpilih ? const ValueKey('terpilih') : null,
+        duration: const Duration(milliseconds: 140),
+        width: 22,
+        height: 22,
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: terpilih ? scheme.primary : null,
           border: Border.all(
-            color: terpilih ? scheme.primary : scheme.outline,
-            width: 1.5,
+            color: terpilih ? AppColors.tinta : AppColors.garisKuat,
+            width: terpilih ? 6.5 : 1.5,
           ),
         ),
-        child: terpilih
-            ? Icon(Icons.check, size: 14, color: scheme.onPrimary)
-            : null,
       ),
     );
   }

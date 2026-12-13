@@ -1,8 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 
-/// Pesan galat atau informasi di Beranda (Figma: banner di bawah panel Siap merekam).
+/// Pesan galat atau informasi: baris datar berlatar lembut dengan ikon kecil.
 class BannerPesan extends StatelessWidget {
   const BannerPesan({super.key, required this.teks, required this.galat});
 
@@ -11,9 +14,8 @@ class BannerPesan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final latar = galat ? scheme.errorContainer : scheme.primaryContainer;
-    final isi = galat ? scheme.onErrorContainer : scheme.onPrimaryContainer;
+    final latar = galat ? AppColors.merahLembut : AppColors.permukaanRedup;
+    final isi = galat ? AppColors.merahTeks : AppColors.teksKedua;
     return Semantics(
       liveRegion: true,
       child: Container(
@@ -26,21 +28,27 @@ class BannerPesan extends StatelessWidget {
           borderRadius: AppRadius.circular(AppRadius.r16),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.s12,
           children: [
-            ExcludeSemantics(
-              child: Icon(
-                galat ? Icons.warning_amber_rounded : Icons.info_outline,
-                size: 20,
-                color: galat ? scheme.error : scheme.primary,
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: ExcludeSemantics(
+                child: Icon(
+                  galat ? AppIkon.peringatan : AppIkon.info,
+                  size: 18,
+                  color: isi,
+                ),
               ),
             ),
             Expanded(
               child: Text(
                 teks,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: isi),
+                style: AppText.kecil.copyWith(
+                  color: isi,
+                  fontSize: 14,
+                  height: 20 / 14,
+                ),
               ),
             ),
           ],

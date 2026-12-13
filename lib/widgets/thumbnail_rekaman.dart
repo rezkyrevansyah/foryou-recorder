@@ -1,12 +1,14 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../models/rekaman.dart';
 import '../recorder/rekaman_repository.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
 import '../theme/app_tokens.dart';
 
-/// Gambar mini 52x56 untuk item rekaman. Rekaman rusak memakai ikon peringatan (Figma: "Thumbnail").
+/// Gambar mini 48x56 untuk item rekaman. Rekaman rusak memakai ikon peringatan.
 class ThumbnailRekaman extends StatelessWidget {
   const ThumbnailRekaman({
     super.key,
@@ -17,12 +19,11 @@ class ThumbnailRekaman extends StatelessWidget {
   final Rekaman rekaman;
   final PenyediaGambarMini repo;
 
-  static const lebar = 52.0;
+  static const lebar = 48.0;
   static const tinggi = 56.0;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return ExcludeSemantics(
       child: ClipRRect(
         borderRadius: AppRadius.circular(AppRadius.r12),
@@ -30,12 +31,12 @@ class ThumbnailRekaman extends StatelessWidget {
           width: lebar,
           height: tinggi,
           child: rekaman.rusak
-              ? ColoredBox(
-                  color: scheme.errorContainer,
+              ? const ColoredBox(
+                  color: AppColors.merahLembut,
                   child: Icon(
-                    Icons.warning_amber_rounded,
-                    size: 24,
-                    color: scheme.error,
+                    AppIkon.peringatan,
+                    size: 20,
+                    color: AppColors.merahTeks,
                   ),
                 )
               : FutureBuilder<Uint8List?>(
@@ -49,12 +50,12 @@ class ThumbnailRekaman extends StatelessWidget {
                         gaplessPlayback: true,
                       );
                     }
-                    return ColoredBox(
-                      color: scheme.inverseSurface,
+                    return const ColoredBox(
+                      color: AppColors.hitamVideo,
                       child: Icon(
-                        Icons.videocam_outlined,
-                        size: 24,
-                        color: scheme.onInverseSurface,
+                        AppIkon.film,
+                        size: 20,
+                        color: AppColors.putihVideo,
                       ),
                     );
                   },

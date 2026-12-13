@@ -37,8 +37,7 @@ class _TitikStatusState extends State<TitikStatus>
   }
 
   void _selaraskan() {
-    final boleh =
-        widget.berkedip && !MediaQuery.of(context).disableAnimations;
+    final boleh = widget.berkedip && !MediaQuery.of(context).disableAnimations;
     if (boleh && !_c.isAnimating) {
       _c.repeat();
     } else if (!boleh && _c.isAnimating) {

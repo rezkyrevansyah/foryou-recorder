@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
+import '../theme/app_colors.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
+import 'tekan.dart';
 
-/// Kartu dengan sakelar hidup/mati (komponen Figma "Sakelar pengaturan").
-/// Seluruh kartu dapat diketuk dan dibaca pembaca layar sebagai satu sakelar.
+/// Baris dengan sakelar hidup/mati. Dipakai di dalam `GrupBaris`.
+/// Seluruh baris dapat diketuk dan dibaca pembaca layar sebagai satu sakelar.
 class KartuSakelar extends StatelessWidget {
   const KartuSakelar({
     super.key,
@@ -20,55 +23,66 @@ class KartuSakelar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     return MergeSemantics(
       child: Semantics(
         toggled: nilai,
-        child: Material(
-          color: scheme.surfaceContainerLow,
-          borderRadius: AppRadius.circular(AppRadius.r16),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => onUbah(!nilai),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.s16,
-                vertical: AppSpacing.s12,
-              ),
-              child: Row(
-                spacing: AppSpacing.s12,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: AppSpacing.s4,
-                      children: [
-                        Text(judul, style: text.labelLarge),
-                        Text(
-                          keterangan,
-                          style: text.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
+        button: true,
+        onTap: () => onUbah(!nilai),
+        child: Tekan(
+          onTap: () => onUbah(!nilai),
+          semanticsAktif: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.s16,
+              vertical: AppSpacing.s12,
+            ),
+            child: Row(
+              spacing: AppSpacing.s16,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(judul, style: AppText.label),
+                      Text(keterangan, style: AppText.kecil),
+                    ],
                   ),
-                  ExcludeSemantics(
-                    child: Switch(
-                      value: nilai,
-                      onChanged: onUbah,
-                      thumbIcon: WidgetStateProperty.resolveWith(
-                        (states) => states.contains(WidgetState.selected)
-                            ? const Icon(Icons.check)
-                            : null,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                ExcludeSemantics(child: Sakelar(nilai: nilai)),
+              ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Sakelar bergeser: hijau saat hidup, abu-abu saat mati. Tampilan saja, ketukan diurus pembungkus.
+class Sakelar extends StatelessWidget {
+  const Sakelar({super.key, required this.nilai});
+
+  final bool nilai;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeOut,
+      width: 48,
+      height: 28,
+      padding: const EdgeInsets.all(3),
+      alignment: nilai ? Alignment.centerRight : Alignment.centerLeft,
+      decoration: BoxDecoration(
+        color: nilai ? AppColors.hijau : AppColors.garisKuat,
+        borderRadius: AppRadius.circular(AppRadius.penuh),
+      ),
+      child: Container(
+        width: 22,
+        height: 22,
+        decoration: const BoxDecoration(
+          color: AppColors.permukaan,
+          shape: BoxShape.circle,
         ),
       ),
     );

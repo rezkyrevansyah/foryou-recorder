@@ -1,8 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
+import '../theme/app_colors.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
+import 'tombol.dart';
 
-/// Kartu keadaan kosong, galat, atau tidak ditemukan: ikon, judul, pesan, dan satu jalan kembali (TB-12).
+/// Keadaan kosong, galat, atau tidak ditemukan: ikon, judul, pesan, dan satu jalan kembali (TB-12).
 class KartuKeadaan extends StatelessWidget {
   const KartuKeadaan({
     super.key,
@@ -21,29 +24,20 @@ class KartuKeadaan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s20,
-        vertical: AppSpacing.s32,
-      ),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        borderRadius: AppRadius.circular(AppRadius.r28),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s32),
       child: Column(
         spacing: AppSpacing.s12,
         children: [
           Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: scheme.primaryContainer,
+            width: 56,
+            height: 56,
+            decoration: const BoxDecoration(
+              color: AppColors.permukaanRedup,
               shape: BoxShape.circle,
             ),
             child: ExcludeSemantics(
-              child: Icon(ikon, size: 24, color: scheme.primary),
+              child: Icon(ikon, size: 24, color: AppColors.teksKedua),
             ),
           ),
           Semantics(
@@ -51,20 +45,14 @@ class KartuKeadaan extends StatelessWidget {
             child: Text(
               judul,
               textAlign: TextAlign.center,
-              style: text.titleLarge,
+              style: AppText.judul,
             ),
           ),
-          Text(
-            pesan,
-            textAlign: TextAlign.center,
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          if (labelAksi != null)
-            FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-              onPressed: onAksi,
-              child: Text(labelAksi!),
-            ),
+          Text(pesan, textAlign: TextAlign.center, style: AppText.isi),
+          if (labelAksi != null) ...[
+            const SizedBox(height: AppSpacing.s4),
+            Tombol(label: labelAksi!, onPressed: onAksi),
+          ],
         ],
       ),
     );

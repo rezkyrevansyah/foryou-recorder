@@ -1,13 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../l10n/konteks.dart';
 import '../models/rekaman.dart';
 import '../recorder/rekaman_repository.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 import '../util/format_rekaman.dart';
+import 'tekan.dart';
 import 'thumbnail_rekaman.dart';
 
-/// Satu baris di daftar Hasil Rekaman (Figma: "Item rekaman").
+/// Satu baris di daftar Hasil Rekaman.
 class ItemRekaman extends StatelessWidget {
   const ItemRekaman({
     super.key,
@@ -22,72 +26,70 @@ class ItemRekaman extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final redup = text.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
     final ringkas =
         '${FormatRekaman.durasi(rekaman.durasi, tidakDiketahui: context.t.tidakDiketahui)} · ${FormatRekaman.ukuran(rekaman.ukuranBytes, bahasa: context.kodeBahasa)}';
+    final tanggal = FormatRekaman.tanggalJam(
+      rekaman.waktu,
+      bahasa: context.kodeBahasa,
+    );
     return Semantics(
       button: true,
       label:
-          '${rekaman.nama}, ${FormatRekaman.tanggalJam(rekaman.waktu, bahasa: context.kodeBahasa)}, $ringkas'
+          '${rekaman.nama}, $tanggal, $ringkas'
           '${rekaman.rusak ? ', ${context.t.rusak}' : ''}',
       excludeSemantics: true,
       onTap: onTap,
-      child: Material(
-        color: scheme.surfaceContainerLow,
-        borderRadius: AppRadius.circular(AppRadius.r16),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.s12),
-            child: Row(
-              spacing: AppSpacing.s12,
-              children: [
-                ThumbnailRekaman(rekaman: rekaman, repo: repo),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: AppSpacing.s4,
-                    children: [
-                      Text(
-                        rekaman.nama,
-                        style: text.labelLarge,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(
-                        FormatRekaman.tanggalJam(
-                          rekaman.waktu,
-                          bahasa: context.kodeBahasa,
-                        ),
-                        style: redup,
-                      ),
-                      Wrap(
-                        spacing: AppSpacing.s8,
-                        children: [
-                          Text(ringkas, style: redup),
-                          if (rekaman.rusak)
-                            Text(
-                              context.t.rusak,
-                              style: text.labelSmall?.copyWith(
-                                color: scheme.error,
-                              ),
+      child: Tekan(
+        onTap: onTap,
+        semanticsAktif: false,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacing.s12),
+          decoration: BoxDecoration(
+            color: AppColors.permukaan,
+            borderRadius: AppRadius.circular(AppRadius.r16),
+            border: Border.all(color: AppColors.garis),
+          ),
+          child: Row(
+            spacing: AppSpacing.s12,
+            children: [
+              ThumbnailRekaman(rekaman: rekaman, repo: repo),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 2,
+                  children: [
+                    Text(
+                      rekaman.nama,
+                      style: AppText.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(tanggal, style: AppText.kecil),
+                    Wrap(
+                      spacing: AppSpacing.s8,
+                      children: [
+                        Text(ringkas, style: AppText.kecil),
+                        if (rekaman.rusak)
+                          Text(
+                            context.t.rusak,
+                            style: AppText.labelKecil.copyWith(
+                              color: AppColors.merahTeks,
+                              fontWeight: FontWeight.w600,
                             ),
-                        ],
-                      ),
-                    ],
-                  ),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
-                ExcludeSemantics(
-                  child: Icon(
-                    Icons.chevron_right,
-                    size: 18,
-                    color: scheme.onSurfaceVariant,
-                  ),
+              ),
+              const ExcludeSemantics(
+                child: Icon(
+                  AppIkon.panahKanan,
+                  size: 18,
+                  color: AppColors.teksRedup,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

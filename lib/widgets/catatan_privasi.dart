@@ -1,6 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../l10n/konteks.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 
 /// Baris "Rekaman tetap di perangkat ini." di bawah layar perekaman.
@@ -9,25 +12,18 @@ class CatatanPrivasi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: AppSpacing.s8,
       children: [
-        ExcludeSemantics(
-          child: Icon(
-            Icons.verified_user_outlined,
-            size: 16,
-            color: scheme.onSurfaceVariant,
-          ),
+        const ExcludeSemantics(
+          child: Icon(AppIkon.perisai, size: 14, color: AppColors.teksRedup),
         ),
         Flexible(
           child: Text(
             context.t.catatanPrivasi,
             textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            style: AppText.labelKecil,
           ),
         ),
       ],

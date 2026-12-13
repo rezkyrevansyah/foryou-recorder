@@ -61,7 +61,9 @@ class PilStatus extends StatelessWidget {
               berkedip: nada == NadaStatus.siap || nada == NadaStatus.merekam,
             ),
             const SizedBox(width: AppSpacing.s4),
-            Text(teks, style: AppText.label.copyWith(color: isi)),
+            Flexible(
+              child: Text(teks, style: AppText.label.copyWith(color: isi)),
+            ),
           ],
         ),
       ),

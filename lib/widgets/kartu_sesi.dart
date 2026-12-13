@@ -1,12 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-import '../models/preset_kualitas.dart';
-import '../models/sumber_suara.dart';
 import '../l10n/konteks.dart';
 import '../l10n/teks_model.dart';
+import '../models/preset_kualitas.dart';
+import '../models/sumber_suara.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 
-/// Ringkasan sumber suara dan kualitas yang dipakai sesi rekaman (Figma: "Pengaturan sesi").
+/// Ringkasan sumber suara dan kualitas yang dipakai sesi rekaman.
 class KartuSesi extends StatelessWidget {
   const KartuSesi({super.key, required this.sumber, required this.preset});
 
@@ -15,27 +17,23 @@ class KartuSesi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     return Container(
-      padding: const EdgeInsets.all(AppSpacing.s16),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s16,
+        vertical: AppSpacing.s12,
+      ),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        borderRadius: AppRadius.circular(AppRadius.r20),
+        color: AppColors.permukaan,
+        borderRadius: AppRadius.circular(AppRadius.r16),
+        border: Border.all(color: AppColors.garis),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.s8,
         children: [
-          Text(
-            context.t.sumberSuaraLabel,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          Text(sumber.judul(context.t), style: text.labelLarge),
-          Text(
-            preset.ringkas(context.t),
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-          ),
+          Text(context.t.sumberSuaraLabel, style: AppText.kecil),
+          Text(sumber.judul(context.t), style: AppText.label),
+          const SizedBox(height: AppSpacing.s4),
+          Text(preset.ringkas(context.t), style: AppText.kecil),
         ],
       ),
     );

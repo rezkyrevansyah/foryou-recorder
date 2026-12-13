@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
+import '../theme/app_colors.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 
-/// Eyebrow, judul besar, dan keterangan di atas layar (Figma: "Pengantar").
+/// Eyebrow, judul besar, dan keterangan di atas layar.
 class PengantarLayar extends StatelessWidget {
   const PengantarLayar({
     super.key,
@@ -17,19 +19,22 @@ class PengantarLayar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.s4,
       children: [
-        Text(eyebrow, style: text.labelSmall?.copyWith(color: scheme.primary)),
-        Semantics(header: true, child: Text(judul, style: text.headlineLarge)),
-        if (keterangan != null)
-          Text(
-            keterangan!,
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+        Text(
+          eyebrow,
+          style: AppText.labelKecil.copyWith(
+            color: AppColors.hijauTeks,
+            fontWeight: FontWeight.w600,
           ),
+        ),
+        Semantics(
+          header: true,
+          child: Text(judul, style: AppText.judulHalaman),
+        ),
+        if (keterangan != null) Text(keterangan!, style: AppText.isi),
       ],
     );
   }

@@ -1,14 +1,19 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:video_player/video_player.dart';
 
 import '../l10n/konteks.dart';
 import '../models/rekaman.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_ikon.dart';
+import '../theme/app_text.dart';
 import '../theme/app_tokens.dart';
 import '../util/format_rekaman.dart';
+import 'bilah_posisi.dart';
+import 'tekan.dart';
 
-/// Pemutar rekaman (Figma: "Pemutar video"): tombol putar/jeda, posisi, penggeser, dan durasi.
+/// Pemutar rekaman: tombol putar/jeda, posisi, bilah posisi, dan durasi.
 class PemutarVideo extends StatefulWidget {
   const PemutarVideo({super.key, required this.rekaman, this.onGagal});
 
@@ -72,9 +77,7 @@ class _PemutarVideoState extends State<PemutarVideo>
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final warnaTeks = text.bodySmall?.copyWith(color: scheme.onInverseSurface);
+    final warnaTeks = AppText.labelKecil.copyWith(color: AppColors.putihVideo);
     final total = _siap && _video.value.duration > Duration.zero
         ? _video.value.duration
         : widget.rekaman.durasi ?? Duration.zero;
@@ -90,8 +93,8 @@ class _PemutarVideoState extends State<PemutarVideo>
 
     return Container(
       decoration: BoxDecoration(
-        color: scheme.inverseSurface,
-        borderRadius: AppRadius.circular(AppRadius.r24),
+        color: AppColors.hitamVideo,
+        borderRadius: AppRadius.circular(AppRadius.r20),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -107,8 +110,8 @@ class _PemutarVideoState extends State<PemutarVideo>
                         child: Text(
                           context.t.rekamanTidakDapatDiputar,
                           textAlign: TextAlign.center,
-                          style: text.bodyMedium?.copyWith(
-                            color: scheme.onInverseSurface,
+                          style: AppText.isi.copyWith(
+                            color: AppColors.putihVideo,
                           ),
                         ),
                       )
@@ -122,54 +125,43 @@ class _PemutarVideoState extends State<PemutarVideo>
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s4,
-              vertical: AppSpacing.s4,
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.s4,
+              0,
+              AppSpacing.s16,
+              AppSpacing.s4,
             ),
             child: Row(
-              spacing: AppSpacing.s4,
+              spacing: AppSpacing.s8,
               children: [
-                IconButton(
-                  tooltip: memutar ? context.t.jeda : context.t.putar,
-                  onPressed: _siap ? _ketukPutar : null,
-                  icon: Icon(memutar ? Icons.pause : Icons.play_arrow_outlined),
-                  color: scheme.onInverseSurface,
-                ),
-                Text(FormatRekaman.durasi(posisi), style: warnaTeks),
-                Expanded(
-                  child: SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                      trackHeight: 4,
-                      activeTrackColor: scheme.primaryContainer,
-                      inactiveTrackColor: scheme.outline,
-                      thumbColor: scheme.primaryContainer,
-                      thumbShape: const RoundSliderThumbShape(
-                        enabledThumbRadius: 6,
-                      ),
-                      overlayShape: SliderComponentShape.noOverlay,
-                      trackShape: const RoundedRectSliderTrackShape(),
-                    ),
-                    child: Semantics(
-                      label: context.t.posisiVideo,
-                      child: Slider(
-                        semanticFormatterCallback: (v) =>
-                            FormatRekaman.durasi(total * v),
-                        value: nilai.clamp(0.0, 1.0),
-                        onChanged: _siap
-                            ? (v) => setState(() => _geser = v)
-                            : null,
-                        onChangeEnd: (v) async {
-                          await _video.seekTo(total * v);
-                          if (mounted) setState(() => _geser = null);
-                        },
-                      ),
+                Tekan(
+                  onTap: _siap ? _ketukPutar : null,
+                  semanticsLabel: memutar ? context.t.jeda : context.t.putar,
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Icon(
+                      memutar ? AppIkon.jeda : AppIkon.putar,
+                      size: 20,
+                      color: AppColors.putihVideo,
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.s8),
-                  child: Text(FormatRekaman.durasi(total), style: warnaTeks),
+                Text(FormatRekaman.durasi(posisi), style: warnaTeks),
+                Expanded(
+                  child: BilahPosisi(
+                    nilai: nilai,
+                    aktif: _siap,
+                    label: context.t.posisiVideo,
+                    teksNilai: FormatRekaman.durasi(total * nilai),
+                    onUbah: (v) => setState(() => _geser = v),
+                    onSelesai: (v) async {
+                      await _video.seekTo(total * v);
+                      if (mounted) setState(() => _geser = null);
+                    },
+                  ),
                 ),
+                Text(FormatRekaman.durasi(total), style: warnaTeks),
               ],
             ),
           ),
